@@ -17,8 +17,9 @@ ships the Wiki Viewer, which has users; [Baseline](Baseline) records what it con
    VS Code's own settings stores.
 2. **Identity is kept.** The extension stays `causality-tools.wiki-viewer`. Every `wikiViewer.*` id, the
    `extendMarkdownIt` hook and the value Refresh returns stay as they are; new commands and views are named
-   `aiTransformation.*`. The display name changes only with a migration note in the README. A second
-   extension would need its own decision, so that two copies of the Markdown plugin never load.
+   `aiTransformation.*`. The display name is "AI Transformation" since 0.4.1; it was "Wiki Viewer". It changes only
+   with a migration note in the README. A second extension would need its own decision, so that two copies of the
+   Markdown plugin never load.
 3. **New code is TypeScript, beside the old.**
    - The three JavaScript files stay as they are.
    - New extension code goes in `src/studio/` and `src/design/`, in TypeScript; webviews go in `webview/`, in
