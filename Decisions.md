@@ -112,3 +112,29 @@ organisation, and can be out of date, refused or unreachable. Showing them wrong
   app registration of our own or a scope not yet tried.
 - An organisation may have to approve VS Code's sign-in, and the extension cannot do that for it.
 - Each reading asks again: nothing is kept on disk, so the Overview cannot show a backlog offline after a restart.
+
+## ADR 0004: Claude Code writes team reports, and the person sends the request
+
+**Status:** accepted, 15 December 2026 (tickets AT-023 and AT-024).
+
+**Context.** A team wants to see who built what and how well. That takes reading the work itself, which a model can do and a
+count cannot. It also means rating named people on partial evidence, and giving repositories' content to a model.
+
+**Decision.**
+
+1. **Use the Claude Code the person already has**, through its documented link, `vscode://anthropic.claude-code/open`. No API
+   key, package or model call of our own. The link fills in the prompt box and cannot send it, so a person reads every request.
+2. **Instructions in a file.** The whole brief is a Markdown file beside the report, so the person can read what was asked, and
+   Claude Code can be sent back to it.
+3. **Two outputs.** A page for people, opened in the browser and never inside VS Code, and data in a fixed form. The Studio
+   shows only the data, checked like any untrusted file and drawn as text.
+4. **Rate the work, with evidence.** Ratings without evidence are left out, not guessed. No rating comes from a count.
+5. **Private by default.** Reports stay in a folder Git ignores. The Overview shows no names. A `restricted` project is never
+   offered to Claude Code.
+6. **Unchecked until a person says otherwise**, and not for pay, hiring or performance decisions. Every screen says so.
+
+**Consequences.**
+
+- The model can still be wrong or unfair, and the form cannot catch that. The evidence is there so that a person can check.
+- The safeguards are advice and defaults, not enforcement: anyone with the files can use them otherwise.
+- The same pattern (a brief, a link, a checked file) can serve other reports later.
