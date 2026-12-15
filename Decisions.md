@@ -82,3 +82,33 @@ description will be passed between people, so it has to be safe to open when som
   read it.
 - A field added later must be optional, or come with a new version number.
 - An older extension refuses a file that uses a newer field. A newer version number also gets the advice to update.
+
+## ADR 0003: Live data is read-only, dated and fetched as the person
+
+**Status:** accepted, 15 December 2026 (tickets AT-022, AT-009 and AT-010).
+
+**Context.** The Overview showed only wikis on disk. A project's repositories and backlog are live, belong to an
+organisation, and can be out of date, refused or unreachable. Showing them wrongly is worse than not showing them.
+
+**Decision.**
+
+1. **One shape for every source.** A provider gives plain facts or one of six named failures. The card adds where the
+   figures came from and when they were read. Nothing above the provider knows it is Azure DevOps.
+2. **Old is shown as old; lost access shows nothing.** After a failed refresh the last reading stays, marked out of date.
+   When the person signs out, loses access, or changes project or account, what was read is dropped at once.
+3. **The person's own sign-in, held by VS Code.** The extension asks VS Code's Microsoft sign-in for access at each
+   call. It never asks for a token to be pasted, never stores or logs one, and needs no other tool. Nothing is contacted
+   until the person presses **Connect** for that organisation.
+4. **Read-only by construction.** The Azure DevOps reader can call one host and follows no redirect. Its only `POST`s are
+   the two that Azure DevOps uses to ask for lists.
+5. **Git through VS Code.** Repositories come from the built-in Git extension's public API. The extension runs no Git,
+   fetches nothing and changes nothing.
+6. **The webview gets text.** No address, folder, token or HTML reaches it. Items are asked for by number, and only one in
+   the list can be opened.
+
+**Consequences.**
+
+- The access asked for is the usual Azure DevOps access, wider than reading. `assumption`: a narrower one would need an
+  app registration of our own or a scope not yet tried.
+- An organisation may have to approve VS Code's sign-in, and the extension cannot do that for it.
+- Each reading asks again: nothing is kept on disk, so the Overview cannot show a backlog offline after a restart.

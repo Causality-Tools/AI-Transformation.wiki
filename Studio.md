@@ -1,4 +1,4 @@
-The Studio is AI Transformation's own part of the VS Code window (tickets AT-004 to AT-006 and AT-021). It sits beside the
+The Studio is AI Transformation's own part of the VS Code window (tickets AT-004 to AT-006, AT-009, AT-010, AT-021 and AT-022). It sits beside the
 native editor, Source Control, Search and terminal, which stay as they are.
 
 ## The look, Home and setup
@@ -44,7 +44,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 ## What it has today
 
 - **An activity bar entry, "AI Transformation"**, opening a side bar with two views:
-  - **Studio** lists the sections. Overview and Living Wiki work. Backlog, Repositories, Pipelines, Quality &
+  - **Studio** lists the sections. Overview, Living Wiki, Backlog and Repositories work. Pipelines, Quality &
     Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
   - **Living Wiki** is the Wiki Viewer's page tree, shared with the Explorer's Wiki view: the same pages in the
     same order. The current page is highlighted in whichever view is showing.
@@ -52,11 +52,56 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
   what the extension has read:
   - the wikis in the workspace and their page counts, each with a button that opens its first page;
   - the switch between light, dark and matching the computer;
+  - the project's name and confidentiality label, from a project file at the top of the open folder;
+  - the project's [backlog](#the-backlog) and [repositories](#repositories);
   - where the figures came from, and when the wikis were last read from disk (not when the panel was drawn);
-  - a card for each planned section, saying that no data source is connected;
+  - a card for each section still planned, saying that no data source is connected;
   - a button, **Open the demo project**.
 
-See [Design System](Design-System) for screenshots of the Overview.
+![The Overview of a made-up project](images/overview-project-dark.png)
+
+## Repositories
+
+The card lists the project file's repositories, or, without a project file, those open in the window. For each it shows the
+branch, the uncommitted files, and the commits to push and to pull. **Open Source Control** goes to VS Code's own view.
+
+- **Read through VS Code's Git support.** The extension runs no Git, fetches nothing and changes nothing, so "to push" and
+  "to pull" are as of the last fetch.
+- **It says what is wrong:** not on this computer yet, a folder Git has not opened, or a folder holding a different
+  repository from the one the project file names.
+- A clone reached through a link works like any other.
+
+## The backlog
+
+The card shows the team's current sprint from Azure DevOps, when the project file names a `backlog`: items done out of the
+sprint's items, and how many are in each kind of state. **See the items** lists them by that kind, and a title opens one
+item. Every number is counted from the list behind it, by the definition printed beside it. Why it works this way:
+[ADR 0003](Decisions#adr-0003-live-data-is-read-only-dated-and-fetched-as-the-person).
+
+![A work item, in a made-up project](images/backlog-item-dark.png)
+
+| State | What the card shows |
+|---|---|
+| No project file, or no `backlog` in it | What to add |
+| Not connected | **Connect**, and why signing in did not work if it was tried |
+| Live | The sprint, its source and when it was read |
+| Out of date | The last reading, when it was from, and why the refresh failed |
+| Refused or not found | Why, with **Try again**, **Disconnect** and, if refused, **Use another account** |
+
+- **Connect** signs in with a Microsoft work account through VS Code, which keeps the sign-in. Nothing is contacted before
+  it. The next window reads by itself.
+- **Coming back to the Overview** reads again when the last reading is over five minutes old.
+- **"Done"** is Azure DevOps' own Completed group, looked up for each item type, so a team's own state names work.
+  Removed items are left out. A state of an unknown kind is counted as just that.
+- **With no sprint now** it shows the project's open items, last changed first. With no `team` it uses the default team.
+- **Limits:** 400 items, and it says when there are more; long item text is cut, and says so. Text is plain, with
+  **Open in Azure DevOps** for the rest.
+- **Not supported:** personal Microsoft accounts, Azure DevOps Server, and a GitHub backlog.
+
+`assumption` until a person signs in to a real project: that an organisation accepts VS Code's sign-in, and that a team
+between sprints is recognised when the project file names the team.
+
+See [Design System](Design-System) for more screenshots.
 
 ## The demo project
 
@@ -92,7 +137,7 @@ the demo never shows the time it was opened, because nothing was read.
   ("Developer A"). The extension checks the file whole and refuses it if anything is wrong, such as an unknown
   reference or a path that leads out of the folder. The panel then says why and offers **Retry**.
 - **Not in the demo yet:** offline, permission-denied, stale and partial data, which arrive with the real data
-  sources (AT-009 to AT-011); a PM mode (AT-012); and jumping from a wiki page to a work item, because VS Code's
+  sources (AT-011); a PM mode (AT-012); and jumping from a wiki page to a work item, because VS Code's
   preview does not run an extension's commands from links.
 
 ![A work item in the demo, light theme](images/demo-item-light.png)
@@ -100,7 +145,7 @@ the demo never shows the time it was opened, because nothing was read.
 ## The project file
 
 A project file says what a project is made of and where each part lives. Its name ends in `.ai-project.json`, in lower
-case. Today the extension checks one; setting up a workspace from it is AT-007, and live data from AT-009 on. Why it is as it is:
+case. The extension checks one and shows its project on the Overview; setting up a workspace from it is AT-007. Why it is as it is:
 [ADR 0002](Decisions#adr-0002-a-project-is-described-by-one-plain-file).
 
 | Field | What it holds |
@@ -142,7 +187,7 @@ cannot say that a repository exists. AT-007 must check each folder again on disk
 
 ```text
 src/extension.js        the Wiki Viewer; loads the Studio inside a guard
-src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, message protocol
+src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, repositories, the backlog and its Azure DevOps reader, message protocol
 schemas/                the project file's JSON Schema, built from src/studio/projectSchema.mts
 webview/                React apps for Home, the Overview and the demo, a folder each, bundled into dist/webview
 examples/demo-atlas/    the made-up demo project
@@ -172,8 +217,12 @@ src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
 | Webview | `wiki.show` | none |
 | Webview | `wiki.open` | `{ wikiId }` |
 | Webview | `demo.show` | none |
+| Webview | `project.check`, `repositories.show` | none |
+| Webview | `backlog.connect`, `backlog.otherAccount`, `backlog.disconnect`, `backlog.refresh` | none |
+| Webview | `backlog.item`, `backlog.browse` | `{ id }`, an item in the list |
 | Webview | `look.pick` | `{ look }`: `light`, `dark` or `auto` |
-| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look }` |
+| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look, project, repositories, backlog }` |
+| Extension | `item.state` | `{ id, detail, problem }`, one item's details or why they could not be read |
 | Demo | `demo.ready`, `demo.retry` | none |
 | Demo | `demo.open` | `{ target }`, an opaque id the demo offered |
 | Extension | `demo.state` | the demo project, every part marked `source: "demo"` |
@@ -184,7 +233,7 @@ src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
 | Extension | `home.state` | `{ workspace, wikis, setup }` |
 
 Both sides parse every message and drop the rest: an unknown type, an extra or missing field, a wrong version, a
-malformed id or a message over 64 KB. No panel accepts another's state. No message can name a command, a file, a setting or an address.
+malformed id or a message over 64 KB (1 MB for the Overview's state). No panel accepts another's state. No message can name a command, a file, a setting or an address.
 
 ## Checked
 
@@ -199,6 +248,10 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
     at once;
   - the webviews rendered to HTML with React's server renderer: Home before, after and on a failed setup; the demo
     marked on every card, its error and empty states, and no demo wording on the Overview.
+  - repositories: one repository's different addresses are recognised as the same, and each thing that can be wrong;
+  - the backlog: counts, freshness, and that nothing read is left after sign-out, refusal or a change of project;
+  - the Azure DevOps reader on made-up answers: sprint, no sprint, long lists, every kind of refusal, and that it calls
+    one host and only reads.
 - **Host tests** (`npm run test:host`), also run against the packed extension:
   - Home opens in an empty window, makes way for a page, returns, and stays closed once closed by hand;
   - the look is there by default, and Complete Setup and Undo Setup change only the settings they should;
@@ -210,6 +263,8 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
   - the demo opens nothing it did not offer;
   - each bad project file is reported by VS Code or by the extension, never by both and never by neither, and the good
     one by neither; the fields are suggested; a clash appears as it is typed and goes when it is put right;
+  - a project file gives the Overview its name and two real clones, one of them behind a link, and nothing is asked of the
+    network before **Connect**;
   - a copy of the demo wiki in the workspace is not found as a wiki.
 - **Looked at** in dark and light: each card, a pull request, a run, the items and an item, with focus moving to
   each new screen's heading.
@@ -225,7 +280,11 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
   - a project file with three mistakes, checked from the Command Palette, then put right; and a new one from **New
     project**, by keyboard;
   - each choice on the Overview's light and dark switch, quick clicks, and the choice kept after a restart.
+  - the backlog, with a stand-in for the sign-in and made-up Azure DevOps answers, in a copy never published: a refused
+    sign-in, the sprint, the list, an item, a restart, offline, access lost and **Disconnect**; the token was nowhere in
+    the profile.
 - **Still to check by hand:**
+  - **the real Microsoft sign-in, and a real project's backlog**;
   - the Overview's **Open** and **Show all pages** buttons;
   - the demo with the keyboard alone;
   - the Overview and the demo in a high-contrast theme;
