@@ -99,8 +99,8 @@ the demo never shows the time it was opened, because nothing was read.
 
 ## The project file
 
-A project file says what a project is made of and where each part lives. Its name ends in `.ai-project.json`. Today the
-extension checks one; setting up a workspace from it is AT-007, and live data from AT-009 on. Why it is as it is:
+A project file says what a project is made of and where each part lives. Its name ends in `.ai-project.json`, in lower
+case. Today the extension checks one; setting up a workspace from it is AT-007, and live data from AT-009 on. Why it is as it is:
 [ADR 0002](Decisions#adr-0002-a-project-is-described-by-one-plain-file).
 
 | Field | What it holds |
@@ -113,6 +113,9 @@ extension checks one; setting up a workspace from it is AT-007, and live data fr
 | `backlog` | Optional: its `provider` and, if wanted, its `team` |
 | `pipelines` | Optional. For each: `provider`, `definitionId` and `label` |
 
+`assumption` until live data shows what it needs (AT-010, AT-011): an Azure DevOps project and team are given by name or
+ID, the sprint is not named, and the backlog and pipelines are on Azure DevOps only.
+
 **Help while writing.** VS Code suggests the fields, explains each and underlines mistakes as they are typed. In an
 empty file, **New project** fills in a whole one. **AI Transformation: Check Project File** checks the file in front, or
 one found in the workspace, says how many problems it has and opens the Problems panel.
@@ -120,7 +123,7 @@ one found in the workspace, says how many problems it has and opens the Problems
 **What is refused**
 
 - **Anything unknown.** Commands, hooks, environment variables and passwords have no field, so they cannot be there.
-- **Addresses** other than `https://` ones on Azure DevOps in the cloud or GitHub; with a user name, password, token, port,
+- **Addresses** other than `https://` ones on Azure DevOps in the cloud or GitHub; with a name, password or token before an `@`, a port,
   query or fragment; or of a different organisation from the one its provider names.
 - **Folders** outside the project, hidden, inside one another, the same but for capitals, or with a name Windows keeps
   for itself, such as `aux`.
