@@ -1,5 +1,40 @@
-The Studio is AI Transformation's own part of the VS Code window (tickets AT-004 and AT-005). It sits beside the
+The Studio is AI Transformation's own part of the VS Code window (tickets AT-004, AT-005 and AT-021). It sits beside the
 native editor, Source Control, Search and terminal, which stay as they are.
+
+## The look, Home and setup
+
+![Home before setup, dark theme](images/home-dark.png)
+
+**By default**, installing the extension changes how VS Code looks, through the manifest's `configurationDefaults`.
+Any setting of the person's own beats them:
+
+- the AI Transformation Dark colour theme;
+- the project's name, then "Causality Tools", in the title bar;
+- no VS Code start page, so Home can take its place.
+
+**Home** shows the Causality Tools mark and the ways in: the Overview, the demo project, up to four wikis and, in a
+window with no folder, **Open a folder**. VS Code has no setting for the logo it draws in an empty window, so Home
+fills the window instead:
+
+- It opens by itself when no other tab is open, without taking the focus, and closes when something else opens.
+- If the person closes it, it stays closed until they next open a file or restart.
+- Opened with **AI Transformation: Open Home**, it stays until it is closed.
+- `aiTransformation.home.openAutomatically` turns the automatic opening off.
+
+**Complete Setup** does in one click what a default must not do: it makes VS Code follow the computer's light or dark
+setting, in our colours. It also replaces a theme, title or start page the person had set. As a default, following
+light or dark would draw our theme over one they had chosen; that was seen in VS Code 1.150.
+
+- **Where:** a card on Home, the top row of the Studio view until it is done, the Command Palette, and one
+  notification, shown once ever and only if Home is not showing.
+- **What it says first:** each change in words, naming the theme it replaces.
+- **What it writes:** only settings that are not already right. On untouched settings that is one,
+  `window.autoDetectColorScheme`.
+- **High contrast:** the colours are left alone.
+- **Undo Setup** puts the earlier values back exactly, and leaves any setting changed since. The earlier values are
+  kept before the first write. If VS Code cannot save a setting, setup puts back what it wrote and says why.
+
+![Home after setup, light theme](images/home-light.png)
 
 ## What it has today
 
@@ -60,16 +95,17 @@ the demo never shows the time it was opened, because nothing was read.
 
 ```text
 src/extension.js        the Wiki Viewer; loads the Studio inside a guard
-src/studio/*.mts        the Studio: navigation, the Overview and demo panels, the demo data, message protocol
-webview/overview/*.tsx  the Overview's React app, bundled by esbuild into dist/webview
-webview/demo/*.tsx      the demo panel's React app, bundled the same way
+src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, message protocol
+webview/                React apps for Home, the Overview and the demo, a folder each, bundled into dist/webview
 examples/demo-atlas/    the made-up demo project
-src/design/*.mts        tokens, contrast, CSS and colour themes
+src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
 ```
 
 - **Isolation.** `src/extension.js` loads `dist/studio.js` inside a guard. If the bundle is missing or fails,
-  the Wiki views work as before. The Studio view says it could not load, and Open Overview and Open Demo
-  Project show the same warning. The host suite has been run with no bundle: every wiki check still passed.
+  the Wiki views work as before. The Studio view says it could not load, and every Studio command shows
+  the same warning. The host suite has been run with no bundle: every wiki check still passed.
+- **When it starts.** With every window (`onStartupFinished`), so that Home can open. It looks for wikis once in
+  each window.
 - **The webviews.**
   - They load only `dist/webview`.
   - Their content security policy allows scripts by a fresh nonce only, and no inline styles.
@@ -89,9 +125,13 @@ src/design/*.mts        tokens, contrast, CSS and colour themes
 | Demo | `demo.open` | `{ target }`, an opaque id the demo offered |
 | Extension | `demo.state` | the demo project, every part marked `source: "demo"` |
 | Extension | `demo.error` | `{ message }`, why the demo data could not be read |
+| Home | `home.ready`, `overview.show`, `demo.show`, `wiki.show`, `folder.open` | none |
+| Home | `setup.complete`, `setup.undo` | none; what they change is fixed in `setup.mts` |
+| Home | `wiki.open` | `{ wikiId }` |
+| Extension | `home.state` | `{ workspace, wikis, setup }` |
 
 Both sides parse every message and drop the rest: an unknown type, an extra or missing field, a wrong version, a
-malformed id or a message over 64 KB. Neither panel accepts the other's state. No message can run a command, read a file or open an address.
+malformed id or a message over 64 KB. No panel accepts another's state. No message can name a command, a file, a setting or an address.
 
 ## Checked
 
@@ -100,9 +140,12 @@ malformed id or a message over 64 KB. Neither panel accepts the other's state. N
     drop;
   - the demo data: it loads, every file it offers exists, 21 kinds of broken file are refused, each number
     equals the length of its list, and an empty project shows zeros;
-  - both webviews rendered to HTML with React's server renderer: the demo marked on every card, its error and
-    empty states, and no demo wording on the Overview.
+  - setup and undo on made-up settings: untouched, the person's own, high contrast, changed since, and run twice;
+  - the webviews rendered to HTML with React's server renderer: Home before, after and on a failed setup; the demo
+    marked on every card, its error and empty states, and no demo wording on the Overview.
 - **Host tests** (`npm run test:host`), also run against the packed extension:
+  - Home opens in an empty window, makes way for a page, returns, and stays closed once closed by hand;
+  - the look is there by default, and Complete Setup and Undo Setup change only the settings they should;
   - the Studio views and commands are registered, and Open Overview opens the panel;
   - Open Demo Project opens a tab titled "Project Atlas (demo)";
   - a demo wiki page opens in the preview, every link on every page leads to a page that exists, and the
@@ -115,9 +158,21 @@ malformed id or a message over 64 KB. Neither panel accepts the other's state. N
 - **Driven with real clicks** in the packed extension: the Overview's **Open the demo project**; a pull request's
   **Open read-only** and a work item's **Open the page**, each returning to the same demo screen; and, with
   `project.json` broken, the error card and its reason, then **Retry** once the file was repaired.
+- **Installed in spare profiles and used with real clicks**, because VS Code always draws the theme of an extension
+  under development, whatever the settings say:
+  - on a Mac set to Light: our Dark at first, Light after Complete Setup, Dark again after Undo;
+  - with Monokai chosen: Monokai stays until setup, the notification names it, and Undo brings it back;
+  - a settings file VS Code cannot write, a window with no folder, and a high-contrast theme;
+  - the update from 0.3.1, and a restart with Home as the only tab.
 - **Still to check by hand:**
   - the Overview's **Open** and **Show all pages** buttons;
   - the demo with the keyboard alone;
-  - both panels in a high-contrast theme and with a screen reader.
-- **Known limit:** the Markdown preview's path bar shows where the extension is installed, which includes the
-  home folder's name. That bar is VS Code's own.
+  - the Overview and the demo in a high-contrast theme;
+  - Home by keyboard alone, its **Open a folder** button, and setup on a Mac set to Dark;
+  - every panel with a screen reader.
+- **Known limits:**
+  - The Markdown preview's path bar shows where the extension is installed, which includes the home folder's name.
+    That bar is VS Code's own.
+  - In a folder the person has not trusted, VS Code turns the extension off, so the look and Home are gone there.
+  - What setup wrote is in the person's own settings, so it outlives the extension. Run Undo Setup before
+    uninstalling.

@@ -6,7 +6,7 @@ its tests pass, its documentation is current and what is still owed is said on i
 | Epic | Priority | Exit condition |
 |---|---|---|
 | E0 Baseline | P0 | The starting point recorded and protected by tests ([Baseline](Baseline)) |
-| E1 Brand and shell | P0 | Design tokens, themes, the Studio entry, Overview and Wiki, a made-up demo project |
+| E1 Brand and shell | P0 | Design tokens, themes, the Studio entry, Home and setup, Overview and Wiki, a made-up demo project |
 | E2 Project composition | P0 | Project manifest and schema, safe checkout planning, a real multi-folder workspace opens, developer and PM modes |
 | E3 Delivery connectors | P0 | Read-only Azure DevOps backlog, repositories and pipelines, each with its source and freshness |
 | E4 Installer | P0/P1 | A verified launcher that installs, repairs and updates |
@@ -25,6 +25,7 @@ its tests pass, its documentation is current and what is still owed is said on i
 | AT-003 Design system | 002 | **Done** (`953f49d`, `9996a6c`). Tokens, contrast test, two colour themes, placeholder icon. Owes: brand review of the palette |
 | AT-004 Studio navigation | 002, 003 | **Done** (`28a6b1c`, `3137ef2`). Activity bar entry, sections, shared wiki tree, React Overview. Owes: the Overview's buttons, high contrast and a screen reader checked by hand |
 | AT-005 Overview vertical slice | 004 | **Done** (`123fa86`, `b8722c4`). Project Atlas, a made-up demo in its own panel, marked as a demo throughout; cards counted from their lists, drill-down to items, pull requests, runs, wiki pages and read-only files; error and empty states ([Studio](Studio#the-demo-project)). Owes: the demo by keyboard alone, in high contrast and with a screen reader, checked by hand |
+| AT-021 Brand shell and setup | 004, 005 | **Done** (`de891f6`, `7bcb138`). Our colours, title and Home by default, the Causality Tools mark, Complete Setup and Undo Setup ([Studio](Studio#the-look-home-and-setup)). Owes: Home by keyboard alone and with a screen reader, its Open a folder button, and setup on a Mac set to Dark, checked by hand |
 | AT-006 Manifest contract | 002 | Next. Versioned JSON Schema, valid and invalid fixtures, path-traversal and remote rejection |
 | AT-007 Workspace planner | 006 | Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
 | AT-008 Launcher spike | 007 | Command-line bootstrap that picks a profile and opens the real workspace |

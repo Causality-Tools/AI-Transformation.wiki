@@ -40,8 +40,10 @@ ships the Wiki Viewer, which has users; [Baseline](Baseline) records what it con
    - `npm run check` type-checks.
 6. **Nothing private in this public repository.**
    - Fixtures and demo data are made up.
-   - No organisation or client names, deployment brand, tenant addresses, identities, keys or signing material.
-   - The working name is "AI Transformation"; a deployment's own brand will be configuration, kept elsewhere.
+   - No client names, deployment brand, tenant addresses, identities, keys or signing material.
+   - The product's own brand is public: the working name "AI Transformation", and the Causality Tools name and mark
+     (amended 15 December 2026, ticket AT-021). The Apache-2.0 licence does not cover the name and mark, and the
+     README says so. Any other deployment's brand will be configuration, kept elsewhere.
 7. **Grow the layout only when needed.** The proposed split into `apps/` and `packages/` waits until a second
    deliverable, such as a launcher, needs it.
 
@@ -49,3 +51,5 @@ ships the Wiki Viewer, which has users; [Baseline](Baseline) records what it con
 - Studio features need `npm run build` before they run, and packaging must build first.
 - The Wiki Viewer keeps running from source with no build.
 - Existing installs update in place under the same id.
+- The look reaches only as far as the public API does. The logo VS Code draws in an empty window is part of the
+  application and has no setting, so Home fills the window instead.

@@ -26,6 +26,10 @@ Defined in `src/design/tokens.mts`; webviews read them as `--at-*` CSS custom pr
 | `border.control` | `#6B8096` | `#7A8CA0` | Boundary of a control |
 | `status.warning` | `#F8CC7E` | `#805000` | Warnings, always with a label |
 | `status.error` | `#FF9B95` | `#B3261E` | Errors, always with a label |
+| `mark.top` | `#E2E8F0` | `#475569` | The mark's top circle, darker on a light background |
+| `mark.left` | `#38BDF8` | `#38BDF8` | The mark's left circle |
+| `mark.right` | `#F59E0B` | `#F59E0B` | The mark's right circle |
+| `mark.line` | `#94A3B8` | `#94A3B8` | The mark's lines |
 | `syntax.*` | | | Comments, keywords, strings, numbers, types and functions in the editor |
 
 ## Contrast
@@ -48,9 +52,12 @@ high-contrast themes, the tokens defer to the theme's own colours.
   committed files drift from the tokens.
 - **Webviews:** `dist/webview/tokens.css`, defined per theme kind from the `vscode-dark`, `vscode-light` and
   high-contrast classes VS Code puts on a webview's body.
-- **Icon:** `media/studio.svg`, a placeholder mark for the activity bar and the Overview tab.
+- **The Causality Tools mark:** redrawn from the Causality Tools app icon in `src/design/mark.mts`. Home draws it,
+  and `npm run build` writes `media/mark-dark.svg` and `media/mark-light.svg` for its tab. In high contrast it is one
+  colour, the theme's own text colour. The Apache-2.0 licence does not cover it.
+- **Icon:** `media/studio.svg`, a placeholder for the activity bar and the Overview tab.
 
 ## Still to come
 
-Approved brand values and typography, a wordmark, a product icon theme, a file icon theme, and designs for the
+Approved brand values and typography, the original artwork for the mark, a wordmark, a product icon theme, a file icon theme, and designs for the
 loading, empty and error states of each new view.
