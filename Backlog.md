@@ -30,9 +30,9 @@ its tests pass, its documentation is current and what is still owed is said on i
 | AT-022 Project and repositories on the Overview | 006 | **Done** (`78c6746`, `5e35869`). The project file at the top of the folder gives the Overview its name and repositories: branch, uncommitted files, commits to push and pull, read through VS Code's own Git support ([Studio](Studio#repositories)) |
 | AT-009 Provider contract | 006 | **Done** (`a32394b`). One shape for live data, with its source, its time and whether it is live, out of date or refused; a made-up provider for tests ([ADR 0003](Decisions#adr-0003-live-data-is-read-only-dated-and-fetched-as-the-person)) |
 | AT-010 Azure DevOps sign-in and backlog | 009 | **Built** (`1282b8c`, `5e35869`). Sign-in through VS Code, the current sprint or the open items, and each item's details, read-only ([Studio](Studio#the-backlog)). Owes: the sign-in and a real project's answers, checked by a person with an account |
-| AT-007 Workspace planner | 006 | After AT-011. Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
+| AT-007 Workspace planner | 006 | Next, unless AT-011 is put first. Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
 | AT-008 Launcher spike | 007 | Command-line bootstrap that picks a profile and opens the real workspace |
-| AT-011 Azure DevOps pull requests and pipelines | 010 | Proposed next, with the same sign-in. Real pull request, build and run links; pipeline definition kept apart from run status |
+| AT-011 Azure DevOps pull requests and pipelines | 010 | Proposed, with the same sign-in; its place against AT-007 is not decided. Real pull request, build and run links; pipeline definition kept apart from run status |
 | AT-012 Role presentation | 005, 010, 011 | Developer and PM modes; a made-up client presentation with nothing hidden leaking |
 | AT-013 Secure distribution | 008, 012 | A verified artifact channel; install, update and rollback tested |
 | AT-014 Pilot readiness | 013 | Test matrix, security review, supported platforms, documentation, a real project owner's approval |
