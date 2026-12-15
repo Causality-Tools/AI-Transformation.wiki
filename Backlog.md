@@ -24,8 +24,8 @@ its tests pass, its documentation is current and what is still owed is said on i
 | AT-002 Architecture ADR | 001 | **Done** (`945d325`). [ADR 0001](Decisions) |
 | AT-003 Design system | 002 | **Done** (`953f49d`, `9996a6c`). Tokens, contrast test, two colour themes, placeholder icon. Owes: brand review of the palette |
 | AT-004 Studio navigation | 002, 003 | **Done** (`28a6b1c`, `3137ef2`). Activity bar entry, sections, shared wiki tree, React Overview. Owes: the Overview's buttons, high contrast and a screen reader checked by hand |
-| AT-005 Overview vertical slice | 004 | Next. A made-up demo project, clearly marked as a demo, with real drill-down actions and empty and error states |
-| AT-006 Manifest contract | 002 | Versioned JSON Schema, valid and invalid fixtures, path-traversal and remote rejection |
+| AT-005 Overview vertical slice | 004 | **Done** (`123fa86`). Project Atlas, a made-up demo in its own panel, marked as a demo throughout; cards counted from their lists, drill-down to items, pull requests, runs, wiki pages and read-only files; error and empty states ([Studio](Studio#the-demo-project)). Owes: the demo by keyboard alone, in high contrast and with a screen reader, checked by hand |
+| AT-006 Manifest contract | 002 | Next. Versioned JSON Schema, valid and invalid fixtures, path-traversal and remote rejection |
 | AT-007 Workspace planner | 006 | Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
 | AT-008 Launcher spike | 007 | Command-line bootstrap that picks a profile and opens the real workspace |
 | AT-009 Provider contract | 006 | Provider-neutral types, capabilities, provenance, a fake provider and fixtures |
