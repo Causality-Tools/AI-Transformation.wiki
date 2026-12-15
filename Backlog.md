@@ -1,0 +1,42 @@
+The one ordered backlog. Work goes in arcs, each built end to end before the next starts. A ticket is done when
+its tests pass, its documentation is current and what is still owed is said on its line.
+
+## Epics
+
+| Epic | Priority | Exit condition |
+|---|---|---|
+| E0 Baseline | P0 | The starting point recorded and protected by tests ([Baseline](Baseline)) |
+| E1 Brand and shell | P0 | Design tokens, themes, the Studio entry, Overview and Wiki, a made-up demo project |
+| E2 Project composition | P0 | Project manifest and schema, safe checkout planning, a real multi-folder workspace opens, developer and PM modes |
+| E3 Delivery connectors | P0 | Read-only Azure DevOps backlog, repositories and pipelines, each with its source and freshness |
+| E4 Installer | P0/P1 | A verified launcher that installs, repairs and updates |
+| E5 Production workbench | P1 | A real project pilot, authorised backlog edits, quality evidence, search, accessibility, reporting |
+| E6 Security and rollout | P1 | Threat model, policy, cache and revocation, audit, release rings, support |
+| E7 Companion integration | P2 | A pinned contract with Causal Companion; deterministic and System 1 routing; grounded answers; wiki proposals |
+| E8 Project graph | P2 | Traceability, impact analysis and provenance, scoped to one project |
+| E9 Client-facing experience | P2 | Approved report export, then an authenticated web view with its own data boundary |
+
+## Tickets
+
+| Ticket | Depends on | State |
+|---|---|---|
+| AT-001 Capture baseline | — | **Done** (`747c4e9`). Baseline `caefb8a` recorded; host suite on made-up wikis |
+| AT-002 Architecture ADR | 001 | **Done** (`945d325`). [ADR 0001](Decisions) |
+| AT-003 Design system | 002 | **Done** (`953f49d`, `9996a6c`). Tokens, contrast test, two colour themes, placeholder icon. Owes: brand review of the palette |
+| AT-004 Studio navigation | 002, 003 | **Done** (`28a6b1c`, `3137ef2`). Activity bar entry, sections, shared wiki tree, React Overview. Owes: the Overview's buttons, high contrast and a screen reader checked by hand |
+| AT-005 Overview vertical slice | 004 | Next. A made-up demo project, clearly marked as a demo, with real drill-down actions and empty and error states |
+| AT-006 Manifest contract | 002 | Versioned JSON Schema, valid and invalid fixtures, path-traversal and remote rejection |
+| AT-007 Workspace planner | 006 | Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
+| AT-008 Launcher spike | 007 | Command-line bootstrap that picks a profile and opens the real workspace |
+| AT-009 Provider contract | 006 | Provider-neutral types, capabilities, provenance, a fake provider and fixtures |
+| AT-010 Azure DevOps sign-in and backlog | 009 | Delegated sign-in, read-only queries, paging, permissions and freshness |
+| AT-011 Azure DevOps repositories and pipelines | 010 | Real pull request, build and run links; pipeline definition kept apart from run status |
+| AT-012 Role presentation | 005, 010, 011 | Developer and PM modes; a made-up client presentation with nothing hidden leaking |
+| AT-013 Secure distribution | 008, 012 | A verified artifact channel; install, update and rollback tested |
+| AT-014 Pilot readiness | 013 | Test matrix, security review, supported platforms, documentation, a real project owner's approval |
+| AT-015 Deterministic evidence links | 009, 011 | Requirement to code to build, from exact links first |
+| AT-016 Companion contract spike | 002 | Pin a Causal Companion commit, list the gaps, a null adapter, an integration ADR |
+| AT-017 System 1 impact evaluation | 015, 016 | A labelled dataset, a baseline, measured recall and precision, shadow mode |
+| AT-018 Wiki proposal review | 017 | Cited sources, base revision, diff, explicit review, stale proposals rejected, hand-off as a pull request |
+| AT-019 Graph exploration | 015, 017 | A bounded graph with provenance, candidate labels and access revocation |
+| AT-020 Grounded project assistance | 016–019 | Policy-bound answers, the route reported, citations checked, a degraded mode |
