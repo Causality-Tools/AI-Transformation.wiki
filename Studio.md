@@ -42,7 +42,10 @@ the demo never shows the time it was opened, because nothing was read.
   beside it. Sprint progress is by item, not effort, and leaves removed items out. There is no health,
   security or "on track" score. Risks, Quality & Evidence and Project Graph say "Not available yet".
 - **What opens.** A wiki page opens in the Markdown preview. A source or pipeline file opens read-only: a person
-  cannot type into it or save it. Nothing opens a web address.
+  cannot type into it or save it. Nothing opens a web address. Coming back to the demo tab finds the screen you
+  left: the panel keeps it while hidden.
+- **Never a workspace wiki.** Wiki discovery skips `examples/demo-atlas`, so a clone of the repository does not
+  list the demo wiki in the Wiki view or on the Overview.
 - **The data** is in the repository's `examples/demo-atlas/`: `project.json`, a six-page Azure DevOps-style wiki
   with an `.order` file, and two small repositories. All of it is invented, and people appear only by role
   ("Developer A"). The extension checks the file whole and refuses it if anything is wrong, such as an unknown
@@ -105,11 +108,15 @@ malformed id or a message over 64 KB. Neither panel accepts the other's state. N
   - a demo wiki page opens in the preview, every link on every page leads to a page that exists, and the
     contents list works;
   - a demo file cannot be typed into or saved, while the same typing reaches an ordinary editor;
-  - the demo opens nothing it did not offer.
+  - the demo opens nothing it did not offer;
+  - a copy of the demo wiki in the workspace is not found as a wiki.
 - **Looked at** in dark and light: each card, a pull request, a run, the items and an item, with focus moving to
   each new screen's heading.
+- **Driven with real clicks** in the packed extension: the Overview's **Open the demo project**; a pull request's
+  **Open read-only** and a work item's **Open the page**, each returning to the same demo screen; and, with
+  `project.json` broken, the error card and its reason, then **Retry** once the file was repaired.
 - **Still to check by hand:**
-  - the Overview's **Open** and **Show all pages** buttons, and the demo's buttons with the mouse;
+  - the Overview's **Open** and **Show all pages** buttons;
   - the demo with the keyboard alone;
   - both panels in a high-contrast theme and with a screen reader.
 - **Known limit:** the Markdown preview's path bar shows where the extension is installed, which includes the
