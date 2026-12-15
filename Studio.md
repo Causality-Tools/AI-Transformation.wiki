@@ -31,8 +31,13 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 - **What it writes:** only settings that are not already right. On untouched settings that is one,
   `window.autoDetectColorScheme`.
 - **High contrast:** the colours are left alone.
-- **Undo Setup** puts the earlier values back exactly, and leaves any setting changed since. The earlier values are
-  kept before the first write. If VS Code cannot save a setting, setup puts back what it wrote and says why.
+- **Light or dark afterwards:** the Overview has **Light**, **Dark** and **Match computer** at the top right, with the
+  one in use marked. **AI Transformation: Switch Between Light and Dark** does the same from the Command Palette. Both
+  say so when the folder's own settings win. The switch is hidden under a high-contrast theme. Someone who picked light
+  or dark before setup is not offered the computer's choice instead.
+- **Undo Setup** puts the earlier values back exactly, and takes back a choice made with the switch too. Any other
+  setting changed since is left alone. The earlier values are kept before the first write. If VS Code cannot save a
+  setting, setup puts back what it wrote and says why.
 
 ![Home after setup, light theme](images/home-light.png)
 
@@ -46,6 +51,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 - **The Overview** (command **AI Transformation: Open Overview**) is a dashboard in the editor area. It shows only
   what the extension has read:
   - the wikis in the workspace and their page counts, each with a button that opens its first page;
+  - the switch between light, dark and matching the computer;
   - where the figures came from, and when the wikis were last read from disk (not when the panel was drawn);
   - a card for each planned section, saying that no data source is connected;
   - a button, **Open the demo project**.
@@ -120,7 +126,8 @@ src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
 | Webview | `wiki.show` | none |
 | Webview | `wiki.open` | `{ wikiId }` |
 | Webview | `demo.show` | none |
-| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections }` |
+| Webview | `look.pick` | `{ look }`: `light`, `dark` or `auto` |
+| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look }` |
 | Demo | `demo.ready`, `demo.retry` | none |
 | Demo | `demo.open` | `{ target }`, an opaque id the demo offered |
 | Extension | `demo.state` | the demo project, every part marked `source: "demo"` |
@@ -141,6 +148,7 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
   - the demo data: it loads, every file it offers exists, 21 kinds of broken file are refused, each number
     equals the length of its list, and an empty project shows zeros;
   - setup and undo on made-up settings: untouched, the person's own, high contrast, changed since, and run twice;
+  - the light and dark switch: each look from any other, and Undo Setup after any run of picks;
   - the webviews rendered to HTML with React's server renderer: Home before, after and on a failed setup; the demo
     marked on every card, its error and empty states, and no demo wording on the Overview.
 - **Host tests** (`npm run test:host`), also run against the packed extension:
@@ -163,7 +171,8 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
   - on a Mac set to Light: our Dark at first, Light after Complete Setup, Dark again after Undo;
   - with Monokai chosen: Monokai stays until setup, the notification names it, and Undo brings it back;
   - a settings file VS Code cannot write, a window with no folder, and a high-contrast theme;
-  - the update from 0.3.1, and a restart with Home as the only tab.
+  - the update from 0.3.1, and a restart with Home as the only tab;
+  - each choice on the Overview's light and dark switch, quick clicks, and the choice kept after a restart.
 - **Still to check by hand:**
   - the Overview's **Open** and **Show all pages** buttons;
   - the demo with the keyboard alone;

@@ -53,9 +53,9 @@ high-contrast themes, the tokens defer to the theme's own colours.
 - **Webviews:** `dist/webview/tokens.css`, defined per theme kind from the `vscode-dark`, `vscode-light` and
   high-contrast classes VS Code puts on a webview's body.
 - **The Causality Tools mark:** redrawn from the Causality Tools app icon in `src/design/mark.mts`. Home draws it,
-  and `npm run build` writes `media/mark-dark.svg` and `media/mark-light.svg` for its tab. In high contrast it is one
+  and `npm run build` writes `media/mark-dark.svg` and `media/mark-light.svg` for every panel's tab. In high contrast it is one
   colour, the theme's own text colour. The Apache-2.0 licence does not cover it.
-- **Icon:** `media/studio.svg`, a placeholder for the activity bar and the Overview tab.
+- **Icon:** `media/studio.svg`, a placeholder for the activity bar and the Overview's heading.
 
 ## Still to come
 
