@@ -54,3 +54,31 @@ ships the Wiki Viewer, which has users; [Baseline](Baseline) records what it con
 - Existing installs update in place under the same id.
 - The look reaches only as far as the public API does. The logo VS Code draws in an empty window is part of the
   application and has no setting, so Home fills the window instead.
+
+## ADR 0002: A project is described by one plain file
+
+**Status:** accepted, 15 December 2026 (ticket AT-006).
+
+**Context.** Setting up a workspace and fetching live data both need to know what a project is made of. That
+description will be passed between people, so it has to be safe to open when someone else wrote it.
+
+**Decision.**
+
+1. **One JSON file, ending `.ai-project.json`**, with a version number. An unknown field or version is refused, so a
+   mistake is never passed over in silence.
+2. **It says what, never how.** No command, hook, environment variable or secret has a field. Signing in is each
+   person's own.
+3. **Two hosts over `https://`**: Azure DevOps in the cloud and GitHub, and only the organisation the file names. SSH and
+   Azure DevOps Server wait until someone needs them.
+4. **The rules are written once** and serve both VS Code and the extension. No schema library was added: the extension
+   reads the few keywords it uses, and the host tests compare it with VS Code's own checker.
+5. **Every file has a confidentiality label** from the start, because a field made compulsory later would break files.
+   Nothing acts on it yet.
+6. **Nothing is included before something uses it.** Role profiles and AI settings wait for their tickets.
+7. **Real project files stay out of the public repository**, which ignores them. Only made-up ones are committed.
+
+**Consequences.**
+- A good file is well formed and safe to plan from. It does not show that a repository exists or that a person may
+  read it.
+- A field added later must be optional, or come with a new version number.
+- An older extension refuses a file that uses a newer field. A newer version number also gets the advice to update.

@@ -26,8 +26,8 @@ its tests pass, its documentation is current and what is still owed is said on i
 | AT-004 Studio navigation | 002, 003 | **Done** (`28a6b1c`, `3137ef2`). Activity bar entry, sections, shared wiki tree, React Overview. Owes: the Overview's buttons, high contrast and a screen reader checked by hand |
 | AT-005 Overview vertical slice | 004 | **Done** (`123fa86`, `b8722c4`). Project Atlas, a made-up demo in its own panel, marked as a demo throughout; cards counted from their lists, drill-down to items, pull requests, runs, wiki pages and read-only files; error and empty states ([Studio](Studio#the-demo-project)). Owes: the demo by keyboard alone, in high contrast and with a screen reader, checked by hand |
 | AT-021 Brand shell and setup | 004, 005 | **Done** (`de891f6`, `7bcb138`, `90fe08f`, `9e02ca6`). Our colours, title and Home by default, the Causality Tools mark, Complete Setup and Undo Setup, a light and dark switch on the Overview ([Studio](Studio#the-look-home-and-setup)). Owes: Home by keyboard alone and with a screen reader, its Open a folder button, and setup on a Mac set to Dark, checked by hand |
-| AT-006 Manifest contract | 002 | Next. Versioned JSON Schema, valid and invalid fixtures, path-traversal and remote rejection |
-| AT-007 Workspace planner | 006 | Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
+| AT-006 Manifest contract | 002 | **Done** (`08db935`). A project file, `*.ai-project.json`: suggestions and checks while writing, **Check Project File**, a made-up example, and 61 bad files refused ([Studio](Studio#the-project-file)) |
+| AT-007 Workspace planner | 006 | Next. Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
 | AT-008 Launcher spike | 007 | Command-line bootstrap that picks a profile and opens the real workspace |
 | AT-009 Provider contract | 006 | Provider-neutral types, capabilities, provenance, a fake provider and fixtures |
 | AT-010 Azure DevOps sign-in and backlog | 009 | Delegated sign-in, read-only queries, paging, permissions and freshness |

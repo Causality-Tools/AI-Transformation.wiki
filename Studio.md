@@ -1,4 +1,4 @@
-The Studio is AI Transformation's own part of the VS Code window (tickets AT-004, AT-005 and AT-021). It sits beside the
+The Studio is AI Transformation's own part of the VS Code window (tickets AT-004 to AT-006 and AT-021). It sits beside the
 native editor, Source Control, Search and terminal, which stay as they are.
 
 ## The look, Home and setup
@@ -97,11 +97,50 @@ the demo never shows the time it was opened, because nothing was read.
 
 ![A work item in the demo, light theme](images/demo-item-light.png)
 
+## The project file
+
+A project file says what a project is made of and where each part lives. Its name ends in `.ai-project.json`. Today the
+extension checks one; setting up a workspace from it is AT-007, and live data from AT-009 on. Why it is as it is:
+[ADR 0002](Decisions#adr-0002-a-project-is-described-by-one-plain-file).
+
+| Field | What it holds |
+|---|---|
+| `schemaVersion` | `1` |
+| `projectId`, `displayName` | A short name that never changes, and the name people see |
+| `classification` | `internal`, `client-confidential` or `restricted`. A label only: nothing uses it yet |
+| `providers` | Where the parts live, each under a short name: Azure DevOps in the cloud (`organization`, `project`) or GitHub (`owner`) |
+| `wikis`, `repositories` | For each: `id`, `provider`, `remote` (its address), `path` (its folder), `branch` and, if wanted, `required` |
+| `backlog` | Optional: its `provider` and, if wanted, its `team` |
+| `pipelines` | Optional. For each: `provider`, `definitionId` and `label` |
+
+**Help while writing.** VS Code suggests the fields, explains each and underlines mistakes as they are typed. In an
+empty file, **New project** fills in a whole one. **AI Transformation: Check Project File** checks the file in front, or
+one found in the workspace, says how many problems it has and opens the Problems panel.
+
+**What is refused**
+
+- **Anything unknown.** Commands, hooks, environment variables and passwords have no field, so they cannot be there.
+- **Addresses** other than `https://` ones on Azure DevOps in the cloud or GitHub; with a user name, password, token, port,
+  query or fragment; or of a different organisation from the one its provider names.
+- **Folders** outside the project, hidden, inside one another, the same but for capitals, or with a name Windows keeps
+  for itself, such as `aux`.
+- **Branch names** that Git could read as an option.
+- **The same** id, address or pipeline twice, a field written twice, and a provider the file does not have.
+
+A message never repeats an address, because it could hold a token.
+
+**What the check does not do.** It reads the open file only. It does not look at folders or contact an address, so it
+cannot say that a repository exists. AT-007 must check each folder again on disk, where a link could lead elsewhere.
+
+**Real project files are never in the public repository.** Git ignores them there. The one exception is made up:
+`examples/demo-atlas/atlas.ai-project.json`.
+
 ## How it is built
 
 ```text
 src/extension.js        the Wiki Viewer; loads the Studio inside a guard
-src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, message protocol
+src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, message protocol
+schemas/                the project file's JSON Schema, built from src/studio/projectSchema.mts
 webview/                React apps for Home, the Overview and the demo, a folder each, bundled into dist/webview
 examples/demo-atlas/    the made-up demo project
 src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
@@ -112,6 +151,10 @@ src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
   the same warning. The host suite has been run with no bundle: every wiki check still passed.
 - **When it starts.** With every window (`onStartupFinished`), so that Home can open. It looks for wikis once in
   each window.
+- **The project file's rules are written once**, in `src/studio/projectSchema.mts`. The build writes them out as the
+  JSON Schema that VS Code reads, and the extension's own check reads the same object. What a schema cannot say is in
+  `projectFile.mts`, and the extension reports only that part, so nothing is listed twice. If VS Code's JSON checks are
+  off, the extension reports everything.
 - **The webviews.**
   - They load only `dist/webview`.
   - Their content security policy allows scripts by a fresh nonce only, and no inline styles.
@@ -149,6 +192,8 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
     equals the length of its list, and an empty project shows zeros;
   - setup and undo on made-up settings: untouched, the person's own, high contrast, changed since, and run twice;
   - the light and dark switch: each look from any other, and Undo Setup after any run of picks;
+  - project files: the made-up one is good, 61 bad ones are each refused at the right field, and every problem is listed
+    at once;
   - the webviews rendered to HTML with React's server renderer: Home before, after and on a failed setup; the demo
     marked on every card, its error and empty states, and no demo wording on the Overview.
 - **Host tests** (`npm run test:host`), also run against the packed extension:
@@ -160,6 +205,8 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
     contents list works;
   - a demo file cannot be typed into or saved, while the same typing reaches an ordinary editor;
   - the demo opens nothing it did not offer;
+  - each bad project file is reported by VS Code or by the extension, never by both and never by neither, and the good
+    one by neither; the fields are suggested; a clash appears as it is typed and goes when it is put right;
   - a copy of the demo wiki in the workspace is not found as a wiki.
 - **Looked at** in dark and light: each card, a pull request, a run, the items and an item, with focus moving to
   each new screen's heading.
@@ -172,6 +219,8 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
   - with Monokai chosen: Monokai stays until setup, the notification names it, and Undo brings it back;
   - a settings file VS Code cannot write, a window with no folder, and a high-contrast theme;
   - the update from 0.3.1, and a restart with Home as the only tab;
+  - a project file with three mistakes, checked from the Command Palette, then put right; and a new one from **New
+    project**, by keyboard;
   - each choice on the Overview's light and dark switch, quick clicks, and the choice kept after a restart.
 - **Still to check by hand:**
   - the Overview's **Open** and **Show all pages** buttons;
@@ -180,6 +229,8 @@ malformed id or a message over 64 KB. No panel accepts another's state. No messa
   - Home by keyboard alone, its **Open a folder** button, and setup on a Mac set to Dark;
   - every panel with a screen reader.
 - **Known limits:**
+  - A project file takes no SSH address, no Azure DevOps Server, and no Azure DevOps name with characters other than
+    letters, digits, spaces, dots, dashes and underscores.
   - The Markdown preview's path bar shows where the extension is installed, which includes the home folder's name.
     That bar is VS Code's own.
   - In a folder the person has not trusted, VS Code turns the extension off, so the look and Home are gone there.
