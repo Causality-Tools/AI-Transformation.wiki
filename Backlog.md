@@ -32,13 +32,14 @@ its tests pass, its documentation is current and what is still owed is said on i
 | AT-010 Azure DevOps sign-in and backlog | 009 | **Built** (`1282b8c`, `5e35869`). Sign-in through VS Code, the current sprint or the open items, and each item's details, read-only ([Studio](Studio#the-backlog)). Owes: the sign-in and a real project's answers, checked by a person with an account |
 | AT-023 Team report from Claude Code | 022 | **Done** (`d1d39bd`). **Assess team** picks repositories and a period, writes the brief and opens Claude Code with the request filled in; the report's data has a fixed form that is checked ([ADR 0004](Decisions#adr-0004-claude-code-writes-team-reports-and-the-person-sends-the-request)) |
 | AT-024 Team Skills section | 023 | **Done** (`d1d39bd`). A card, a comparison table and a profile of each person, marked as unchecked until a person checks it; a made-up report in the demo ([Studio](Studio#team-skills)). Owes: the screens by keyboard alone and with a screen reader, checked by hand |
-| AT-007 Workspace planner | 006 | Next, unless AT-011 is put first. Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
+| AT-011 Azure DevOps pull requests | 010 | **Built** (`1ba4bfd`). One sign-in for every card; open, awaiting review and merged, each with its reviewers, work items and the runs that checked it ([Studio](Studio#pull-requests)). Owes: a real project's answers, checked by a person with an account, and the branch name its runs are found by |
+| AT-025 Azure DevOps pipelines | 011 | **Built** (`e04043a`). Each pipeline's latest run and last success, what failed first; a run's stages, with its definition file kept apart ([Studio](Studio#pipelines)). Owes: a real project's answers, checked by a person with an account |
+| AT-007 Workspace planner | 006 | Next. Idempotent checkout plan, safe clone and reuse, never reset or stash, PM mode without code |
 | AT-008 Launcher spike | 007 | Command-line bootstrap that picks a profile and opens the real workspace |
-| AT-011 Azure DevOps pull requests and pipelines | 010 | Proposed, with the same sign-in; its place against AT-007 is not decided. Real pull request, build and run links; pipeline definition kept apart from run status |
-| AT-012 Role presentation | 005, 010, 011 | Developer and PM modes; a made-up client presentation with nothing hidden leaking |
+| AT-012 Role presentation | 005, 010, 011, 025 | Developer and PM modes; a made-up client presentation with nothing hidden leaking |
 | AT-013 Secure distribution | 008, 012 | A verified artifact channel; install, update and rollback tested |
 | AT-014 Pilot readiness | 013 | Test matrix, security review, supported platforms, documentation, a real project owner's approval |
-| AT-015 Deterministic evidence links | 009, 011 | Requirement to code to build, from exact links first |
+| AT-015 Deterministic evidence links | 009, 011, 025 | Requirement to code to build, from exact links first |
 | AT-016 Companion contract spike | 002 | Pin a Causal Companion commit, list the gaps, a null adapter, an integration ADR |
 | AT-017 System 1 impact evaluation | 015, 016 | A labelled dataset, a baseline, measured recall and precision, shadow mode |
 | AT-018 Wiki proposal review | 017 | Cited sources, base revision, diff, explicit review, stale proposals rejected, hand-off as a pull request |
