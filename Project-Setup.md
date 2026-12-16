@@ -39,6 +39,7 @@ project manager can take the wikis alone.
 - **A branch that does not exist** is named, and the project file can be put right with one click. Nothing else in the file changes.
 - **A clone kept elsewhere** that VS Code offers instead is not used: Claude would not find it in the folder.
 - **If one fails,** the rest go on, and the reason is shown with a way to Git's log.
+- **Known fault in 0.10.0:** a wiki that has just been cloned is not listed until **Wiki: Refresh** is run or the window reloads.
 
 `assumption`: nobody needs one clone shared between two projects.
 
@@ -62,13 +63,15 @@ reach Azure DevOps:
   made. It needs Node.js.
 - **Claude can change Azure DevOps, with a yes each time.** The list of what to ask about was compared with what the connector itself
   marks as able to change something, and matched. An ask rule holds in every mode, auto mode included.
-- **The Claude card on the Overview** says what Claude can and cannot see, and what is still to set up. It cannot tell whether the
+- **The Claude card on the Overview** (pictured below) says what Claude can and cannot see, and what is still to set up. It cannot tell whether the
   connection has been approved, and says so.
 - **GitHub:** code, wikis and history come from the clones. Claude has no connection to its pull requests and issues, because GitHub's
   own connector needs a token pasted into Claude Code.
 - **A team folder**, named once in each person's settings, can hold the team's `ORG_BRIEFING.md` and its skills. They are copied into each
   project.
 - **Off for `restricted` projects.** Claude Code sends what it reads to Anthropic, through the person's own account.
+
+![What Claude can see, in a made-up project](images/claude-card.png)
 
 ## For the rest of a team
 

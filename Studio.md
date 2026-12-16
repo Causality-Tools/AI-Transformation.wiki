@@ -1,5 +1,6 @@
-The Studio is AI Transformation's own part of the VS Code window (tickets AT-004 to AT-006, AT-009 to AT-011 and AT-021 to AT-026). It sits beside the
-native editor, Source Control, Search and terminal, which stay as they are.
+The Studio is AI Transformation's own part of the VS Code window (tickets AT-004 to AT-006, AT-009 to AT-011 and AT-021 to AT-029). It sits beside the
+native editor, Source Control, Search and terminal, which stay as they are. Making a project,
+cloning it and setting up Claude have [their own page](Project-Setup).
 
 ## The look, Home and setup
 
@@ -45,8 +46,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 
 - **An activity bar entry, "AI Transformation"**, opening a side bar with two views:
   - **Studio** lists the sections. Overview, Living Wiki, Backlog, Pull Requests, Pipelines, Repositories, Claude and
-    Team Skills work.
-    Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
+    Team Skills work. Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
   - **Living Wiki** is the Wiki Viewer's page tree, shared with the Explorer's Wiki view: the same pages in the
     same order. The current page is highlighted in whichever view is showing.
 - **The Overview** (command **AI Transformation: Open Overview**) is a dashboard in the editor area. It shows only
@@ -58,7 +58,8 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
     [repositories](#repositories), its [team reports](#team-skills), and [what Claude can see](Project-Setup#set-up-claude);
   - where the figures came from, and when the wikis were last read from disk (not when the panel was drawn);
   - a card for each section still planned, saying that no data source is connected;
-  - a button, **Open the demo project**.
+  - how many wikis and repositories are not on this computer, with **Clone what is missing**;
+  - with no project file, **New project** and **Open the demo project**.
 
 ![The Overview of a made-up project](images/overview-project-dark.png)
 
@@ -157,7 +158,7 @@ one that last did is shown too. **Failed** counts the pipelines whose latest fin
 ## Team Skills
 
 A report on each contributor's skill level, competency and effectiveness, with the evidence, written by Claude Code when the
-person asks. It is the one part of the Studio that needs AI, and the rest works without it. Why it works this way:
+person asks. Only this and [Set Up Claude](Project-Setup#set-up-claude) have to do with AI, and the rest works without it. Why it works this way:
 [ADR 0004](Decisions#adr-0004-claude-code-writes-team-reports-and-the-person-sends-the-request).
 
 ![A team report in the demo project](images/team-report-dark.png)
@@ -276,12 +277,12 @@ cannot say that a repository exists. [Cloning](Project-Setup#clone-what-is-missi
 ## How it is built
 
 ```text
-src/extension.js        the Wiki Viewer; loads the Studio inside a guard
+src/extension.js        the Wiki Viewer; loads the Studio inside a guard, and steps aside for a copy under the old ID
 src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, repositories, the Azure DevOps and GitHub sign-ins and their readers (backlog, pull requests, pipelines), team reports and the instructions for them, making a project, cloning and Claude's files, message protocol
 schemas/                the project file's JSON Schema, built from src/studio/projectSchema.mts
 webview/                React apps for Home, the Overview and the demo, a folder each, bundled into dist/webview
 examples/demo-atlas/    the made-up demo project
-src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
+src/design/*.mts        tokens, contrast, CSS, colour themes, the mark and the icon
 ```
 
 - **Isolation.** `src/extension.js` loads `dist/studio.js` inside a guard. If the bundle is missing or fails,
@@ -378,7 +379,7 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   - on a Mac set to Light: our Dark at first, Light after Complete Setup, Dark again after Undo;
   - with Monokai chosen: Monokai stays until setup, the notification names it, and Undo brings it back;
   - a settings file VS Code cannot write, a window with no folder, and a high-contrast theme;
-  - the update from 0.3.1, and a restart with Home as the only tab;
+  - a restart with Home as the only tab;
   - a project file with three mistakes, checked from the Command Palette, then put right; and a new one from **New
     project**, by keyboard;
   - each choice on the Overview's light and dark switch, quick clicks, and the choice kept after a restart.
@@ -386,7 +387,7 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
     sign-in, the sprint, the list, an item, a restart, offline, access lost and **Disconnect**; the token was nowhere in
     the profile;
   - the same for pull requests and pipelines: one **Connect** fills all three cards, a pull request leads to its run and the
-    run to its file, one card goes out of date alone, and a connection made in 0.7.0 still works after the update;
+    run to its file, and one card goes out of date alone;
   - the same for GitHub: either place connected alone, both together, and a refused sign-in.
 - **Against the real thing:** the backlog reader was given a real project's items, read through another tool. They came out right,
   and showed that a finished sprint was hiding the open items, since put right. GitHub's two questions were checked against

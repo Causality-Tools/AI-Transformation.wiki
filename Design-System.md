@@ -55,7 +55,8 @@ high-contrast themes, the tokens defer to the theme's own colours.
 - **The Causality Tools mark:** redrawn from the Causality Tools app icon in `src/design/mark.mts`. Home draws it,
   and `npm run build` writes `media/mark-dark.svg` and `media/mark-light.svg` for every panel's tab. In high contrast it is one
   colour, the theme's own text colour. The Apache-2.0 licence does not cover it.
-- **Icon:** `media/studio.svg`, a placeholder for the activity bar and the Overview's heading.
+- **Icons:** `media/studio.svg`, a placeholder for the activity bar and the Overview's heading; and `media/icon.png`, the
+  extension's own icon, which the build draws from the mark (`src/design/icon.mts`).
 
 ## Still to come
 

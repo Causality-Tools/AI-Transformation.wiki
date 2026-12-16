@@ -36,7 +36,8 @@ following the current page, and the tree refreshing after an edit.
 
 ## What must keep working
 
-- **Identity:** the extension's id, every id above, the `extendMarkdownIt` hook and the value Refresh returns.
+- **Identity:** every view, command and setting id above (the extension's own ID changed once, in 0.10.0:
+  [ADR 0001](Decisions)), the `extendMarkdownIt` hook and the value Refresh returns.
 - **Behaviour:**
   - `_Sidebar.md` and `.order` page order, including missing and unlisted pages;
   - nested pages, README folders and copied wikis without a root `.order`;
