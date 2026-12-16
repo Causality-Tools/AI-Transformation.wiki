@@ -39,7 +39,6 @@ project manager can take the wikis alone.
 - **A branch that does not exist** is named, and the project file can be put right with one click. Nothing else in the file changes.
 - **A clone kept elsewhere** that VS Code offers instead is not used: Claude would not find it in the folder.
 - **If one fails,** the rest go on, and the reason is shown with a way to Git's log.
-- **Known fault in 0.10.0:** a wiki that has just been cloned is not listed until **Wiki: Refresh** is run or the window reloads.
 
 `assumption`: nobody needs one clone shared between two projects.
 
@@ -84,7 +83,7 @@ such things and not in a public repository.
 | What | How |
 |---|---|
 | Addresses, the project file made from them, the files for Claude, and where a clone may go | Unit tests, with made-up names |
-| The whole path from Home to Claude's files | Once by machine on 0.10.0, packed, in a spare VS Code 1.150 on macOS, with made-up Azure DevOps answers and local stand-ins for the remotes |
+| The whole path from Home to Claude's files | By machine on 0.10.1, packed, in a spare VS Code 1.150 on macOS, with made-up Azure DevOps answers and local stand-ins for the remotes |
 | Another folder, without a sign-in | The same way |
 | The connection file | Read by Claude Code 2.1.289, which showed it as waiting for approval |
 | Not yet | A real organisation from start to finish, a real clone that needs a sign-in, Claude's first use of the connection, and Windows |
