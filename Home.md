@@ -2,7 +2,8 @@
 living wiki, backlog, repositories, pipelines and evidence into one place, for developers and project managers
 alike. Later, project intelligence comes from Causal Companion, where every claim links to its evidence.
 
-It is early work. Today the extension reads GitHub and Azure DevOps wikis in their own page order, gives VS Code the
+It is early work. Today the extension reads GitHub and Azure DevOps wikis in their own page order and edits their pages as
+they look, gives VS Code the
 Causality Tools look with a Home page and a one-click setup, and has a Studio side bar, an Overview dashboard and a
 made-up demo project. From a project file, which says what a project is made of, the Overview shows the project's
 repositories and, once the person signs in, its sprint and pipelines from Azure DevOps and its pull requests from Azure

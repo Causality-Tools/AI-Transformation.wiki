@@ -178,3 +178,26 @@ project file already says all of that.
 - The connector needs Node.js and is downloaded when it first runs.
 - The person can edit the ask rules, and Claude Code's own settings decide what they mean. They are a guard against mistakes, not a wall.
 - Someone who clones a project's folders elsewhere has to clone them again for this.
+
+## ADR 0006: Wiki pages are edited in VS Code's own Markdown editor
+
+**Status:** accepted, 16 December 2026 (ticket AT-030).
+
+**Context.** People want to edit a wiki page as it looks, not as Markdown. A wiki is kept in Git, so an editor that rewrites the
+whole file would bury each change. VS Code now has such an editor, under the MIT licence, which Microsoft still calls
+experimental.
+
+**Decision.**
+
+1. **Use VS Code's editor and bundle none.** It changes only the text typed over, and Microsoft maintains it.
+2. **Reading stays in the Markdown preview**, where our plugin puts Azure DevOps links, images and contents right. **Edit** and
+   **Done** swap one tab between the two, and **Done** saves.
+3. **Source text where there is no such editor.** The lowest VS Code version stays as it is.
+4. **Saving is all it does.** Committing and publishing stay with the person.
+5. **More only when people ask.** A bundled editor would draw Azure DevOps pages better, and cost a package, size and upkeep.
+
+**Consequences.**
+
+- Our plugin does not load in that editor, so some Azure DevOps markup shows there as written.
+- It can change under us with any VS Code release. The host tests open a page in it.
+- `assumption`: it stays in VS Code. If it goes, **Edit** falls back to the source text.

@@ -49,19 +49,32 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
     Team Skills work. Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
   - **Living Wiki** is the Wiki Viewer's page tree, shared with the Explorer's Wiki view: the same pages in the
     same order. The current page is highlighted in whichever view is showing.
-- **The Overview** (command **AI Transformation: Open Overview**) is a dashboard in the editor area. It shows only
-  what the extension has read:
+    The pencil beside a page, or above an open one, [edits it](#editing-a-wiki-page).
+- **The Overview** (command **AI Transformation: Open Overview**) is a dashboard in the editor area, its cards in
+  [columns](Design-System#layout). It shows only what the extension has read:
   - the wikis in the workspace and their page counts, each with a button that opens its first page;
   - the switch between light, dark and matching the computer;
   - the project's name and confidentiality label, from a project file at the top of the open folder;
   - the project's [backlog](#the-backlog), [pull requests](#pull-requests), [pipelines](#pipelines) and
     [repositories](#repositories), its [team reports](#team-skills), and [what Claude can see](Project-Setup#set-up-claude);
   - where the figures came from, and when the wikis were last read from disk (not when the panel was drawn);
-  - a card for each section still planned, saying that no data source is connected;
+  - one card naming the sections still planned, saying that no data source is connected;
   - how many wikis and repositories are not on this computer, with **Clone what is missing**;
   - with no project file, **New project** and **Open the demo project**.
 
 ![The Overview of a made-up project](images/overview-project-dark.png)
+
+## Editing a wiki page
+
+**Edit** opens the page in VS Code's own Markdown editor, where a person types into the page as it looks. **Done** saves it and
+goes back to reading. Why that editor: [ADR 0006](Decisions#adr-0006-wiki-pages-are-edited-in-vs-codes-own-markdown-editor).
+
+- **Only what is typed changes.** Tried on a sentence, a table cell and a word made bold: each changed its own line.
+- **Reading stays the default.** On Azure DevOps pages, root-relative links, sized images, `[[_TOC_]]` and `::: mermaid` show
+  as written in the editor and are kept.
+- **It starts ready to type**, by a default that applies to any Markdown file, until the person uses the editor's own lock.
+- **An older VS Code** without the editor opens the source text.
+- **Nothing is committed.** Saving changes the file on this computer. The demo's pages have no **Edit**.
 
 ## Repositories
 
@@ -79,7 +92,7 @@ branch, the uncommitted files, and the commits to push and to pull. **Open Sourc
 The backlog and pipelines cards read Azure DevOps. The pull requests card reads Azure DevOps and GitHub. Why they work this way:
 [ADR 0003](Decisions#adr-0003-live-data-is-read-only-dated-and-fetched-as-the-person).
 
-![The three cards of a made-up project](images/overview-azure-dark.png)
+![The cards of a made-up project, connected](images/overview-azure-dark.png)
 
 | State | What a card shows |
 |---|---|
@@ -355,23 +368,12 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
     definition file opened only from inside its clone;
   - team reports: the form asked for is the form that is read, 14 kinds of wrong file are refused, the overall figure, and
     the cautions on every screen.
-- **Host tests** (`npm run test:host`), also run against the packed extension:
-  - Home opens in an empty window, makes way for a page, returns, and stays closed once closed by hand;
-  - the look is there by default, and Complete Setup and Undo Setup change only the settings they should;
-  - the Studio views and commands are registered, and Open Overview opens the panel;
-  - Open Demo Project opens a tab titled "Project Atlas (demo)";
-  - a demo wiki page opens in the preview, every link on every page leads to a page that exists, and the
-    contents list works;
-  - a demo file cannot be typed into or saved, and the demo opens nothing it did not offer;
-  - each bad project file is reported by VS Code or by the extension, never by both and never by neither, and the good
-    one by neither; the fields are suggested; a clash appears as it is typed and goes when it is put right;
-  - a project file gives the Overview its name and two real clones, one of them behind a link, and nothing is asked of the
-    network before **Connect**;
-  - a team report is found, read and marked as checked, and the mark falls away when it changes; a `restricted` project
-    turns asking off;
-  - a copy of the demo wiki in the workspace is not found as a wiki.
+- **Host tests** (`npm run test:host`), also run against the packed extension: Home, the look and its setup; the views, panels
+  and commands; wiki pages, with **Edit** and **Done**; the demo, where nothing can be typed or opened that it does not offer; every
+  bad project file, reported once; two real clones; a team report; and nothing asked of the network before **Connect**. The README
+  lists them.
 - **Looked at** in dark and light: each card, a pull request, a run, the items and an item, with focus moving to
-  each new screen's heading.
+  each new screen's heading; and the Overview in one, two and three columns, signed out and in.
 - **Driven with real clicks** in the packed extension: opening the demo, a file and a page from it, each returning to the same
   screen; and, with `project.json` broken, the error card, then **Retry** once it was repaired.
 - **Installed in spare profiles and used with real clicks**, because VS Code always draws the theme of an extension
@@ -380,8 +382,7 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   - with Monokai chosen: Monokai stays until setup, the notification names it, and Undo brings it back;
   - a settings file VS Code cannot write, a window with no folder, and a high-contrast theme;
   - a restart with Home as the only tab;
-  - a project file with three mistakes, checked from the Command Palette, then put right; and a new one from **New
-    project**, by keyboard;
+  - the pencil in the tree and above a page, typing at once, and **Done**;
   - each choice on the Overview's light and dark switch, quick clicks, and the choice kept after a restart.
   - the backlog, with a stand-in for the sign-in and made-up Azure DevOps answers, in a copy never published: a refused
     sign-in, the sprint, the list, an item, a restart, offline, access lost and **Disconnect**; the token was nowhere in
