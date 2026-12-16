@@ -15,11 +15,13 @@ ships the Wiki Viewer, which has users; [Baseline](Baseline) records what it con
    public extension API. That means contribution points, tree views, webviews, commands, colour and icon themes,
    settings and profiles. It does not patch VS Code's files, inject CSS, call internal commands, or write
    VS Code's own settings stores.
-2. **Identity is kept.** The extension stays `causality-tools.wiki-viewer`. Every `wikiViewer.*` id, the
+2. **Identity is kept, but for one change.** The extension is `causality-tools.ai-transformation` since 0.10.0. It was
+   `causality-tools.wiki-viewer`, changed once before it was first published (amended 16 December 2026, ticket AT-029),
+   because a published name cannot be changed. Every `wikiViewer.*` id, the
    `extendMarkdownIt` hook and the value Refresh returns stay as they are; new commands and views are named
-   `aiTransformation.*`. The display name is "AI Transformation" since 0.4.1; it was "Wiki Viewer". It changes only
-   with a migration note in the README. A second extension would need its own decision, so that two copies of the
-   Markdown plugin never load.
+   `aiTransformation.*`. The display name is "AI Transformation" since 0.4.1; it was "Wiki Viewer". Either changes only
+   with a migration note in the README. With a copy under the old name installed, the new one does not start, so that two
+   copies of the Markdown plugin never load.
 3. **New code is TypeScript, beside the old.**
    - The three JavaScript files stay as they are.
    - New extension code goes in `src/studio/` and `src/design/`, in TypeScript; webviews go in `webview/`, in
@@ -51,7 +53,7 @@ ships the Wiki Viewer, which has users; [Baseline](Baseline) records what it con
 **Consequences.**
 - Studio features need `npm run build` before they run, and packaging must build first.
 - The Wiki Viewer keeps running from source with no build.
-- Existing installs update in place under the same id.
+- From 0.10.0 installs update in place. Earlier ones are replaced by hand, once.
 - The look reaches only as far as the public API does. The logo VS Code draws in an empty window is part of the
   application and has no setting, so Home fills the window instead.
 
@@ -73,7 +75,7 @@ description will be passed between people, so it has to be safe to open when som
 4. **The rules are written once** and serve both VS Code and the extension. No schema library was added: the extension
    reads the few keywords it uses, and the host tests compare it with VS Code's own checker.
 5. **Every file has a confidentiality label** from the start, because a field made compulsory later would break files.
-   Nothing acts on it yet.
+   `restricted` turns off what gives the project to Claude.
 6. **Nothing is included before something uses it.** Role profiles and AI settings wait for their tickets.
 7. **Real project files stay out of the public repository**, which ignores them. Only made-up ones are committed.
 
@@ -85,8 +87,8 @@ description will be passed between people, so it has to be safe to open when som
 
 ## ADR 0003: Live data is read-only, dated and fetched as the person
 
-**Status:** accepted, 15 December 2026 (tickets AT-022, AT-009 and AT-010); points 3,
-4 and 7 extended 16 December 2026 (AT-011, AT-025 and AT-026).
+**Status:** accepted, 15 December 2026 (tickets AT-022, AT-009 and AT-010); points 1, 3,
+4 and 7 extended (AT-011, AT-025 and AT-026) and point 5 amended (AT-007), 16 December 2026.
 
 **Context.** The Overview showed only wikis on disk. A project's repositories and backlog are live, belong to an
 organisation, and can be out of date, refused or unreachable. Showing them wrongly is worse than not showing them.
@@ -106,7 +108,8 @@ organisation, and can be out of date, refused or unreachable. Showing them wrong
    the two it uses to ask for lists. GitHub's are two questions whose text is fixed in the code: only the repository's name
    and a pull request's number are filled in, and a test refuses anything that could change something.
 5. **Git through VS Code.** Repositories come from the built-in Git extension's public API. The extension runs no Git,
-   fetches nothing and changes nothing.
+   fetches nothing and changes nothing by itself. It asks that extension to clone what a person has ticked
+   ([ADR 0005](#adr-0005-the-project-file-sets-up-the-folder-and-claude)).
 6. **The webview gets text.** No address, folder, token or HTML reaches it. Items are asked for by number, and only one in
    the list can be opened.
 7. **A part that fails is named, and the rest shown.** A repository or pipeline that cannot be read is listed with the reason.
@@ -147,3 +150,31 @@ count cannot. It also means rating named people on partial evidence, and giving 
 - The model can still be wrong or unfair, and the form cannot catch that. The evidence is there so that a person can check.
 - The safeguards are advice and defaults, not enforcement: anyone with the files can use them otherwise.
 - The same pattern (a brief, a link, a checked file) can serve other reports later.
+
+## ADR 0005: The project file sets up the folder and Claude
+
+**Status:** accepted, 16 December 2026 (tickets AT-007, AT-027 and AT-028).
+
+**Context.** The product is built around Claude Code, which is only as useful as what it can find. Setting it up by hand takes a
+folder of clones, a connection, rules and a map of where things are, and every person on a project would have to do it. The
+project file already says all of that.
+
+**Decision.**
+
+1. **One folder holds the project**, with each clone inside it, so that the person and Claude look in the same place.
+2. **Claude's files are made from the project file**, so the two cannot disagree. The map is ours and is replaced. Every other file is
+   the person's: it is only added to, and only after they have seen the change. A file that cannot be added to safely is left alone.
+3. **Claude may change Azure DevOps, and must ask each time.** The rule is in Claude Code's own settings, where it holds in every mode.
+   What to ask about is whatever the connector marks as able to change something.
+4. **Microsoft's connector, run on the person's computer, at a fixed version.** A new version is taken by us, after the list in point 3
+   has been compared again.
+5. **No token, for Azure DevOps or GitHub.** GitHub's connector needs one pasted in, so Claude reads GitHub from the clones for now.
+6. **Text from the project file cannot instruct Claude.** Names go into the map as plain code, so that none can bring in another file.
+7. **Cloning adds and never alters.** VS Code's Git does it, into a temporary folder first. No reset, stash, pull or overwrite.
+8. **Nothing for `restricted` projects.**
+
+**Consequences.**
+
+- The connector needs Node.js and is downloaded when it first runs.
+- The person can edit the ask rules, and Claude Code's own settings decide what they mean. They are a guard against mistakes, not a wall.
+- Someone who clones a project's folders elsewhere has to clone them again for this.

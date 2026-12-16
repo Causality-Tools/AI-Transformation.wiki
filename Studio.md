@@ -12,7 +12,7 @@ Any setting of the person's own beats them:
 - the project's name, then "Causality Tools", in the title bar;
 - no VS Code start page, so Home can take its place.
 
-**Home** shows the Causality Tools mark and the ways in: the Overview, the demo project, up to four wikis and, in a
+**Home** shows the Causality Tools mark and the ways in: the Overview, [New project](Project-Setup#new-project), the demo project, up to four wikis and, in a
 window with no folder, **Open a folder**. VS Code has no setting for the logo it draws in an empty window, so Home
 fills the window instead:
 
@@ -44,7 +44,8 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 ## What it has today
 
 - **An activity bar entry, "AI Transformation"**, opening a side bar with two views:
-  - **Studio** lists the sections. Overview, Living Wiki, Backlog, Pull Requests, Pipelines, Repositories and Team Skills work.
+  - **Studio** lists the sections. Overview, Living Wiki, Backlog, Pull Requests, Pipelines, Repositories, Claude and
+    Team Skills work.
     Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
   - **Living Wiki** is the Wiki Viewer's page tree, shared with the Explorer's Wiki view: the same pages in the
     same order. The current page is highlighted in whichever view is showing.
@@ -54,7 +55,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
   - the switch between light, dark and matching the computer;
   - the project's name and confidentiality label, from a project file at the top of the open folder;
   - the project's [backlog](#the-backlog), [pull requests](#pull-requests), [pipelines](#pipelines) and
-    [repositories](#repositories), and its [team reports](#team-skills);
+    [repositories](#repositories), its [team reports](#team-skills), and [what Claude can see](Project-Setup#set-up-claude);
   - where the figures came from, and when the wikis were last read from disk (not when the panel was drawn);
   - a card for each section still planned, saying that no data source is connected;
   - a button, **Open the demo project**.
@@ -66,7 +67,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 The card lists the project file's repositories, or, without a project file, those open in the window. For each it shows the
 branch, the uncommitted files, and the commits to push and to pull. **Open Source Control** goes to VS Code's own view.
 
-- **Read through VS Code's Git support.** The extension runs no Git, fetches nothing and changes nothing, so "to push" and
+- **Read through VS Code's Git support.** The card runs no Git, fetches nothing and changes nothing, so "to push" and
   "to pull" are as of the last fetch.
 - **It says what is wrong:** not on this computer yet, a folder Git has not opened, or a folder holding a different
   repository from the one the project file names.
@@ -234,14 +235,14 @@ the demo never shows the time it was opened, because nothing was read.
 ## The project file
 
 A project file says what a project is made of and where each part lives. Its name ends in `.ai-project.json`, in lower
-case. The extension checks one and shows its project on the Overview; setting up a workspace from it is AT-007. Why it is as it is:
+case. [New Project](Project-Setup#new-project) writes one. Why it is as it is:
 [ADR 0002](Decisions#adr-0002-a-project-is-described-by-one-plain-file).
 
 | Field | What it holds |
 |---|---|
 | `schemaVersion` | `1` |
 | `projectId`, `displayName` | A short name that never changes, and the name people see |
-| `classification` | `internal`, `client-confidential` or `restricted`, which turns [Team Skills](#team-skills) off. Nothing else uses it yet |
+| `classification` | `internal`, `client-confidential` or `restricted`, which turns [Team Skills](#team-skills) and [Set Up Claude](Project-Setup#set-up-claude) off. Claude is told which it is |
 | `providers` | Where the parts live, each under a short name: Azure DevOps in the cloud (`organization`, `project`) or GitHub (`owner`) |
 | `wikis`, `repositories` | For each: `id`, `provider`, `remote` (its address), `path` (its folder), `branch` and, if wanted, `required` |
 | `backlog` | Optional: its `provider` and, if wanted, its `team` |
@@ -267,7 +268,7 @@ one found in the workspace, says how many problems it has and opens the Problems
 A message never repeats an address, because it could hold a token.
 
 **What the check does not do.** It reads the open file only. It does not look at folders or contact an address, so it
-cannot say that a repository exists. AT-007 must check each folder again on disk, where a link could lead elsewhere.
+cannot say that a repository exists. [Cloning](Project-Setup#clone-what-is-missing) looks at the folders themselves.
 
 **Real project files are never in the public repository.** Git ignores them there. The one exception is made up:
 `examples/demo-atlas/atlas.ai-project.json`.
@@ -276,7 +277,7 @@ cannot say that a repository exists. AT-007 must check each folder again on disk
 
 ```text
 src/extension.js        the Wiki Viewer; loads the Studio inside a guard
-src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, repositories, the Azure DevOps and GitHub sign-ins and their readers (backlog, pull requests, pipelines), team reports and the instructions for them, message protocol
+src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, repositories, the Azure DevOps and GitHub sign-ins and their readers (backlog, pull requests, pipelines), team reports and the instructions for them, making a project, cloning and Claude's files, message protocol
 schemas/                the project file's JSON Schema, built from src/studio/projectSchema.mts
 webview/                React apps for Home, the Overview and the demo, a folder each, bundled into dist/webview
 examples/demo-atlas/    the made-up demo project
@@ -306,7 +307,8 @@ src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
 | Webview | `wiki.show` | none |
 | Webview | `wiki.open` | `{ wikiId }` |
 | Webview | `demo.show` | none |
-| Webview | `project.check`, `repositories.show` | none |
+| Webview | `project.check`, `project.new`, `project.clone`, `repositories.show` | none |
+| Webview | `claude.setUp`, `claude.try`, `claude.get`, `claude.team` | none |
 | Webview | `azure.` and `github.`: `connect`, `otherAccount`, `disconnect` | none |
 | Webview | `backlog.refresh`, `pulls.refresh`, `pipelines.refresh` | none |
 | Webview | `backlog.item`, `backlog.browse` | `{ id }`, an item in the list |
@@ -314,7 +316,7 @@ src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
 | Webview | `team.assess` | none |
 | Webview | `team.report`, `team.page`, `team.folder`, `team.again`, `team.check`, `team.uncheck` | `{ report }`, the minute it was asked for |
 | Webview | `look.pick` | `{ look }`: `light`, `dark` or `auto` |
-| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look, project, repositories, backlog, pulls, pipelines, hosts, team }`; `hosts` says, for each place, how many repositories are there and whether it is connected |
+| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look, project, repositories, backlog, pulls, pipelines, hosts, team, claude, missing }`; `missing` counts what is not cloned; `hosts` says, for each place, how many repositories are there and whether it is connected |
 | Extension | `report.state` | `{ id, report, problem }`, one team report or why it could not be read |
 | Extension | `item.state` | `{ id, detail, problem }`, one item's details or why they could not be read |
 | Extension | `pull.state`, `run.state` | `{ key, detail, problem }`, the same for a pull request or a run |
@@ -323,7 +325,7 @@ src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
 | Demo | `demo.open` | `{ target }`, an opaque id the demo offered |
 | Extension | `demo.state` | the demo project, every part marked `source: "demo"` |
 | Extension | `demo.error` | `{ message }`, why the demo data could not be read |
-| Home | `home.ready`, `overview.show`, `demo.show`, `wiki.show`, `folder.open` | none |
+| Home | `home.ready`, `overview.show`, `project.new`, `demo.show`, `wiki.show`, `folder.open` | none |
 | Home | `setup.complete`, `setup.undo` | none; what they change is fixed in `setup.mts` |
 | Home | `wiki.open` | `{ wikiId }` |
 | Extension | `home.state` | `{ workspace, wikis, setup }` |
