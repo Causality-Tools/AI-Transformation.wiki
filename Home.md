@@ -5,8 +5,8 @@ alike. Later, project intelligence comes from Causal Companion, where every clai
 It is early work. Today the extension reads GitHub and Azure DevOps wikis in their own page order, gives VS Code the
 Causality Tools look with a Home page and a one-click setup, and has a Studio side bar, an Overview dashboard and a
 made-up demo project. From a project file, which says what a project is made of, the Overview shows the project's
-repositories and, once the person signs in, its sprint, pull requests and pipelines from Azure DevOps. It can ask Claude Code for a report on the team's
-work. The other sections are shown as not available until each has a data source. Code: [Causality-Tools/AI-Transformation](https://github.com/Causality-Tools/AI-Transformation).
+repositories and, once the person signs in, its sprint and pipelines from Azure DevOps and its pull requests from Azure
+DevOps and GitHub. It can ask Claude Code for a report on the team's work. The other sections are shown as not available until each has a data source. Code: [Causality-Tools/AI-Transformation](https://github.com/Causality-Tools/AI-Transformation).
 
 ## Principles
 

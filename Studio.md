@@ -1,4 +1,4 @@
-The Studio is AI Transformation's own part of the VS Code window (tickets AT-004 to AT-006, AT-009 to AT-011 and AT-021 to AT-025). It sits beside the
+The Studio is AI Transformation's own part of the VS Code window (tickets AT-004 to AT-006, AT-009 to AT-011 and AT-021 to AT-026). It sits beside the
 native editor, Source Control, Search and terminal, which stay as they are.
 
 ## The look, Home and setup
@@ -72,9 +72,9 @@ branch, the uncommitted files, and the commits to push and to pull. **Open Sourc
   repository from the one the project file names.
 - A clone reached through a link works like any other.
 
-## Azure DevOps on the Overview
+## Azure DevOps and GitHub on the Overview
 
-The backlog, pull requests and pipelines cards read Azure DevOps. Why they work this way:
+The backlog and pipelines cards read Azure DevOps. The pull requests card reads Azure DevOps and GitHub. Why they work this way:
 [ADR 0003](Decisions#adr-0003-live-data-is-read-only-dated-and-fetched-as-the-person).
 
 ![The three cards of a made-up project](images/overview-azure-dark.png)
@@ -87,17 +87,20 @@ The backlog, pull requests and pipelines cards read Azure DevOps. Why they work 
 | Out of date | The last reading, when it was from, and why the refresh failed |
 | Refused or not found | Why, with **Try again** and, if refused, **Use another account** |
 
-- **One sign-in for every card.** **Connect**, on any of them, signs in with a Microsoft work account through VS Code, which
-  keeps the sign-in. Nothing is contacted before it. The next window reads by itself. **Disconnect**, under the project's
-  name, drops what every card has read.
-- **They only read.** Nothing can be approved, merged, started or changed. **Open in Azure DevOps** goes to the page where it
-  can.
+- **One sign-in for each place.** **Connect** signs in through VS Code, which keeps the sign-in: a Microsoft work account for
+  Azure DevOps, serving every card that reads from it, and a GitHub account for GitHub. Nothing is contacted before it. The
+  next window reads by itself. **Disconnect**, under the project's name, drops what was read from that place.
+- **They only read.** Nothing can be approved, merged, started or changed. **Open in Azure DevOps** or **Open on GitHub** goes to
+  the page where it can.
+- **GitHub asks for more than this needs.** It has no read-only choice that covers private repositories, so its page says that
+  repositories can be changed too. The extension sends GitHub two fixed questions and nothing else.
 - **Coming back to the Overview** reads again when the last reading is over five minutes old. Each card has its own
   **Refresh**, and one failing leaves the others alone.
-- **Not supported:** personal Microsoft accounts, Azure DevOps Server, and GitHub's issues, pull requests and builds.
+- **Not supported:** personal Microsoft accounts, Azure DevOps Server, GitHub Enterprise Server, and GitHub's issues and builds as
+  cards of their own.
 
-`assumption` until a person signs in to a real project: that an organisation accepts VS Code's sign-in, and that Azure
-DevOps answers as its documentation says.
+`assumption` until a person signs in to a real project: that an organisation accepts VS Code's sign-in, and that pull
+requests and pipelines are answered as the documentation says.
 
 ## The backlog
 
@@ -109,7 +112,8 @@ item. Every number is counted from the list behind it, by the definition printed
 
 - **"Done"** is Azure DevOps' own Completed group, looked up for each item type, so a team's own state names work.
   Removed items are left out. A state of an unknown kind is counted as just that.
-- **With no sprint now** it shows the project's open items, last changed first. With no `team` it uses the default team.
+- **With no sprint now** it shows the project's open items, last changed first. Azure DevOps goes on calling a sprint current
+  after it ends; here, a sprint whose last day has passed is over. With no `team` it uses the default team.
 - **Limits:** 400 items, and it says when there are more; long item text is cut, and says so. Text is plain, with
   **Open in Azure DevOps** for the rest.
 
@@ -117,15 +121,18 @@ item. Every number is counted from the list behind it, by the definition printed
 
 ## Pull requests
 
-The card covers the project file's repositories on Azure DevOps: how many pull requests are open, how many await review and how
-many merged in the last 14 days. The list says where each one stands, such as a draft, waiting for its author or in
-conflict. One opens to its branches, reviewers and votes, work items, the runs that checked it, and its description as plain
-text. A work item or run that another card lists is a click away.
+The card covers the project file's repositories, on Azure DevOps and on GitHub: how many pull requests are open, how many await
+review and how many merged in the last 14 days. The list says where each one stands, such as a draft, waiting for its author
+or in conflict. One opens to its branches, its reviewers, its work items or the issues it closes, what checked it, and its
+description as plain text. A work item or run that another card lists is a click away.
 
-- **"Awaiting review"** is open, not a draft, with nobody asking for changes and an approval still missing: from anyone, and
-  from each required reviewer or group. Branch policies are not read, so Azure DevOps may ask for more.
-- **What is left out is said:** abandoned ones always, the number of repositories on GitHub, and each repository that could not
-  be read, with the reason.
+![A GitHub pull request, in a made-up project](images/github-pull-dark.png)
+
+- **"Awaiting review"** is open, not a draft, with nobody asking for changes and an approval still missing. On Azure DevOps, that
+  is from anyone, and from each required reviewer or group; branch policies are not read, so more may be asked for. On GitHub,
+  the branch's own rules say what is needed; without any, one approval from anyone.
+- **What is left out is said:** ones closed without merging, each place not connected, and each repository that could not be read,
+  with the reason. A team asked to review on GitHub is shown as "A team", because its name needs still wider access.
 - **Limits:** 100 open and 100 merged for each repository, and 200 in all.
 
 `assumption`: the runs that checked a pull request are found by the branch Azure DevOps makes for them,
@@ -269,7 +276,7 @@ cannot say that a repository exists. AT-007 must check each folder again on disk
 
 ```text
 src/extension.js        the Wiki Viewer; loads the Studio inside a guard
-src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, repositories, the Azure DevOps sign-in and its readers (backlog, pull requests, pipelines), team reports and the instructions for them, message protocol
+src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, repositories, the Azure DevOps and GitHub sign-ins and their readers (backlog, pull requests, pipelines), team reports and the instructions for them, message protocol
 schemas/                the project file's JSON Schema, built from src/studio/projectSchema.mts
 webview/                React apps for Home, the Overview and the demo, a folder each, bundled into dist/webview
 examples/demo-atlas/    the made-up demo project
@@ -300,14 +307,14 @@ src/design/*.mts        tokens, contrast, CSS, colour themes and the mark
 | Webview | `wiki.open` | `{ wikiId }` |
 | Webview | `demo.show` | none |
 | Webview | `project.check`, `repositories.show` | none |
-| Webview | `azure.connect`, `azure.otherAccount`, `azure.disconnect` | none |
+| Webview | `azure.` and `github.`: `connect`, `otherAccount`, `disconnect` | none |
 | Webview | `backlog.refresh`, `pulls.refresh`, `pipelines.refresh` | none |
 | Webview | `backlog.item`, `backlog.browse` | `{ id }`, an item in the list |
 | Webview | `pulls.pull`, `pulls.browse`, `pipelines.run`, `pipelines.browse`, `pipelines.file` | `{ key }`, an opaque id of a row in the list |
 | Webview | `team.assess` | none |
 | Webview | `team.report`, `team.page`, `team.folder`, `team.again`, `team.check`, `team.uncheck` | `{ report }`, the minute it was asked for |
 | Webview | `look.pick` | `{ look }`: `light`, `dark` or `auto` |
-| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look, project, repositories, backlog, pulls, pipelines, connected, team }` |
+| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look, project, repositories, backlog, pulls, pipelines, hosts, team }`; `hosts` says, for each place, how many repositories are there and whether it is connected |
 | Extension | `report.state` | `{ id, report, problem }`, one team report or why it could not be read |
 | Extension | `item.state` | `{ id, detail, problem }`, one item's details or why they could not be read |
 | Extension | `pull.state`, `run.state` | `{ key, detail, problem }`, the same for a pull request or a run |
@@ -339,8 +346,8 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
     marked on every card, its error and empty states, and no demo wording on the Overview.
   - repositories: one repository's different addresses are recognised as the same, and each thing that can be wrong;
   - the backlog: counts, freshness, and that nothing read is left after sign-out, refusal or a change of project;
-  - the Azure DevOps reader on made-up answers: sprint, no sprint, long lists, every kind of refusal, and that it calls
-    one host and only reads;
+  - the Azure DevOps and GitHub readers on made-up answers: long lists, every kind of refusal, and that each calls one host
+    and only reads;
   - pull requests and pipelines: what each figure counts, one repository or project failing without hiding the rest, and a
     definition file opened only from inside its clone;
   - team reports: the form asked for is the form that is read, 14 kinds of wrong file are refused, the overall figure, and
@@ -352,8 +359,7 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   - Open Demo Project opens a tab titled "Project Atlas (demo)";
   - a demo wiki page opens in the preview, every link on every page leads to a page that exists, and the
     contents list works;
-  - a demo file cannot be typed into or saved, while the same typing reaches an ordinary editor;
-  - the demo opens nothing it did not offer;
+  - a demo file cannot be typed into or saved, and the demo opens nothing it did not offer;
   - each bad project file is reported by VS Code or by the extension, never by both and never by neither, and the good
     one by neither; the fields are suggested; a clash appears as it is typed and goes when it is put right;
   - a project file gives the Overview its name and two real clones, one of them behind a link, and nothing is asked of the
@@ -363,9 +369,8 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   - a copy of the demo wiki in the workspace is not found as a wiki.
 - **Looked at** in dark and light: each card, a pull request, a run, the items and an item, with focus moving to
   each new screen's heading.
-- **Driven with real clicks** in the packed extension: the Overview's **Open the demo project**; a pull request's
-  **Open read-only** and a work item's **Open the page**, each returning to the same demo screen; and, with
-  `project.json` broken, the error card and its reason, then **Retry** once the file was repaired.
+- **Driven with real clicks** in the packed extension: opening the demo, a file and a page from it, each returning to the same
+  screen; and, with `project.json` broken, the error card, then **Retry** once it was repaired.
 - **Installed in spare profiles and used with real clicks**, because VS Code always draws the theme of an extension
   under development, whatever the settings say:
   - on a Mac set to Light: our Dark at first, Light after Complete Setup, Dark again after Undo;
@@ -379,13 +384,15 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
     sign-in, the sprint, the list, an item, a restart, offline, access lost and **Disconnect**; the token was nowhere in
     the profile;
   - the same for pull requests and pipelines: one **Connect** fills all three cards, a pull request leads to its run and the
-    run to its file, one card goes out of date alone, and a connection made in 0.7.0 still works after the update.
+    run to its file, one card goes out of date alone, and a connection made in 0.7.0 still works after the update;
+  - the same for GitHub: either place connected alone, both together, and a refused sign-in.
+- **Against the real thing:** the backlog reader was given a real project's items, read through another tool. They came out right,
+  and showed that a finished sprint was hiding the open items, since put right. GitHub's two questions were checked against
+  the description GitHub publishes of what can be asked.
 - **Still to check by hand:**
-  - **the real Microsoft sign-in, and a real project's backlog, pull requests and pipelines**;
-  - the Overview's **Open** and **Show all pages** buttons;
-  - the demo with the keyboard alone;
-  - the Overview and the demo in a high-contrast theme;
-  - Home by keyboard alone, its **Open a folder** button, and setup on a Mac set to Dark;
+  - **the real Microsoft and GitHub sign-ins, and a real project's pull requests and pipelines**;
+  - the Overview's **Open** and **Show all pages** buttons, Home's **Open a folder**, and setup on a Mac set to Dark;
+  - the demo and Home with the keyboard alone, and the Overview and the demo in high contrast;
   - every panel with a screen reader.
 - **Known limits:**
   - A project file takes no SSH address, no Azure DevOps Server, and no Azure DevOps name with characters other than

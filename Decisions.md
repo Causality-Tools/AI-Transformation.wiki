@@ -85,8 +85,8 @@ description will be passed between people, so it has to be safe to open when som
 
 ## ADR 0003: Live data is read-only, dated and fetched as the person
 
-**Status:** accepted, 15 December 2026 (tickets AT-022, AT-009 and AT-010); points 3
-and 7 extended 16 December 2026 (AT-011 and AT-025).
+**Status:** accepted, 15 December 2026 (tickets AT-022, AT-009 and AT-010); points 3,
+4 and 7 extended 16 December 2026 (AT-011, AT-025 and AT-026).
 
 **Context.** The Overview showed only wikis on disk. A project's repositories and backlog are live, belong to an
 organisation, and can be out of date, refused or unreachable. Showing them wrongly is worse than not showing them.
@@ -94,14 +94,17 @@ organisation, and can be out of date, refused or unreachable. Showing them wrong
 **Decision.**
 
 1. **One shape for every source.** A provider gives plain facts or one of six named failures. The card adds where the
-   figures came from and when they were read. Nothing above the provider knows it is Azure DevOps.
+   figures came from and when they were read. One card can read from more than one
+   place.
 2. **Old is shown as old; lost access shows nothing.** After a failed refresh the last reading stays, marked out of date.
    When the person signs out, loses access, or changes project or account, what was read is dropped at once.
-3. **The person's own sign-in, held by VS Code.** The extension asks VS Code's Microsoft sign-in for access at each
+3. **The person's own sign-in, held by VS Code.** The extension asks VS Code's Microsoft or GitHub sign-in for access at each
    call. It never asks for a token to be pasted, never stores or logs one, and needs no other tool. Nothing is contacted
-   until the person presses **Connect** for that organisation. One sign-in serves every card that reads from it.
-4. **Read-only by construction.** The Azure DevOps reader can call one host and follows no redirect. Its only `POST`s are
-   the two that Azure DevOps uses to ask for lists.
+   until the person presses **Connect** for that Azure DevOps organisation, or for GitHub. One sign-in serves every card that
+   reads from it.
+4. **Read-only by construction.** Each reader can call one host and follows no redirect. Azure DevOps' only `POST`s are
+   the two it uses to ask for lists. GitHub's are two questions whose text is fixed in the code: only the repository's name
+   and a pull request's number are filled in, and a test refuses anything that could change something.
 5. **Git through VS Code.** Repositories come from the built-in Git extension's public API. The extension runs no Git,
    fetches nothing and changes nothing.
 6. **The webview gets text.** No address, folder, token or HTML reaches it. Items are asked for by number, and only one in
@@ -113,7 +116,10 @@ organisation, and can be out of date, refused or unreachable. Showing them wrong
 
 - The access asked for is the usual Azure DevOps access, wider than reading. `assumption`: a narrower one would need an
   app registration of our own or a scope not yet tried.
-- An organisation may have to approve VS Code's sign-in, and the extension cannot do that for it.
+- GitHub's is wider still: `repo`, which can read and change every repository the person can. GitHub's sign-in has no read-only
+  choice for private ones. What keeps it to reading is point 4, and the card says so before the person connects. `assumption`:
+  an app of our own could ask for reading alone, which each organisation would then have to install.
+- An organisation, on either, may have to approve VS Code's sign-in, and the extension cannot do that for it.
 - Each reading asks again: nothing is kept on disk, so the Overview cannot show a backlog offline after a restart.
 
 ## ADR 0004: Claude Code writes team reports, and the person sends the request
