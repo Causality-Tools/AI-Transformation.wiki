@@ -1,4 +1,5 @@
-The Claude Code skills a project has, and those it could be given, in one table (ticket AT-032). A skill teaches Claude Code
+The Claude Code skills a project has, and those it could be given, in one table (tickets AT-032 and AT-033). Why the switches
+work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
 one kind of task: a folder holding a `SKILL.md`, whose description Claude reads to know when to use it, and which a person can
 also run by typing `/` and its name ([Claude Code's own page](https://code.claude.com/docs/en/skills)).
 
@@ -32,6 +33,18 @@ Two groups: **Skills Claude Code finds here**, then **Skills you can add**.
   links followed, nothing replaced. Everyone who opens the project's folder then has it.
 - **It keeps itself up to date.** The table changes as the folders and settings files change, without a refresh.
 
+## Switching a skill off
+
+**Switch off** and **Switch on**, on each skill Claude Code finds, are the person's own, for this project only.
+
+- They are kept as `skillOverrides` in `.claude/settings.local.json`, in the project's folder: the file and setting Claude Code's
+  own `/skills` menu writes. Claude Code takes a change up at once.
+- **Off** writes `"off"` for the skill's name. **On** removes it again, or writes `"on"` when the project's shared
+  `.claude/settings.json` would otherwise keep the skill off. Everything else in the file is kept as it was.
+- A settings file that is not plain JSON, or a link, is left alone, and the table says why.
+- Another of Claude Code's values, such as `"name-only"`, shows as **Limited**, with the value.
+- Nothing is deleted: a skill switched off is still there, and still listed.
+
 ## Limits
 
 - **Off for `restricted` projects**, like [Set Up Claude](Project-Setup#set-up-claude): the card says why and lists nothing.
@@ -39,3 +52,4 @@ Two groups: **Skills Claude Code finds here**, then **Skills you can add**.
 - The webview is given each skill's place and folder name, never a path. A request from it names a skill shown in the table, or
   is ignored.
 - Skills inside plugins, and those an organisation sets for everyone, are not listed.
+- If the project's folder is itself a Git repository, keep `.claude/settings.local.json` out of it: the switches are one person's.

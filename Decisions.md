@@ -201,3 +201,26 @@ experimental.
 - Our plugin does not load in that editor, so some Azure DevOps markup shows there as written.
 - It can change under us with any VS Code release. The host tests open a page in it.
 - `assumption`: it stays in VS Code. If it goes, **Edit** falls back to the source text.
+
+## ADR 0007: Skills are switched per person, and Claude writes them on request
+
+**Status:** accepted, 19 December 2026 (tickets AT-032, AT-033 and AT-034).
+
+**Context.** People want to see a project's Claude Code skills in one place, turn some off without deleting them, and have Claude
+improve them or write new ones. A project's folder is shared by everyone on it, but which skills one person wants is theirs.
+
+**Decision.**
+
+1. **Switch with Claude Code's own setting**, `skillOverrides`, in the project folder's `.claude/settings.local.json`: the file
+   its `/skills` menu writes. Nothing of ours to keep in step, and the person can undo it in Claude Code.
+2. **Per person, per project.** The shared `.claude/settings.json` is not written: one person's switch never changes a teammate's.
+3. **Never delete to switch off.** A skill switched off stays where it is.
+4. **Improving and writing go through the person**, as in [ADR 0004](#adr-0004-claude-code-writes-team-reports-and-the-person-sends-the-request):
+   a request filled in, that Claude Code cannot send by itself, asking Claude to ask before it changes anything.
+5. **Adding copies**, as Set Up Claude does, and replaces nothing.
+6. **Off for `restricted` projects.**
+
+**Consequences.**
+
+- What the setting can do is Claude Code's to change. The table shows its other values as they are, rather than guessing.
+- A skill switched off for everybody has to be switched off in `.claude/settings.json` by hand, and reviewed like any change.
