@@ -8,6 +8,8 @@ also run by typing `/` and its name ([Claude Code's own page](https://code.claud
 **Agent Skills** is a section of the Studio and a card on the Overview. The card counts the skills Claude Code finds for the project
 and how many are switched on, and says how many more could be added. **Show all skills** opens the table:
 
+![The Agent Skills table of a made-up project](images/agent-skills-dark.png)
+
 | Column | What it says |
 |---|---|
 | Skill | Its name, and the description from the top of its `SKILL.md` |
