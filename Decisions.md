@@ -204,23 +204,34 @@ experimental.
 
 ## ADR 0007: Skills are switched per person, and Claude writes them on request
 
-**Status:** accepted, 19 December 2026 (tickets AT-032, AT-033 and AT-034).
+**Status:** accepted, 19 December 2026 (tickets AT-032 to AT-042).
 
 **Context.** People want to see a project's Claude Code skills in one place, turn some off without deleting them, and have Claude
-improve them or write new ones. A project's folder is shared by everyone on it, but which skills one person wants is theirs.
+improve them or write new ones. A project's folder is shared by everyone on it, but which skills one person wants is theirs. A
+skills library offers dozens more, and every skill that is on costs Claude Code room at the start of each session.
 
 **Decision.**
 
-1. **Switch with Claude Code's own setting**, `skillOverrides`, in the project folder's `.claude/settings.local.json`: the file
-   its `/skills` menu writes. Nothing of ours to keep in step, and the person can undo it in Claude Code.
+1. **One switch on every skill, written with Claude Code's own setting**, `skillOverrides`, in the project folder's
+   `.claude/settings.local.json`: the file its `/skills` menu writes. Nothing of ours to keep in step, and the person can undo
+   it in Claude Code.
 2. **Per person, per project.** The shared `.claude/settings.json` is not written: one person's switch never changes a teammate's.
 3. **Never delete to switch off.** A skill switched off stays where it is.
 4. **Improving and writing go through the person**, as in [ADR 0004](#adr-0004-claude-code-writes-team-reports-and-the-person-sends-the-request):
    a request filled in, that Claude Code cannot send by itself, asking Claude to ask before it changes anything.
-5. **Adding copies**, as Set Up Claude does, and replaces nothing.
-6. **Off for `restricted` projects.**
+5. **Switching on an offered skill copies it into the project**, as Set Up Claude copies, and replaces nothing. The person is
+   asked once for each project. Offered skills start off.
+6. **A copy keeps a note of where it came from**, with a fingerprint and no path. An unchanged copy can be brought up to date
+   after a yes; a changed one is never written over, and is compared through Claude Code instead.
+7. **A library is offered, never copied whole.** A top-level `skills` folder in the team folder is a library; its
+   `.claude/skills` is still the template Set Up Claude copies.
+8. **Not Claude Code plugins.** `skillOverrides` does not reach a skill inside a plugin, which is on or off as a whole.
+9. **Off for `restricted` projects.**
 
 **Consequences.**
 
 - What the setting can do is Claude Code's to change. The table shows its other values as they are, rather than guessing.
 - A skill switched off for everybody has to be switched off in `.claude/settings.json` by hand, and reviewed like any change.
+- A copied skill is in the shared folder, so a teammate has it on until they switch it off: adding is the team's, switching
+  is the person's.
+- A library reaches the extension as a folder on the person's computer. Shipping one inside the extension is a later decision.
