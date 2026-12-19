@@ -1,0 +1,41 @@
+The Claude Code skills a project has, and those it could be given, in one table (ticket AT-032). A skill teaches Claude Code
+one kind of task: a folder holding a `SKILL.md`, whose description Claude reads to know when to use it, and which a person can
+also run by typing `/` and its name ([Claude Code's own page](https://code.claude.com/docs/en/skills)).
+
+## The card and the table
+
+**Agent Skills** is a section of the Studio and a card on the Overview. The card counts the skills Claude Code finds for the project
+and how many are switched on, and says how many more could be added. **Show all skills** opens the table:
+
+| Column | What it says |
+|---|---|
+| Skill | Its name, and the description from the top of its `SKILL.md` |
+| From | Where it is (below) |
+| State | On, off, limited (a settings file gives Claude Code another of its choices, such as "name-only"), or not added |
+| Buttons | **Edit** or **Read** its `SKILL.md`, and **Add** for one the project does not have |
+
+Two groups: **Skills Claude Code finds here**, then **Skills you can add**.
+
+## Where skills come from
+
+| From | Where | Shown as |
+|---|---|---|
+| This project | `.claude/skills` in the project's folder, the one holding the project file | Found, to edit |
+| Your own | `.claude/skills` in the person's home folder | Found, to edit |
+| Your team's folder | The [team folder](Project-Setup#set-up-claude) named for Set Up Claude, if any | To add |
+| AI Transformation | Skills that come with the extension | To add |
+
+- **The person's own wins.** Claude Code uses the person's own skill when the project has one of the same name; the project's row
+  says so.
+- **One to add is listed once**, and not at all once the project has a skill of that folder or name.
+- **Adding** copies the skill's folder into the project's `.claude/skills` after a yes, as Set Up Claude does: plain files only, no
+  links followed, nothing replaced. Everyone who opens the project's folder then has it.
+- **It keeps itself up to date.** The table changes as the folders and settings files change, without a refresh.
+
+## Limits
+
+- **Off for `restricted` projects**, like [Set Up Claude](Project-Setup#set-up-claude): the card says why and lists nothing.
+- At most 50 skills from each place. A `SKILL.md` over 256 KB is listed without its description.
+- The webview is given each skill's place and folder name, never a path. A request from it names a skill shown in the table, or
+  is ignored.
+- Skills inside plugins, and those an organisation sets for everyone, are not listed.

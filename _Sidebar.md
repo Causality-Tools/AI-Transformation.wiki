@@ -7,6 +7,7 @@
 **Product**
 - [Project Setup](Project-Setup)
 - [Studio](Studio)
+- [Agent Skills](Agent-Skills)
 - [Design System](Design-System)
 
 **Engineering**
