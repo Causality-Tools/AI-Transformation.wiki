@@ -46,7 +46,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 
 - **An activity bar entry, "AI Transformation"**, opening a side bar with two views:
   - **Studio** lists the sections. Overview, Living Wiki, Backlog, Pull Requests, Pipelines, Repositories, Claude and
-    Team Skills work. Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
+    Status work. Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
   - **Living Wiki** is the Wiki Viewer's page tree, shared with the Explorer's Wiki view: the same pages in the
     same order. The current page is highlighted in whichever view is showing.
     The pencil beside a page, or above an open one, [edits it](#editing-a-wiki-page).
@@ -56,7 +56,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
   - the switch between light, dark and matching the computer;
   - the project's name and confidentiality label, from a project file at the top of the open folder;
   - the project's [backlog](#the-backlog), [pull requests](#pull-requests), [pipelines](#pipelines) and
-    [repositories](#repositories), its [team reports](#team-skills), and [what Claude can see](Project-Setup#set-up-claude);
+    [repositories](#repositories), its [team reports](#status), and [what Claude can see](Project-Setup#set-up-claude);
   - where the figures came from, and when the wikis were last read from disk (not when the panel was drawn);
   - one card naming the sections still planned, saying that no data source is connected;
   - how many wikis and repositories are not on this computer, with **Clone what is missing**;
@@ -168,7 +168,9 @@ one that last did is shown too. **Failed** counts the pipelines whose latest fin
   the screen says so.
 - **Limits:** 50 pipelines, the latest 10 runs of each. Test results and classic releases are not shown.
 
-## Team Skills
+## Status
+
+Called Team Skills up to 0.11.0; the reports kept their folder.
 
 A report on each contributor's skill level, competency and effectiveness, with the evidence, written by Claude Code when the
 person asks. Only this and [Set Up Claude](Project-Setup#set-up-claude) have to do with AI, and the rest works without it. Why it works this way:
@@ -227,7 +229,7 @@ the demo never shows the time it was opened, because nothing was read.
 | Pull requests | Open, awaiting review, merged this sprint | All pull requests, then one: branches, review, work items, changed files and the run that checked it |
 | Pipelines and tests | Each pipeline's latest run and last success | All runs, then one: stages, tests and the pipeline's definition file |
 | Living Wiki | The demo wiki's pages | A page in the Markdown preview |
-| Team Skills | How many people a made-up report covers | The comparison table, then one person |
+| Status | How many people a made-up report covers | The comparison table, then one person |
 
 - **Counted, not scored.** Every number is counted from the list its click opens, by the definition printed
   beside it. Sprint progress is by item, not effort, and leaves removed items out. There is no health,
@@ -256,7 +258,7 @@ case. [New Project](Project-Setup#new-project) writes one. Why it is as it is:
 |---|---|
 | `schemaVersion` | `1` |
 | `projectId`, `displayName` | A short name that never changes, and the name people see |
-| `classification` | `internal`, `client-confidential` or `restricted`, which turns [Team Skills](#team-skills) and [Set Up Claude](Project-Setup#set-up-claude) off. Claude is told which it is |
+| `classification` | `internal`, `client-confidential` or `restricted`, which turns [Status](#status) and [Set Up Claude](Project-Setup#set-up-claude) off. Claude is told which it is |
 | `providers` | Where the parts live, each under a short name: Azure DevOps in the cloud (`organization`, `project`) or GitHub (`owner`) |
 | `wikis`, `repositories` | For each: `id`, `provider`, `remote` (its address), `path` (its folder), `branch` and, if wanted, `required` |
 | `backlog` | Optional: its `provider` and, if wanted, its `team` |

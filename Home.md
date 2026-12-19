@@ -24,7 +24,7 @@ that Claude knows where everything is. It can also ask Claude Code for a report 
 - [Backlog](Backlog): the epics and tickets, in order, with their state.
 - [Decisions](Decisions): the architecture decisions.
 - [Project Setup](Project-Setup): from pasted addresses to a folder that the person and Claude can both work in.
-- [Studio](Studio): the look, Home and setup, the side bar, the Overview, repositories, the backlog, pull requests, pipelines, Team Skills, the demo
+- [Studio](Studio): the look, Home and setup, the side bar, the Overview, repositories, the backlog, pull requests, pipelines, Status, Agent Skills, the demo
   project, the project file and their messages.
 - [Design System](Design-System): tokens, contrast and colour themes.
 - [Publishing](Publishing): how a version reaches people.
