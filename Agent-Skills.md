@@ -1,5 +1,5 @@
-The Claude Code skills a project has, and those it could be given, in one table (tickets AT-032 and AT-033). Why the switches
-work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
+The Claude Code skills a project has, and those it could be given, in one table (tickets AT-032 to AT-034). Why the switches
+and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
 one kind of task: a folder holding a `SKILL.md`, whose description Claude reads to know when to use it, and which a person can
 also run by typing `/` and its name ([Claude Code's own page](https://code.claude.com/docs/en/skills)).
 
@@ -44,6 +44,21 @@ Two groups: **Skills Claude Code finds here**, then **Skills you can add**.
 - A settings file that is not plain JSON, or a link, is left alone, and the table says why.
 - Another of Claude Code's values, such as `"name-only"`, shows as **Limited**, with the value.
 - Nothing is deleted: a skill switched off is still there, and still listed.
+
+## Improving and writing skills with Claude
+
+**Improve with Claude**, on a skill of the project's or the person's own, and **New skill with Claude**, above the table, open
+Claude Code with a request filled in. The link cannot send it: the person reads it and sends it, or not.
+
+- **Improve** asks Claude to read the skill, say in a few lines what it does well and what could be better, and ask what the person
+  wants changed before changing anything, inside that skill's folder only.
+- **New** asks Claude to ask what the task is, what a good result looks like and how the person would ask for it, then to propose a
+  name and description before writing anything, in a new folder under `.claude/skills`.
+- Both carry Claude Code's own advice on a good skill: a description that says what it does and when, a short `SKILL.md` with
+  long material beside it, what it must never do and where to stop and ask, and nothing private.
+- A skill from the team's folder or AI Transformation is added first, then improved as the project's own.
+- They need the Claude Code extension; without it, they offer to show it. Claude Code sends what it reads to Anthropic, through the
+  person's own Claude account.
 
 ## Limits
 
