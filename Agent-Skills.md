@@ -33,6 +33,28 @@ Two groups: **Skills Claude Code finds here**, then **Skills you can add**.
   links followed, nothing replaced. Everyone who opens the project's folder then has it.
 - **It keeps itself up to date.** The table changes as the folders and settings files change, without a refresh.
 
+## The skills AI Transformation offers
+
+Five, written for projects set up here (ticket AT-035). Each starts from the map Set Up Claude writes, reads first, and asks
+before it changes anything; each is under 4 KB.
+
+| Skill | For |
+|---|---|
+| `project-map` | Where everything in the project is, before any task that spans more than one repository or wiki |
+| `wiki-page` | Writing or tidying a page in a GitHub or Azure DevOps wiki, in that wiki's own conventions |
+| `backlog` | The sprint and work items, read through the Azure DevOps connection; drafting stories and criteria |
+| `pull-request-review` | Whether a change is ready to merge, with findings by file and line |
+| `pipeline-failure` | Why a run failed: the first failing step, the likely change, and the smallest fix |
+
+They are in the code repository's `skills/` folder, and in the packed extension.
+
+## Categories
+
+A skill's category comes from the top of its `SKILL.md` (ticket AT-037): `category` under `metadata`, the place the open Agent
+Skills format keeps extra fields, or a plain `category` field. The table shows it in its own column, and, when there is more
+than one, buttons show one category at a time. A skill that gives none is "Uncategorised": none is guessed. Ours are all
+**Delivery**.
+
 ## Switching a skill off
 
 **Switch off** and **Switch on**, on each skill Claude Code finds, are the person's own, for this project only.
