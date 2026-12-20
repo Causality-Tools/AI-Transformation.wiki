@@ -207,7 +207,8 @@ experimental.
 
 **Status:** accepted, 19 December 2026 (tickets AT-032 to AT-042); amended 20 December 2026, tickets AT-045 and AT-046: the skills
 library is a GitHub repository, and the team folder is parked; amended 20 December 2026, ticket AT-047: the library is public,
-so it is read with no sign-in.
+so it is read with no sign-in; amended 20 December 2026, tickets AT-049 and AT-050: a switch for a whole category, and AI
+Transformation's own skills move into the library.
 
 **Context.** People want to see a project's Claude Code skills in one place, turn some off without deleting them, and have Claude
 improve them or write new ones. A project's folder is shared by everyone on it, but which skills one person wants is theirs. A
@@ -223,7 +224,10 @@ skills library offers dozens more, and every skill that is on costs Claude Code 
 4. **Improving and writing go through the person**, as in [ADR 0004](#adr-0004-claude-code-writes-team-reports-and-the-person-sends-the-request):
    a request filled in, that Claude Code cannot send by itself, asking Claude to ask before it changes anything.
 5. **Switching on an offered skill copies it into the project**, as Set Up Claude copies, and replaces nothing. The person is
-   asked once for each project. Offered skills start off.
+   asked once for each project. Offered skills start off. **A whole category has one switch too**: on copies in what the
+   project lacks after a yes each time, naming them; off switches each one off. Skills installed directly are never switched
+   by a category. **AI Transformation's own skills are in the library**, in a category of that name shown first; the extension
+   ships none.
 6. **A copy keeps a note of where it came from**, with a fingerprint and no path. An unchanged copy can be brought up to date
    after a yes; a changed one is never written over, and is compared through Claude Code instead.
 7. **The skills library is a GitHub repository**: the `skills` folder of `Causality-Tools/Agentic-Skills-Library` on

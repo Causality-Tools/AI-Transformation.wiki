@@ -1,5 +1,5 @@
-The Claude Code skills a workspace has, and those it could be given, in tables with a switch on every row (tickets AT-032 to
-AT-046). Why the switches and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
+The Claude Code skills a workspace has, and those it could be given, in cards that fold, with a switch on every row and on
+every category (tickets AT-032 to AT-051). Why the switches and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
 one kind of task: a folder holding a `SKILL.md`, whose description Claude reads to know when to use it, and which a person can
 also run by typing `/` and its name ([Claude Code's own page](https://code.claude.com/docs/en/skills)).
 
@@ -13,11 +13,16 @@ skills**, switches the Studio editor to the page:
 
 - **Directly installed** comes first: the skills in the workspace's own `.claude/skills` that were not copied from a source,
   and the person's own, marked "Yours, in every workspace".
-- **Then a table for each category** of the rest, alphabetically, with "Uncategorised" last, each titled with how many it
-  shows. A skill copied from a source stands in its category's table, switched on.
-- **Find** narrows every table by a name or a word once there are more than eight skills; a table with no match is left out.
+- **Then AI Transformation**, then a card for each other category, alphabetically, with "Uncategorised" last, each headed
+  with how many it shows. A skill copied from a source stands in its source's category, switched on.
+- **Each card folds** by its heading. Directly installed and AI Transformation are open when the page opens, the rest folded;
+  what the person folds or opens stays so while the window is open, page to page.
+- **A category's heading has one switch for all of it** ([below](#one-switch-for-every-skill)); Directly installed has none.
+- **Find** narrows every card by a name or a word once there are more than eight skills, opening each card with a match; a
+  card with no match is left out.
 
-Every table has the same columns, at the same widths, skills in alphabetical order:
+Every table has the same columns, at the same widths, skills in alphabetical order. In a narrow column each skill stacks
+instead: its name and description across the card, its switch and buttons beneath.
 
 | Column | What it says |
 |---|---|
@@ -31,8 +36,7 @@ Every table has the same columns, at the same widths, skills in alphabetical ord
 |---|---|---|
 | This workspace | `.claude/skills` in the project's folder, the one holding the project file | Found: on unless switched off |
 | Your own | `.claude/skills` in the person's home folder, or under the folder `CLAUDE_CONFIG_DIR` names | Found: on unless switched off |
-| Skills library | The `skills` folder of the GitHub repository `Causality-Tools/Agentic-Skills-Library` ([below](#the-skills-library-on-github)) | Offered: off |
-| AI Transformation | Skills that come with the extension | Offered: off |
+| Skills library | The `skills` folder of the GitHub repository `Causality-Tools/Agentic-Skills-Library` ([below](#the-skills-library-on-github)), AI Transformation's own skills included | Offered: off |
 
 - **The person's own wins.** Claude Code uses the person's own skill when the project has one of the same name; the project's row
   says so.
@@ -76,7 +80,10 @@ Every row has the same switch. It is the person's own, for this project only.
 - **Switching on an offered skill copies it in first**: its folder goes into the project's `.claude/skills`, plain files only, no
   links followed, nothing replaced. Everyone who opens the project's folder then has it. The person is asked the first time in
   a project, and not again.
-- **A whole category has no switch of its own**: that switch is parked, in the code and switched off (ticket AT-044).
+- **A whole category has one switch too**, in its card's heading (ticket AT-049): **On** when every skill in it is on,
+  **Off** when none is, **Some on** between; a skill set to another of Claude Code's choices counts as on and is left as it is.
+  On copies in those the project lacks after a yes each time, naming them, and writes the rest as one change; off writes
+  `"off"` for each. Skills installed directly are never switched by a category.
 - A settings file that is not plain JSON, or a link, is left alone, and the table says why.
 - Nothing is deleted: a skill switched off is still there, and still listed.
 
@@ -96,26 +103,31 @@ of its files when copied. It names no folder on anyone's computer, since it goes
 - Update writes plain files only; a link inside the copy stops it before anything is written.
 - Text counts the same whichever way its lines end, so a clone on another system does not read as changed.
 
-## The skills AI Transformation offers
+## AI Transformation's own skills
 
-Five, written for projects set up here (ticket AT-035). Each starts from the map Set Up Claude writes, reads first, and asks
-before it changes anything; each is under 4 KB.
+In the skills library's **AI Transformation** category (tickets AT-035, AT-050 and AT-051), shown first after Directly
+installed. They read the code and the backlog, and build and keep the workspace's wiki. Each reads first and asks before it
+changes anything; the extension no longer ships skills of its own.
 
 | Skill | For |
 |---|---|
-| `project-map` | Where everything in the project is, before any task that spans more than one repository or wiki |
-| `wiki-page` | Writing or tidying a page in a GitHub or Azure DevOps wiki, in that wiki's own conventions |
+| `project-map` | Where everything in the project is, from the map Set Up Claude writes |
 | `backlog` | The sprint and work items, read through the Azure DevOps connection; drafting stories and criteria |
 | `pull-request-review` | Whether a change is ready to merge, with findings by file and line |
 | `pipeline-failure` | Why a run failed: the first failing step, the likely change, and the smallest fix |
+| `wiki-page` | One page in a GitHub or Azure DevOps wiki, in that wiki's own conventions |
+| `software-workspace-wiki` | A software workspace's wiki, built and kept true from its repositories, pipelines, backlog, decisions and releases |
+| `rfp-workspace-wiki` | One bid's wiki: the request documents, requirements, compliance, answers and evidence, clarifications, deadlines |
+| `direct-sales-workspace-wiki` | A sales workspace's wiki: what is sold, accounts, pipeline, proposals, objections, the playbook |
+| `marketing-website-workspace-wiki` | A website's wiki: its pages and owners, messages and claims with proof, voice, how content is published |
 
-They are in the code repository's `skills/` folder, and in the packed extension.
+A copy taken from the extension before they moved is listed in the library's category too.
 
 ## Categories
 
 A skill's category comes from the top of its `SKILL.md` (ticket AT-037): `category` under `metadata`, the place the open Agent
 Skills format keeps extra fields, or a plain `category` field. A skill that gives none is "Uncategorised": none is guessed. Ours
-are all **Delivery**.
+are all **AI Transformation**.
 
 ## Improving and writing skills with Claude
 
