@@ -204,8 +204,8 @@ experimental.
 
 ## ADR 0007: Skills are switched per person, and Claude writes them on request
 
-**Status:** accepted, 19 December 2026 (tickets AT-032 to AT-042); amended 20 December 2026, ticket AT-045: the skills
-library is a GitHub repository.
+**Status:** accepted, 19 December 2026 (tickets AT-032 to AT-042); amended 20 December 2026, tickets AT-045 and AT-046: the skills
+library is a GitHub repository, and the team folder is parked.
 
 **Context.** People want to see a project's Claude Code skills in one place, turn some off without deleting them, and have Claude
 improve them or write new ones. A project's folder is shared by everyone on it, but which skills one person wants is theirs. A
@@ -228,6 +228,8 @@ skills library offers dozens more, and every skill that is on costs Claude Code 
    `main`, read through the person's own GitHub sign-in, read only, once they connect. It is offered, never copied whole:
    switching a skill on fetches its text files at the commit that was read. The copy's note names the repository, the
    commit and Git's name for the skill's folder, which tells when the library has a newer one.
+   **No team level**: everything is the workspace's own. The team folder, whose briefing and skills Set Up Claude copied
+   into each project, is parked: in the code, switched off, and a setting that names one is ignored.
 8. **Not Claude Code plugins.** `skillOverrides` does not reach a skill inside a plugin, which is on or off as a whole.
 9. **Off for `restricted` projects.**
 

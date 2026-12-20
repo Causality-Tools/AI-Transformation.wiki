@@ -1,5 +1,5 @@
 The Claude Code skills a workspace has, and those it could be given, in tables with a switch on every row (tickets AT-032 to
-AT-045). Why the switches and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
+AT-046). Why the switches and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
 one kind of task: a folder holding a `SKILL.md`, whose description Claude reads to know when to use it, and which a person can
 also run by typing `/` and its name ([Claude Code's own page](https://code.claude.com/docs/en/skills)).
 
@@ -29,17 +29,16 @@ Every table has the same columns, at the same widths, skills in alphabetical ord
 
 | From | Where | Shown as |
 |---|---|---|
-| This project | `.claude/skills` in the project's folder, the one holding the project file | Found: on unless switched off |
+| This workspace | `.claude/skills` in the project's folder, the one holding the project file | Found: on unless switched off |
 | Your own | `.claude/skills` in the person's home folder, or under the folder `CLAUDE_CONFIG_DIR` names | Found: on unless switched off |
-| Your team's folder | `.claude/skills` in the [team folder](Project-Setup#set-up-claude), if one is named | Offered: off |
 | Skills library | The `skills` folder of the GitHub repository `Causality-Tools/Agentic-Skills-Library` ([below](#the-skills-library-on-github)) | Offered: off |
 | AI Transformation | Skills that come with the extension | Offered: off |
 
 - **The person's own wins.** Claude Code uses the person's own skill when the project has one of the same name; the project's row
   says so.
 - **An offered skill is listed once**, and not at all once the project has a skill of that folder or name.
-- **A team folder and the library differ in one thing.** [Set Up Claude](Project-Setup#set-up-claude) copies everything in a
-  team folder's `.claude/skills` into each project. The library is only offered: nothing is copied until a switch is turned on.
+- **No team level.** Everything is the workspace's own: a team folder, whose skills Set Up Claude used to copy into each
+  project, is parked (ticket AT-046), in the code and switched off. A setting that names one is ignored, never deleted.
 - **Offered skills start off** because Claude Code reads the description of every skill that is on at the start of each session,
   within a small share of what it can hold; past that it leaves descriptions out, and those skills are used less.
 - **It keeps itself up to date.** The table changes as the folders and settings files change, without a refresh.

@@ -66,9 +66,8 @@ reach Azure DevOps:
   connection has been approved, and says so.
 - **GitHub:** code, wikis and history come from the clones. Claude has no connection to its pull requests and issues, because GitHub's
   own connector needs a token pasted into Claude Code.
-- **A team folder**, named once in each person's settings, can hold the team's `ORG_BRIEFING.md` and its skills. They are copied into each
-  project. A skills library, with each skill in a top-level `skills` folder, can be named there too: its skills are offered in
-  [Agent Skills](Agent-Skills#where-skills-come-from) and copied one at a time, when switched on.
+- **Everything is the workspace's own.** Set Up Claude copies from no team folder: that is parked (ticket AT-046), and a setting
+  that names one is ignored and left as it is. Skills come from [Agent Skills](Agent-Skills#where-skills-come-from), one at a time.
 - **Off for `restricted` projects.** Claude Code sends what it reads to Anthropic, through the person's own account.
 
 ![What Claude can see, in a made-up project](images/claude-card.png)
