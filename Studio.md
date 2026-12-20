@@ -45,13 +45,16 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 ## What it has today
 
 - **An activity bar entry, "AI Transformation"**, opening a side bar with two views:
-  - **Studio** lists the sections. Overview, Living Wiki, Backlog, Pull Requests, Pipelines, Repositories, Claude and
-    Status work. Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
+  - **Studio** lists the sections. Overview, Living Wiki, Backlog, Pull Requests, Pipelines, Repositories, Claude,
+    Agent Skills and Status work. Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
   - **Living Wiki** is the Wiki Viewer's page tree, shared with the Explorer's Wiki view: the same pages in the
     same order. The current page is highlighted in whichever view is showing.
     The pencil beside a page, or above an open one, [edits it](#editing-a-wiki-page).
-- **The Overview** (command **AI Transformation: Open Overview**) is a dashboard in the editor area, its cards in
-  [columns](Design-System#layout). It shows only what the extension has read:
+- **One Studio editor.** Every Studio row but Living Wiki switches it to that row's page alone, from its top, and
+  the editor's title names the page; no row opens a second editor. A card's **Show all** switches it too. Inside a
+  feature (an item, a pull request, a run, a report), the way back leads to that feature's page, never to the cards.
+- **The Overview** page is a dashboard, its cards in [columns](Design-System#layout). It shows only what the
+  extension has read:
   - the wikis in the workspace and their page counts, each with a button that opens its first page;
   - the switch between light, dark and matching the computer;
   - the project's name and confidentiality label, from a project file at the top of the open folder;
@@ -169,8 +172,6 @@ one that last did is shown too. **Failed** counts the pipelines whose latest fin
 - **Limits:** 50 pipelines, the latest 10 runs of each. Test results and classic releases are not shown.
 
 ## Status
-
-Called Team Skills up to 0.11.0; the reports kept their folder.
 
 A report on each contributor's skill level, competency and effectiveness, with the evidence, written by Claude Code when the
 person asks. Only this and [Set Up Claude](Project-Setup#set-up-claude) have to do with AI, and the rest works without it. Why it works this way:
@@ -293,7 +294,7 @@ cannot say that a repository exists. [Cloning](Project-Setup#clone-what-is-missi
 
 ```text
 src/extension.js        the Wiki Viewer; loads the Studio inside a guard, and steps aside for a copy under the old ID
-src/studio/*.mts        the Studio: navigation, Home, setup, the Overview and demo panels, the demo data, the project file, repositories, the Azure DevOps and GitHub sign-ins and their readers (backlog, pull requests, pipelines), team reports and the instructions for them, making a project, cloning and Claude's files, message protocol
+src/studio/*.mts        the Studio: navigation, Home, setup, the panels, the demo data, the project file, repositories, the sign-ins and their readers, team reports, skills, making a project, cloning, Claude's files, the message protocol
 schemas/                the project file's JSON Schema, built from src/studio/projectSchema.mts
 webview/                React apps for Home, the Overview and the demo, a folder each, bundled into dist/webview
 examples/demo-atlas/    the made-up demo project
@@ -319,24 +320,20 @@ src/design/*.mts        tokens, contrast, CSS, colour themes, the mark and the i
 
 | From | Type | Payload |
 |---|---|---|
-| Webview | `overview.ready` | none |
-| Webview | `wiki.show` | none |
-| Webview | `wiki.open` | `{ wikiId }` |
-| Webview | `demo.show` | none |
-| Webview | `project.check`, `project.new`, `project.clone`, `repositories.show` | none |
-| Webview | `claude.setUp`, `claude.try`, `claude.get`, `claude.team` | none |
+| Webview | `overview.ready`, `wiki.show`, `demo.show`, `project.check`, `project.new`, `project.clone`, `repositories.show`, `team.assess` | none |
+| Webview | `claude.setUp`, `claude.try`, `claude.get`, `claude.team`, `backlog.refresh`, `pulls.refresh`, `pipelines.refresh` | none |
 | Webview | `azure.` and `github.`: `connect`, `otherAccount`, `disconnect` | none |
-| Webview | `backlog.refresh`, `pulls.refresh`, `pipelines.refresh` | none |
+| Webview | `wiki.open` | `{ wikiId }` |
+| Webview | `screen.shown` | `{ screen }`, the page now shown, for the editor's title |
 | Webview | `backlog.item`, `backlog.browse` | `{ id }`, an item in the list |
 | Webview | `pulls.pull`, `pulls.browse`, `pipelines.run`, `pipelines.browse`, `pipelines.file` | `{ key }`, an opaque id of a row in the list |
-| Webview | `team.assess` | none |
 | Webview | `team.report`, `team.page`, `team.folder`, `team.again`, `team.check`, `team.uncheck` | `{ report }`, the minute it was asked for |
 | Webview | `look.pick` | `{ look }`: `light`, `dark` or `auto` |
 | Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look, project, repositories, backlog, pulls, pipelines, hosts, team, claude, missing }`; `missing` counts what is not cloned; `hosts` says, for each place, how many repositories are there and whether it is connected |
 | Extension | `report.state` | `{ id, report, problem }`, one team report or why it could not be read |
 | Extension | `item.state` | `{ id, detail, problem }`, one item's details or why they could not be read |
 | Extension | `pull.state`, `run.state` | `{ key, detail, problem }`, the same for a pull request or a run |
-| Extension | `screen.show` | `{ screen }`, the part of the Overview the side bar asked for |
+| Extension | `screen.show` | `{ screen }`, the page the side bar asked for |
 | Demo | `demo.ready`, `demo.retry` | none |
 | Demo | `demo.open` | `{ target }`, an opaque id the demo offered |
 | Extension | `demo.state` | the demo project, every part marked `source: "demo"` |
@@ -374,10 +371,9 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   and commands; wiki pages, with **Edit** and **Done**; the demo, where nothing can be typed or opened that it does not offer; every
   bad project file, reported once; two real clones; a team report; and nothing asked of the network before **Connect**. The README
   lists them.
-- **Looked at** in dark and light: each card, a pull request, a run, the items and an item, with focus moving to
-  each new screen's heading; and the Overview in one, two and three columns, signed out and in.
-- **Driven with real clicks** in the packed extension: opening the demo, a file and a page from it, each returning to the same
-  screen; and, with `project.json` broken, the error card, then **Retry** once it was repaired.
+- **Looked at** in dark and light: each card, a pull request, a run, the items and an item, focus on each new
+  screen's heading; the Overview in one, two and three columns, signed out and in.
+- **Driven by hand** in the packed extension: the demo, a file and a page from it; a broken `project.json`, then **Retry**.
 - **Installed in spare profiles and used with real clicks**, because VS Code always draws the theme of an extension
   under development, whatever the settings say:
   - on a Mac set to Light: our Dark at first, Light after Complete Setup, Dark again after Undo;
