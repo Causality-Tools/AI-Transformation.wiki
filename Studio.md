@@ -371,8 +371,8 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   and commands; wiki pages, with **Edit** and **Done**; the demo, where nothing can be typed or opened that it does not offer; every
   bad project file, reported once; two real clones; a team report; and nothing asked of the network before **Connect**. The README
   lists them.
-- **Looked at** in dark and light: each card, a pull request, a run, the items and an item, focus on a new page's
-  heading, never taken from VS Code; the Overview in one, two and three columns, signed out and in.
+- **Looked at** in dark and light: each card, a pull request, a run, the items and an item, focus on each new
+  screen's heading; the Overview in one, two and three columns, signed out and in.
 - **Driven by hand** in the packed extension: the demo, a file and a page from it; a broken `project.json`, then **Retry**.
 - **Installed in spare profiles and used with real clicks**, because VS Code always draws the theme of an extension
   under development, whatever the settings say:
