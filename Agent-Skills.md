@@ -45,21 +45,25 @@ Every table has the same columns, at the same widths, skills in alphabetical ord
 
 ## The skills library on GitHub
 
-The skills library is the GitHub repository `Causality-Tools/Agentic-Skills-Library`: the skills in its `skills` folder on
-`main` (ticket AT-045).
+The skills library is the GitHub repository `Causality-Tools/Agentic-Skills-Library`: every skill in its `skills` folder on
+`main` (tickets AT-045 and AT-047).
 
-- **Read with the person's own GitHub account**, once they press **Connect to GitHub** on the page: the sign-in pull requests
-  use, read only, with fixed questions. Before that, nothing is asked of GitHub.
-- **Read when it is needed**: when the page first shows, when someone signs in, and on **Read it again**. The page says when
-  it was read, or when and why it could not be; what was read before stays shown. Signing out forgets it.
+- **Read with no sign-in**, because it is public. Two questions of GitHub's API, the commit at the tip of `main` and Git's list
+  of the skills' files, then each `SKILL.md` from where GitHub serves files. GitHub answers 60 such questions an hour from a
+  computer with no sign-in. Each file is checked against Git's name for it and kept, so reading again fetches only what changed.
+- **Through the person's own GitHub sign-in only as a way round**: when GitHub will not answer without one (too many
+  questions from this computer, or the library no longer public) and they have connected to GitHub for pull requests.
+  Connecting then reads again a library that could not be read.
+- **Read when it is needed**: when the Studio first shows a project, and on **Read it again**. The page says when it was read,
+  or when and why it could not be; what was read before stays shown.
 - **Switching one on fetches it** at the commit that was read, so a push meanwhile cannot mix two versions, then copies it in
   as from any folder. Only text files are taken: a picture, a link or another repository inside it is left out and named.
   A name that could lead out of the skill's folder refuses the whole skill.
 - **A copy's note** names the repository, the commit and Git's name for the skill's folder, which changes whenever anything
   in it does: that is how the table knows the library has a newer one. **Compare with Claude** fetches the library's
   version into the extension's own folder, for Claude Code to read.
-- **Private for now**: only accounts GitHub lets read it see its skills; others see why it could not be read. A new skill
-  appears once it is on `main`.
+- **Public**: everyone sees all its skills, with no GitHub account. A new skill appears once it is on `main` and the library
+  is read again.
 
 ## One switch for every skill
 

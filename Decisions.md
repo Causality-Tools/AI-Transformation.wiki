@@ -205,7 +205,8 @@ experimental.
 ## ADR 0007: Skills are switched per person, and Claude writes them on request
 
 **Status:** accepted, 19 December 2026 (tickets AT-032 to AT-042); amended 20 December 2026, tickets AT-045 and AT-046: the skills
-library is a GitHub repository, and the team folder is parked.
+library is a GitHub repository, and the team folder is parked; amended 20 December 2026, ticket AT-047: the library is public,
+so it is read with no sign-in.
 
 **Context.** People want to see a project's Claude Code skills in one place, turn some off without deleting them, and have Claude
 improve them or write new ones. A project's folder is shared by everyone on it, but which skills one person wants is theirs. A
@@ -225,7 +226,8 @@ skills library offers dozens more, and every skill that is on costs Claude Code 
 6. **A copy keeps a note of where it came from**, with a fingerprint and no path. An unchanged copy can be brought up to date
    after a yes; a changed one is never written over, and is compared through Claude Code instead.
 7. **The skills library is a GitHub repository**: the `skills` folder of `Causality-Tools/Agentic-Skills-Library` on
-   `main`, read through the person's own GitHub sign-in, read only, once they connect. It is offered, never copied whole:
+   `main`. It is public, so it is read with no sign-in, from GitHub's API and where GitHub serves files; through the
+   person's own GitHub sign-in, read only, only when GitHub will not answer without one. It is offered, never copied whole:
    switching a skill on fetches its text files at the commit that was read. The copy's note names the repository, the
    commit and Git's name for the skill's folder, which tells when the library has a newer one.
    **No team level**: everything is the workspace's own. The team folder, whose briefing and skills Set Up Claude copied
@@ -239,5 +241,6 @@ skills library offers dozens more, and every skill that is on costs Claude Code 
 - A skill switched off for everybody has to be switched off in `.claude/settings.json` by hand, and reviewed like any change.
 - A copied skill is in the shared folder, so a teammate has it on until they switch it off: adding is the team's, switching
   is the person's.
-- The library is private for now, so only accounts GitHub lets read it see its skills. A new skill appears once it is on
-  `main`. A file in a skill that is not text, such as a picture, is not copied.
+- The library is read with no sign-in as soon as the Studio shows a project: GitHub answers 60 questions an hour from a
+  computer that way, and a read takes two. A new skill appears once it is on `main`. A file in a skill that is not text, such
+  as a picture, is not copied.
