@@ -315,23 +315,24 @@ src/design/*.mts        tokens, contrast, CSS, colour themes, the mark and the i
 - **The webviews.**
   - They load only `dist/webview`.
   - Their content security policy allows scripts by a fresh nonce only, and no inline styles.
-  - They never receive a file path. Each wiki is an opaque id (`w0`, `w1`…), and each demo page or file one too
-    (`g0`, `f6`…), resolved back to a file inside the extension. The demo serves its source files through a
+  - No message names a file by its path. A wiki, a demo page or file, or a file Claude is told is an opaque id (`w0`,
+    `g0`…), resolved inside the extension. Only that list shows a path, from its folder or the home folder (`~`). The demo serves its source files through a
     read-only document provider, and only the files the demo offers.
 - **Messages** (`src/studio/protocol.mts`), all version 1:
 
 | From | Type | Payload |
 |---|---|---|
 | Webview | `overview.ready`, `wiki.show`, `demo.show`, `project.check`, `project.new`, `project.clone`, `repositories.show`, `team.assess` | none |
-| Webview | `claude.setUp`, `claude.try`, `claude.get`, `claude.team`, `backlog.refresh`, `backlog.choose`, `backlog.remove`, `pulls.refresh`, `pipelines.refresh` | none |
+| Webview | `claude.setUp`, `claude.try`, `claude.get`, `claude.team`, `backlog.refresh`, `backlog.choose`, `backlog.remove`, `pulls.refresh`, `pipelines.refresh`, `told.refresh` | none |
 | Webview | `azure.` and `github.`: `connect`, `otherAccount`, `disconnect` | none |
 | Webview | `wiki.open` | `{ wikiId }` |
 | Webview | `screen.shown` | `{ screen }`, the page now shown, for the editor's title |
 | Webview | `backlog.item`, `backlog.browse` | `{ id }`, an item in the list |
+| Webview | `told.open`, `told.delete` | `{ id }`, an opaque id of a file Claude is told |
 | Webview | `pulls.pull`, `pulls.browse`, `pipelines.run`, `pipelines.browse`, `pipelines.file` | `{ key }`, an opaque id of a row in the list |
 | Webview | `team.report`, `team.page`, `team.folder`, `team.again`, `team.check`, `team.uncheck` | `{ report }`, the minute it was asked for |
 | Webview | `look.pick` | `{ look }`: `light`, `dark` or `auto` |
-| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look, project, repositories, backlog, pulls, pipelines, hosts, team, claude, missing }`; `missing` counts what is not cloned; `hosts` says, for each place, how many repositories are there and whether it is connected |
+| Extension | `overview.state` | `{ observedAt, workspace, wikis, sections, look, project, repositories, backlog, pulls, pipelines, hosts, team, claude, told, skills, missing }`; `missing`: what is not cloned; `hosts`: each place's repositories, and if connected |
 | Extension | `report.state` | `{ id, report, problem }`, one team report or why it could not be read |
 | Extension | `item.state` | `{ id, detail, problem }`, one item's details or why they could not be read |
 | Extension | `pull.state`, `run.state` | `{ key, detail, problem }`, the same for a pull request or a run |
@@ -359,7 +360,7 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
     and each page of the Overview, a GitHub backlog's included;
   - repositories: one repository's different addresses are recognised as the same, and each thing that can be wrong;
   - the backlog: counts, freshness, and that nothing read is left after sign-out, refusal or a change of project;
-  - the Azure DevOps and GitHub readers, issues included, on made-up answers: long lists, every refusal, and only reading;
+  - the Azure DevOps and GitHub readers, issues included, on made-up answers: long lists, every refusal, only reading;
   - pull requests and pipelines: what each figure counts, one repository or project failing without hiding the rest, and a
     definition file opened only from inside its clone;
   - team reports: the form asked for is the form that is read, 14 kinds of wrong file are refused, the overall figure, and
@@ -374,16 +375,15 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   under development, whatever the settings say:
   - setup and Undo on a Mac set to Light and with Monokai chosen; a settings file VS Code cannot write, no folder, high
     contrast; a restart with Home alone; editing a page; each choice on the light and dark switch, kept after a restart;
-  - the backlog, with a stand-in for the sign-in and made-up Azure DevOps answers, in a copy never published: a refused
-    sign-in, the sprint, the list, an item, a restart, offline, access lost and **Disconnect**; the token was nowhere in
-    the profile;
+  - the backlog, with a stand-in sign-in and made-up Azure DevOps answers, in a copy never published: a refused sign-in,
+    the sprint, the list, an item, a restart, offline, access lost and **Disconnect**; no token left in the profile;
   - the same for pull requests and pipelines: one **Connect** fills all three cards, a pull request leads to its run and the
     run to its file, and one card goes out of date alone;
   - the same for GitHub: either place connected alone, both together, and a refused sign-in;
   - choosing a backlog: GitHub's issues and one issue, nothing asked of GitHub until chosen, removing it, then an Azure
     DevOps team, the file changed only in `backlog`.
-- **Against the real thing:** the backlog reader was given a real project's items, read through another tool, and they came
-  out right. GitHub's questions were checked against the schema GitHub publishes.
+- **Against the real thing:** the backlog reader got a real project's items right, read through another tool. GitHub's
+  questions were checked against the schema GitHub publishes.
 - **Still to check by hand:**
   - **the real Microsoft and GitHub sign-ins, and a real project's pull requests and pipelines**;
   - the Overview's **Open** and **Show all pages** buttons, Home's **Open a folder**, and setup on a Mac set to Dark;
@@ -395,5 +395,4 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   - The Markdown preview's path bar shows where the extension is installed, which includes the home folder's name.
     That bar is VS Code's own.
   - In a folder the person has not trusted, VS Code turns the extension off, so the look and Home are gone there.
-  - What setup wrote is in the person's own settings, so it outlives the extension. Run Undo Setup before
-    uninstalling.
+  - What setup wrote is in the person's own settings and outlives the extension: run Undo Setup before uninstalling.

@@ -91,7 +91,8 @@ folder, where [its own pages](https://code.claude.com/docs/en/memory) say it rea
   memory, or when a subagent, command or output style is used.
 - **Open** opens the file in VS Code's own editor. **Delete** asks first, then moves it to the Trash, or deletes it for good when
   VS Code's `files.enableTrash` is off. A memory's line in `MEMORY.md` goes with it. A file with unsaved changes is not deleted.
-- **Only this workspace:** another project's memories never show. The page gets a name and a number for each file, never its path.
+- **Only this workspace:** another project's memories never show. Open and Delete name a file by a number the extension gave it,
+  never by its path.
 - **Shown for restricted projects too:** it reads files on this computer and sends nothing. Skills are on [Agent Skills](Agent-Skills).
 - `assumption`: Claude Code names a memory folder after the path, each character but letters and digits as `-`. Its pages do not
   say; its own folders do.
