@@ -1,5 +1,5 @@
 The Claude Code skills a workspace has, and those it could be given, in tables with a switch on every row (tickets AT-032 to
-AT-044). Why the switches and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
+AT-045). Why the switches and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
 one kind of task: a folder holding a `SKILL.md`, whose description Claude reads to know when to use it, and which a person can
 also run by typing `/` and its name ([Claude Code's own page](https://code.claude.com/docs/en/skills)).
 
@@ -32,18 +32,35 @@ Every table has the same columns, at the same widths, skills in alphabetical ord
 | This project | `.claude/skills` in the project's folder, the one holding the project file | Found: on unless switched off |
 | Your own | `.claude/skills` in the person's home folder, or under the folder `CLAUDE_CONFIG_DIR` names | Found: on unless switched off |
 | Your team's folder | `.claude/skills` in the [team folder](Project-Setup#set-up-claude), if one is named | Offered: off |
-| Skills library | The team folder's own top-level `skills` folder, if it has one | Offered: off |
+| Skills library | The `skills` folder of the GitHub repository `Causality-Tools/Agentic-Skills-Library` ([below](#the-skills-library-on-github)) | Offered: off |
 | AI Transformation | Skills that come with the extension | Offered: off |
 
 - **The person's own wins.** Claude Code uses the person's own skill when the project has one of the same name; the project's row
   says so.
 - **An offered skill is listed once**, and not at all once the project has a skill of that folder or name.
-- **A team folder and a library differ in one thing.** [Set Up Claude](Project-Setup#set-up-claude) copies everything in a team
-  folder's `.claude/skills` into each project. A library's `skills` folder is only offered: nothing is copied until its switch
-  is turned on. One folder can hold both.
+- **A team folder and the library differ in one thing.** [Set Up Claude](Project-Setup#set-up-claude) copies everything in a
+  team folder's `.claude/skills` into each project. The library is only offered: nothing is copied until a switch is turned on.
 - **Offered skills start off** because Claude Code reads the description of every skill that is on at the start of each session,
   within a small share of what it can hold; past that it leaves descriptions out, and those skills are used less.
 - **It keeps itself up to date.** The table changes as the folders and settings files change, without a refresh.
+
+## The skills library on GitHub
+
+The skills library is the GitHub repository `Causality-Tools/Agentic-Skills-Library`: the skills in its `skills` folder on
+`main` (ticket AT-045).
+
+- **Read with the person's own GitHub account**, once they press **Connect to GitHub** on the page: the sign-in pull requests
+  use, read only, with fixed questions. Before that, nothing is asked of GitHub.
+- **Read when it is needed**: when the page first shows, when someone signs in, and on **Read it again**. The page says when
+  it was read, or when and why it could not be; what was read before stays shown. Signing out forgets it.
+- **Switching one on fetches it** at the commit that was read, so a push meanwhile cannot mix two versions, then copies it in
+  as from any folder. Only text files are taken: a picture, a link or another repository inside it is left out and named.
+  A name that could lead out of the skill's folder refuses the whole skill.
+- **A copy's note** names the repository, the commit and Git's name for the skill's folder, which changes whenever anything
+  in it does: that is how the table knows the library has a newer one. **Compare with Claude** fetches the library's
+  version into the extension's own folder, for Claude Code to read.
+- **Private for now**: only accounts GitHub lets read it see its skills; others see why it could not be read. A new skill
+  appears once it is on `main`.
 
 ## One switch for every skill
 
