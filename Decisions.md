@@ -59,7 +59,8 @@ ships the Wiki Viewer, which has users; [Baseline](Baseline) records what it con
 
 ## ADR 0002: A project is described by one plain file
 
-**Status:** accepted, 15 December 2026 (ticket AT-006).
+**Status:** accepted, 15 December 2026 (ticket AT-006); amended 20 December 2026, tickets AT-052 and AT-053: a backlog can be
+a GitHub repository's issues, and the extension may change which backlog the file names (point 8).
 
 **Context.** Setting up a workspace and fetching live data both need to know what a project is made of. That
 description will be passed between people, so it has to be safe to open when someone else wrote it.
@@ -78,17 +79,22 @@ description will be passed between people, so it has to be safe to open when som
    `restricted` turns off what gives the project to Claude.
 6. **Nothing is included before something uses it.** Role profiles and AI settings wait for their tickets.
 7. **Real project files stay out of the public repository**, which ignores them. Only made-up ones are committed.
+8. **The extension writes one field, after a yes.** Choosing a backlog changes `backlog` and, for an Azure DevOps project
+   the file lacks, adds one provider. It never removes a provider, checks the result before writing, and edits the file
+   in VS Code, so the rest stays as the person wrote it.
 
 **Consequences.**
 - A good file is well formed and safe to plan from. It does not show that a repository exists or that a person may
   read it.
 - A field added later must be optional, or come with a new version number.
 - An older extension refuses a file that uses a newer field. A newer version number also gets the advice to update.
+  `backlog.repository` came under version 1, so a 0.15 build refuses a whole file whose backlog is on GitHub.
 
 ## ADR 0003: Live data is read-only, dated and fetched as the person
 
 **Status:** accepted, 15 December 2026 (tickets AT-022, AT-009 and AT-010); points 1, 3,
-4 and 7 extended (AT-011, AT-025 and AT-026) and point 5 amended (AT-007), 16 December 2026.
+4 and 7 extended (AT-011, AT-025 and AT-026) and point 5 amended (AT-007), 16 December 2026; point 4 extended (AT-053),
+20 December 2026.
 
 **Context.** The Overview showed only wikis on disk. A project's repositories and backlog are live, belong to an
 organisation, and can be out of date, refused or unreachable. Showing them wrongly is worse than not showing them.
@@ -106,8 +112,8 @@ organisation, and can be out of date, refused or unreachable. Showing them wrong
    but the public skills library, read with no sign-in ([ADR 0007](#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request)). One sign-in serves every card that
    reads from it.
 4. **Read-only by construction.** Each reader can call one host and follows no redirect. Azure DevOps' only `POST`s are
-   the two it uses to ask for lists. GitHub's are two questions whose text is fixed in the code: only the repository's name
-   and a pull request's number are filled in, and a test refuses anything that could change something.
+   the two it uses to ask for lists. GitHub's are questions whose text is fixed in the code: only a repository's name, a
+   number and a branch are filled in, and a test refuses anything that could change something.
 5. **Git through VS Code.** Repositories come from the built-in Git extension's public API. The extension runs no Git,
    fetches nothing and changes nothing by itself. It asks that extension to clone what a person has ticked
    ([ADR 0005](#adr-0005-the-project-file-sets-up-the-folder-and-claude)).

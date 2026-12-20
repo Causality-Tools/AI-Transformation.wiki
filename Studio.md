@@ -24,7 +24,7 @@ fills the window instead:
 
 **Complete Setup** does in one click what a default must not do: it makes VS Code follow the computer's light or dark
 setting, in our colours. It also replaces a theme, title or start page the person had set. As a default, following
-light or dark would draw our theme over one they had chosen; that was seen in VS Code 1.150.
+light or dark would draw our theme over one they had chosen.
 
 - **Where:** a card on Home, the top row of the Studio view until it is done, the Command Palette, and one
   notification, shown once ever and only if Home is not showing.
@@ -37,7 +37,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
   say so when the folder's own settings win. The switch is hidden under a high-contrast theme. Someone who picked light
   or dark before setup is not offered the computer's choice instead.
 - **Undo Setup** puts the earlier values back exactly, and takes back a choice made with the switch too. Any other
-  setting changed since is left alone. The earlier values are kept before the first write. If VS Code cannot save a
+  setting changed since is left alone. If VS Code cannot save a
   setting, setup puts back what it wrote and says why.
 
 ![Home after setup, light theme](images/home-light.png)
@@ -46,7 +46,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
 
 - **An activity bar entry, "AI Transformation"**, opening a side bar with two views:
   - **Studio** lists the sections. Overview, Living Wiki, Backlog, Pull Requests, Pipelines, Repositories, Claude,
-    Agent Skills and Status work. Quality & Evidence and Project Graph are greyed out and marked "Not available yet" until each has a data source.
+    Agent Skills and Status work. Quality & Evidence and Project Graph are greyed out, "Not available yet".
   - **Living Wiki** is the Wiki Viewer's page tree, shared with the Explorer's Wiki view: the same pages in the
     same order. The current page is highlighted in whichever view is showing.
     The pencil beside a page, or above an open one, [edits it](#editing-a-wiki-page).
@@ -60,7 +60,7 @@ light or dark would draw our theme over one they had chosen; that was seen in VS
   - the project's name and confidentiality label, from a project file at the top of the open folder;
   - the project's [backlog](#the-backlog), [pull requests](#pull-requests), [pipelines](#pipelines) and
     [repositories](#repositories), its [team reports](#status), and [what Claude can see](Project-Setup#set-up-claude);
-  - where the figures came from, and when the wikis were last read from disk (not when the panel was drawn);
+  - where the figures came from, and when the wikis were last read from disk;
   - one card naming the sections still planned, saying that no data source is connected;
   - how many wikis and repositories are not on this computer, with **Clone what is missing**;
   - with no project file, **New project** and **Open the demo project**.
@@ -92,7 +92,7 @@ branch, the uncommitted files, and the commits to push and to pull. **Open Sourc
 
 ## Azure DevOps and GitHub on the Overview
 
-The backlog and pipelines cards read Azure DevOps. The pull requests card reads Azure DevOps and GitHub. Why they work this way:
+The pipelines card reads Azure DevOps; the backlog and pull requests cards read Azure DevOps or GitHub. Why they work this way:
 [ADR 0003](Decisions#adr-0003-live-data-is-read-only-dated-and-fetched-as-the-person).
 
 ![The cards of a made-up project, connected](images/overview-azure-dark.png)
@@ -111,31 +111,37 @@ The backlog and pipelines cards read Azure DevOps. The pull requests card reads 
 - **They only read.** Nothing can be approved, merged, started or changed. **Open in Azure DevOps** or **Open on GitHub** goes to
   the page where it can.
 - **GitHub asks for more than this needs.** It has no read-only choice that covers private repositories, so its page says that
-  repositories can be changed too. The extension sends GitHub two fixed questions and nothing else.
+  repositories can be changed too. The extension sends GitHub only fixed questions, each one a read.
 - **Coming back to the Overview** reads again when the last reading is over five minutes old. Each card has its own
   **Refresh**, and one failing leaves the others alone.
-- **Not supported:** personal Microsoft accounts, Azure DevOps Server, GitHub Enterprise Server, and GitHub's issues and builds as
-  cards of their own.
+- **Not supported:** personal Microsoft accounts, Azure DevOps Server, GitHub Enterprise Server, and GitHub's builds.
 
 `assumption` until a person signs in to a real project: that an organisation accepts VS Code's sign-in, and that pull
 requests and pipelines are answered as the documentation says.
 
 ## The backlog
 
-The card shows the team's current sprint from Azure DevOps, when the project file names a `backlog`: items done out of the
-sprint's items, and how many are in each kind of state. **See the items** lists them by that kind, and a title opens one
-item. Every number is counted from the list behind it, by the definition printed beside it.
+The card shows the backlog the project file names: a team's current sprint on Azure DevOps, or one repository's issues on
+GitHub. It counts what is done out of the sprint's items and how many are in each kind of state. **See the items** lists
+them by that kind, and a title opens one. Every number is counted from the list behind it, by the definition beside it.
 
 ![A work item, in a made-up project](images/backlog-item-dark.png)
 
-- **"Done"** is Azure DevOps' own Completed group, looked up for each item type, so a team's own state names work.
+- **"Done"** on Azure DevOps is its own Completed group, looked up for each item type, so a team's own state names work.
   Removed items are left out. A state of an unknown kind is counted as just that.
-- **With no sprint now** it shows the project's open items, last changed first. Azure DevOps goes on calling a sprint current
+- **With no sprint now** it shows the open items, last changed first. Azure DevOps goes on calling a sprint current
   after it ends; here, a sprint whose last day has passed is over. With no `team` it uses the default team.
-- **Limits:** 400 items, and it says when there are more; long item text is cut, and says so. Text is plain, with
-  **Open in Azure DevOps** for the rest.
+- **On GitHub** the open milestone due next, today or later, is the sprint. An issue is open or closed, nothing more;
+  closed as not planned or as a duplicate counts as removed. The words are GitHub's: issue, milestone, labels.
+- **Choose a backlog**, on the Backlog page, picks it from lists: one of the file's GitHub repositories, with nothing
+  asked of GitHub, or an Azure DevOps organisation, project and team, read as the person. It says what it will write,
+  and only after a yes edits the file in VS Code: `backlog` and, for a project the file lacks, one new provider.
+  **Change the backlog** and **Remove it** sit beside **Refresh**. Removing never takes out a provider.
+- **Limits:** 400 items on Azure DevOps and 100 on GitHub, and it says when there are more; long text is cut, and says
+  so. Text is plain, with **Open in Azure DevOps** or **Open on GitHub** for the rest.
 
-`assumption`: a team between sprints is recognised when the project file names the team.
+`assumption`: a team between sprints is recognised when the project file names the team. GitHub's issue questions match
+its published schema but are untried on a real repository.
 
 ## Pull requests
 
@@ -208,8 +214,6 @@ in any other form is refused whole, with the reason and a button that asks Claud
 **Limits.** It needs the Claude Code extension, installed and signed in. An address must be on GitHub; a repository elsewhere
 has to be cloned and in the project file. The last 20 reports are read.
 
-See [Design System](Design-System) for more screenshots.
-
 ## The demo project
 
 **AI Transformation: Open Demo Project** opens Project Atlas: a made-up project, in its own tab, to show how the
@@ -218,11 +222,9 @@ the demo, and the Overview only what it read from the workspace.
 
 ![The demo project, dark theme](images/demo-dark.png)
 
-**Marked as a demo everywhere.** The tab is titled "Project Atlas (demo)". A banner that cannot be closed says
-everything is made up and nothing is read from Azure DevOps or GitHub. Every card and every detail carries a
-"Demo" label and a "Demo data, made up" footer, so a cropped screenshot still says it. The data carries the mark
-too: both sides refuse a demo state in which any part is not marked as demo data. Its date is made up and fixed;
-the demo never shows the time it was opened, because nothing was read.
+**Marked as a demo everywhere.** The tab is titled "Project Atlas (demo)", a banner that cannot be closed says
+everything is made up, and every card and detail carries a "Demo" label and footer, so a cropped screenshot still says
+it. Both sides refuse a demo state with any part not marked as demo data. Its date is made up and fixed.
 
 | Card | What it shows | Where a click leads |
 |---|---|---|
@@ -237,13 +239,13 @@ the demo never shows the time it was opened, because nothing was read.
   security or "on track" score. Risks, Quality & Evidence and Project Graph say "Not available yet".
 - **What opens.** A wiki page opens in the Markdown preview. A source or pipeline file opens read-only: a person
   cannot type into it or save it. Nothing opens a web address. Coming back to the demo tab finds the screen you
-  left: the panel keeps it while hidden.
+  left.
 - **Never a workspace wiki.** Wiki discovery skips `examples/demo-atlas`, so a clone of the repository does not
   list the demo wiki in the Wiki view or on the Overview.
 - **The data** is in the repository's `examples/demo-atlas/`: `project.json`, a six-page Azure DevOps-style wiki
   with an `.order` file, and two small repositories. All of it is invented, and people appear only by role
-  ("Developer A"). The extension checks the file whole and refuses it if anything is wrong, such as an unknown
-  reference or a path that leads out of the folder. The panel then says why and offers **Retry**.
+  ("Developer A"). If anything in it is wrong, such as a path out of the folder, the
+  panel says why and offers **Retry**.
 - **Not in the demo:** offline, permission-denied, stale and partial data, which the real cards show; a PM mode (AT-012); and jumping from a wiki page to a work item, because VS Code's
   preview does not run an extension's commands from links.
 
@@ -262,11 +264,11 @@ case. [New Project](Project-Setup#new-project) writes one. Why it is as it is:
 | `classification` | `internal`, `client-confidential` or `restricted`, which turns [Status](#status) and [Set Up Claude](Project-Setup#set-up-claude) off. Claude is told which it is |
 | `providers` | Where the parts live, each under a short name: Azure DevOps in the cloud (`organization`, `project`) or GitHub (`owner`) |
 | `wikis`, `repositories` | For each: `id`, `provider`, `remote` (its address), `path` (its folder), `branch` and, if wanted, `required` |
-| `backlog` | Optional: its `provider` and, if wanted, its `team` |
+| `backlog` | Optional: its `provider` and, on Azure DevOps, a `team` if wanted; on GitHub, the `repository` (an id in `repositories`) whose issues it is. [Chosen](#the-backlog) on the Backlog page |
 | `pipelines` | Optional. For each: `provider`, `definitionId` (the number in its address) and `label`, the name shown. With none, they are [looked for](#pipelines) |
 
 `assumption` until a real project is read: an Azure DevOps project and team are given by name or
-ID, the sprint is not named, and the backlog and pipelines are on Azure DevOps only.
+ID, the sprint is not named, and pipelines are on Azure DevOps only.
 
 **Help while writing.** VS Code suggests the fields, explains each and underlines mistakes as they are typed. In an
 empty file, **New project** fills in a whole one. **AI Transformation: Check Project File** checks the file in front, or
@@ -303,7 +305,7 @@ src/design/*.mts        tokens, contrast, CSS, colour themes, the mark and the i
 
 - **Isolation.** `src/extension.js` loads `dist/studio.js` inside a guard. If the bundle is missing or fails,
   the Wiki views work as before. The Studio view says it could not load, and every Studio command shows
-  the same warning. The host suite has been run with no bundle: every wiki check still passed.
+  the same warning.
 - **When it starts.** With every window (`onStartupFinished`), so that Home can open. It looks for wikis once in
   each window.
 - **The project file's rules are written once**, in `src/studio/projectSchema.mts`. The build writes them out as the
@@ -321,7 +323,7 @@ src/design/*.mts        tokens, contrast, CSS, colour themes, the mark and the i
 | From | Type | Payload |
 |---|---|---|
 | Webview | `overview.ready`, `wiki.show`, `demo.show`, `project.check`, `project.new`, `project.clone`, `repositories.show`, `team.assess` | none |
-| Webview | `claude.setUp`, `claude.try`, `claude.get`, `claude.team`, `backlog.refresh`, `pulls.refresh`, `pipelines.refresh` | none |
+| Webview | `claude.setUp`, `claude.try`, `claude.get`, `claude.team`, `backlog.refresh`, `backlog.choose`, `backlog.remove`, `pulls.refresh`, `pipelines.refresh` | none |
 | Webview | `azure.` and `github.`: `connect`, `otherAccount`, `disconnect` | none |
 | Webview | `wiki.open` | `{ wikiId }` |
 | Webview | `screen.shown` | `{ screen }`, the page now shown, for the editor's title |
@@ -334,13 +336,9 @@ src/design/*.mts        tokens, contrast, CSS, colour themes, the mark and the i
 | Extension | `item.state` | `{ id, detail, problem }`, one item's details or why they could not be read |
 | Extension | `pull.state`, `run.state` | `{ key, detail, problem }`, the same for a pull request or a run |
 | Extension | `screen.show` | `{ screen }`, the page the side bar asked for |
-| Demo | `demo.ready`, `demo.retry` | none |
-| Demo | `demo.open` | `{ target }`, an opaque id the demo offered |
-| Extension | `demo.state` | the demo project, every part marked `source: "demo"` |
-| Extension | `demo.error` | `{ message }`, why the demo data could not be read |
-| Home | `home.ready`, `overview.show`, `project.new`, `demo.show`, `wiki.show`, `folder.open` | none |
-| Home | `setup.complete`, `setup.undo` | none; what they change is fixed in `setup.mts` |
-| Home | `wiki.open` | `{ wikiId }` |
+| Demo | `demo.ready`, `demo.retry`; `demo.open` | none; `{ target }`, an opaque id the demo offered |
+| Extension | `demo.state`; `demo.error` | the demo, every part marked `source: "demo"`; `{ message }` |
+| Home | `home.ready`, `overview.show`, `project.new`, `demo.show`, `wiki.show`, `folder.open`, `setup.complete`, `setup.undo`; `wiki.open` | none (what setup changes is fixed in `setup.mts`); `{ wikiId }` |
 | Extension | `home.state` | `{ workspace, wikis, setup }` |
 
 Both sides parse every message and drop the rest: an unknown type, an extra or missing field, a wrong version, a
@@ -353,15 +351,15 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
     drop;
   - the demo data: it loads, every file it offers exists, 21 kinds of broken file are refused, each number
     equals the length of its list, and an empty project shows zeros;
-  - setup and undo on made-up settings: untouched, the person's own, high contrast, changed since, and run twice;
-  - the light and dark switch: each look from any other, and Undo Setup after any run of picks;
-  - project files: the made-up one is good, 61 bad ones are each refused at the right field, and every problem is listed
-    at once;
-  - the webviews rendered to HTML with React's server renderer: Home before, after and on a failed setup; the demo
-    marked on every card, its error and empty states, and no demo wording on the Overview.
+  - setup, undo and the light and dark switch on made-up settings: the person's own, high contrast, in any order;
+  - project files: the made-up one is good, 66 bad ones are each refused at the right field, and every problem is listed
+    at once; choosing a backlog changes only `backlog` and a new provider, keeps the file's spacing and line ends, and
+    refuses what it cannot write safely;
+  - the webviews rendered to HTML: Home around setup, the demo marked on every card with its error and empty states,
+    and each page of the Overview, a GitHub backlog's included;
   - repositories: one repository's different addresses are recognised as the same, and each thing that can be wrong;
   - the backlog: counts, freshness, and that nothing read is left after sign-out, refusal or a change of project;
-  - the Azure DevOps and GitHub readers on made-up answers: long lists, every kind of refusal, and that each only reads;
+  - the Azure DevOps and GitHub readers, issues included, on made-up answers: long lists, every refusal, and only reading;
   - pull requests and pipelines: what each figure counts, one repository or project failing without hiding the rest, and a
     definition file opened only from inside its clone;
   - team reports: the form asked for is the form that is read, 14 kinds of wrong file are refused, the overall figure, and
@@ -372,24 +370,20 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   the public skills library.
 - **Looked at** in dark and light: each card, a pull request, a run, the items and an item, focus on each new
   screen's heading; the Overview in one, two and three columns, signed out and in.
-- **Driven by hand** in the packed extension: the demo, a file and a page from it; a broken `project.json`, then **Retry**.
 - **Installed in spare profiles and used with real clicks**, because VS Code always draws the theme of an extension
   under development, whatever the settings say:
-  - on a Mac set to Light: our Dark at first, Light after Complete Setup, Dark again after Undo;
-  - with Monokai chosen: Monokai stays until setup, the notification names it, and Undo brings it back;
-  - a settings file VS Code cannot write, a window with no folder, and a high-contrast theme;
-  - a restart with Home as the only tab;
-  - the pencil in the tree and above a page, typing at once, and **Done**;
-  - each choice on the Overview's light and dark switch, quick clicks, and the choice kept after a restart.
+  - setup and Undo on a Mac set to Light and with Monokai chosen; a settings file VS Code cannot write, no folder, high
+    contrast; a restart with Home alone; editing a page; each choice on the light and dark switch, kept after a restart;
   - the backlog, with a stand-in for the sign-in and made-up Azure DevOps answers, in a copy never published: a refused
     sign-in, the sprint, the list, an item, a restart, offline, access lost and **Disconnect**; the token was nowhere in
     the profile;
   - the same for pull requests and pipelines: one **Connect** fills all three cards, a pull request leads to its run and the
     run to its file, and one card goes out of date alone;
-  - the same for GitHub: either place connected alone, both together, and a refused sign-in.
-- **Against the real thing:** the backlog reader was given a real project's items, read through another tool. They came out right,
-  and showed that a finished sprint was hiding the open items, since put right. GitHub's two questions were checked against
-  the description GitHub publishes of what can be asked.
+  - the same for GitHub: either place connected alone, both together, and a refused sign-in;
+  - choosing a backlog: GitHub's issues and one issue, nothing asked of GitHub until chosen, removing it, then an Azure
+    DevOps team, the file changed only in `backlog`.
+- **Against the real thing:** the backlog reader was given a real project's items, read through another tool, and they came
+  out right. GitHub's questions were checked against the schema GitHub publishes.
 - **Still to check by hand:**
   - **the real Microsoft and GitHub sign-ins, and a real project's pull requests and pipelines**;
   - the Overview's **Open** and **Show all pages** buttons, Home's **Open a folder**, and setup on a Mac set to Dark;
