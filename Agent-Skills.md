@@ -1,25 +1,29 @@
-The Claude Code skills a project has, and those it could be given, in one table with a switch on every row (tickets AT-032 to
-AT-042). Why the switches and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
+The Claude Code skills a workspace has, and those it could be given, in tables with a switch on every row (tickets AT-032 to
+AT-044). Why the switches and requests work as they do: [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request). A skill teaches Claude Code
 one kind of task: a folder holding a `SKILL.md`, whose description Claude reads to know when to use it, and which a person can
 also run by typing `/` and its name ([Claude Code's own page](https://code.claude.com/docs/en/skills)).
 
-## The card and the table
+## The card and the page
 
-**Agent Skills** is a section of the Studio and a card on the Overview. The card counts the skills Claude Code finds for the project
-and how many are switched on, and says how many more could be switched on. **Show all skills** opens the table:
+**Agent Skills** is a page of the Studio and a card on the Overview. The card counts the skills Claude Code finds for the
+workspace and how many are switched on, and says how many more could be. The Agent Skills row, or the card's **Show all
+skills**, switches the Studio editor to the page:
 
-![The Agent Skills table of a made-up project](images/agent-skills-dark.png)
+![The Agent Skills page of a made-up project](images/agent-skills-dark.png)
+
+- **Directly installed** comes first: the skills in the workspace's own `.claude/skills` that were not copied from a source,
+  and the person's own, marked "Yours, in every workspace".
+- **Then a table for each category** of the rest, alphabetically, with "Uncategorised" last, each titled with how many it
+  shows. A skill copied from a source stands in its category's table, switched on.
+- **Find** narrows every table by a name or a word once there are more than eight skills; a table with no match is left out.
+
+Every table has the same columns, at the same widths, skills in alphabetical order:
 
 | Column | What it says |
 |---|---|
 | Skill | Its name and description. A long description shows its first sentence, with **More** for the rest |
-| Category | The kind of task (below) |
-| From | Where it is (below), and for a copy, where it was copied from |
 | Use | A switch: on or off. **Limited** when a settings file gives Claude Code another of its choices, such as "name-only" |
 | Buttons | **Edit** or **Read** its `SKILL.md`; **Improve with Claude**; **Update** or **Compare with Claude** for a copy that is behind |
-
-Above the table, **Category** shows one category, with how many skills each has, and **Find** narrows the table by a name or a
-word once it has more than eight rows.
 
 ## Where skills come from
 
@@ -52,9 +56,7 @@ Every row has the same switch. It is the person's own, for this project only.
 - **Switching on an offered skill copies it in first**: its folder goes into the project's `.claude/skills`, plain files only, no
   links followed, nothing replaced. Everyone who opens the project's folder then has it. The person is asked the first time in
   a project, and not again.
-- **A whole category** has its own two buttons once a category is chosen: **Switch on all** and **Switch off all**. It is one
-  change to the settings file. Switching on asks each time it would copy, and names what is copied. A **Limited** skill is left
-  as it is.
+- **A whole category has no switch of its own**: that switch is parked, in the code and switched off (ticket AT-044).
 - A settings file that is not plain JSON, or a link, is left alone, and the table says why.
 - Nothing is deleted: a skill switched off is still there, and still listed.
 
@@ -65,7 +67,7 @@ of its files when copied. It names no folder on anyone's computer, since it goes
 
 | The table says | When | What can be done |
 |---|---|---|
-| Copied from the skills library | The copy and its source are the same | Nothing to do |
+| Nothing | The copy and its source are the same | Nothing to do |
 | Newer in the skills library | The source changed; the copy has not | **Update** makes the copy the same as the source, after a yes |
 | Changed here since it was copied | The copy changed; the source has not | Nothing: it is the project's own now |
 | Changed here, and newer in the skills library | Both changed | **Compare with Claude** asks Claude to show the differences |
