@@ -106,7 +106,7 @@ The backlog and pipelines cards read Azure DevOps. The pull requests card reads 
 | Refused or not found | Why, with **Try again** and, if refused, **Use another account** |
 
 - **One sign-in for each place.** **Connect** signs in through VS Code, which keeps the sign-in: a Microsoft work account for
-  Azure DevOps, serving every card that reads from it, and a GitHub account for GitHub. Nothing is contacted before it. The
+  Azure DevOps, serving every card that reads from it, and a GitHub account for GitHub. Neither is asked before it. The
   next window reads by itself. **Disconnect**, under the project's name, drops what was read from that place.
 - **They only read.** Nothing can be approved, merged, started or changed. **Open in Azure DevOps** or **Open on GitHub** goes to
   the page where it can.
@@ -361,16 +361,15 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
     marked on every card, its error and empty states, and no demo wording on the Overview.
   - repositories: one repository's different addresses are recognised as the same, and each thing that can be wrong;
   - the backlog: counts, freshness, and that nothing read is left after sign-out, refusal or a change of project;
-  - the Azure DevOps and GitHub readers on made-up answers: long lists, every kind of refusal, and that each calls one host
-    and only reads;
+  - the Azure DevOps and GitHub readers on made-up answers: long lists, every kind of refusal, and that each only reads;
   - pull requests and pipelines: what each figure counts, one repository or project failing without hiding the rest, and a
     definition file opened only from inside its clone;
   - team reports: the form asked for is the form that is read, 14 kinds of wrong file are refused, the overall figure, and
     the cautions on every screen.
 - **Host tests** (`npm run test:host`), also run against the packed extension: Home, the look and its setup; the views, panels
   and commands; wiki pages, with **Edit** and **Done**; the demo, where nothing can be typed or opened that it does not offer; every
-  bad project file, reported once; two real clones; a team report; and nothing asked of the network before **Connect**. The README
-  lists them.
+  bad project file, reported once; two real clones; a team report; and nothing asked of the network before **Connect** but
+  the public skills library.
 - **Looked at** in dark and light: each card, a pull request, a run, the items and an item, focus on each new
   screen's heading; the Overview in one, two and three columns, signed out and in.
 - **Driven by hand** in the packed extension: the demo, a file and a page from it; a broken `project.json`, then **Retry**.

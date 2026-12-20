@@ -102,7 +102,8 @@ organisation, and can be out of date, refused or unreachable. Showing them wrong
    When the person signs out, loses access, or changes project or account, what was read is dropped at once.
 3. **The person's own sign-in, held by VS Code.** The extension asks VS Code's Microsoft or GitHub sign-in for access at each
    call. It never asks for a token to be pasted, never stores or logs one, and needs no other tool. Nothing is contacted
-   until the person presses **Connect** for that Azure DevOps organisation or for GitHub, or **Sign In** while making a project. One sign-in serves every card that
+   until the person presses **Connect** for that Azure DevOps organisation or for GitHub, or **Sign In** while making a project,
+   but the public skills library, read with no sign-in ([ADR 0007](#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request)). One sign-in serves every card that
    reads from it.
 4. **Read-only by construction.** Each reader can call one host and follows no redirect. Azure DevOps' only `POST`s are
    the two it uses to ask for lists. GitHub's are two questions whose text is fixed in the code: only the repository's name
