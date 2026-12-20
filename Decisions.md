@@ -188,7 +188,7 @@ project file already says all of that.
 
 ## ADR 0006: Wiki pages are edited in VS Code's own Markdown editor
 
-**Status:** accepted, 16 December 2026 (ticket AT-030).
+**Status:** accepted, 16 December 2026 (ticket AT-030); amended 20 December 2026 (ticket AT-055).
 
 **Context.** People want to edit a wiki page as it looks, not as Markdown. A wiki is kept in Git, so an editor that rewrites the
 whole file would bury each change. VS Code now has such an editor, under the MIT licence, which Microsoft still calls
@@ -202,6 +202,9 @@ experimental.
 3. **Source text where there is no such editor.** The lowest VS Code version stays as it is.
 4. **Saving is all it does.** Committing and publishing stay with the person.
 5. **More only when people ask.** A bundled editor would draw Azure DevOps pages better, and cost a package, size and upkeep.
+6. **Claude's instructions and memories are edited the same way.** The Claude page opens each in VS Code's own editor. Deleting
+   one asks first and goes to the Trash, unless VS Code's own `files.enableTrash` is off; a memory's line in `MEMORY.md` goes
+   with it. The extension writes nothing else there.
 
 **Consequences.**
 

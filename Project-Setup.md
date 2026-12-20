@@ -72,6 +72,30 @@ reach Azure DevOps:
 
 ![What Claude can see, in a made-up project](images/claude-card.png)
 
+## What Claude is told
+
+Below the Claude card, the Claude page lists every file Claude Code reads as instructions or memory when it works in this
+folder, where [its own pages](https://code.claude.com/docs/en/memory) say it reads them:
+
+| Group | What |
+|---|---|
+| Your organisation | The `CLAUDE.md` an administrator sets for the computer. Opened, never deleted |
+| You, in every project | `CLAUDE.md`, rules, subagents, commands and output styles in `.claude` in the person's home folder, or the folder `CLAUDE_CONFIG_DIR` names |
+| Folders above this one | Each one's `CLAUDE.md` and `CLAUDE.local.md`, from the top down |
+| This workspace | Its `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, rules, subagents, commands and output styles, and a folder's `CLAUDE.md` in it |
+| Claude's memory | `MEMORY.md` and the memories of this folder, and of each clone in the project file |
+
+- **A file pulled in with `@path`** is listed beside the one that pulls it in, four steps deep, as Claude Code follows them. An
+  `@` in code, a comment or an email address pulls nothing in.
+- **Each row says when it is read:** always, when Claude works in that folder or on the files a rule names, when it needs a
+  memory, or when a subagent, command or output style is used.
+- **Open** opens the file in VS Code's own editor. **Delete** asks first, then moves it to the Trash, or deletes it for good when
+  VS Code's `files.enableTrash` is off. A memory's line in `MEMORY.md` goes with it. A file with unsaved changes is not deleted.
+- **Only this workspace:** another project's memories never show. The page gets a name and a number for each file, never its path.
+- **Shown for restricted projects too:** it reads files on this computer and sends nothing. Skills are on [Agent Skills](Agent-Skills).
+- `assumption`: Claude Code names a memory folder after the path, each character but letters and digits as `-`. Its pages do not
+  say; its own folders do.
+
 ## For the rest of a team
 
 One person makes the project and shares the project file. Everyone else puts it in an empty folder, opens that folder, and presses
@@ -86,4 +110,5 @@ such things and not in a public repository.
 | The whole path from Home to Claude's files | By machine on 0.10.1, packed, in a spare VS Code 1.150 on macOS, with made-up Azure DevOps answers and local stand-ins for the remotes |
 | Another folder, without a sign-in | The same way |
 | The connection file | Read by Claude Code 2.1.289, which showed it as waiting for approval |
+| What Claude is told | Unit tests with made-up folders; by machine on 0.17.0, packed: a made-up Claude folder and memory, one opened and one deleted |
 | Not yet | A real organisation from start to finish, a real clone that needs a sign-in, Claude's first use of the connection, and Windows |
