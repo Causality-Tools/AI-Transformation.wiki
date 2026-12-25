@@ -73,18 +73,19 @@ owner's yes.
 | 45 | [AT-057 A `wiki-backlog` skill](#at-057-a-wiki-backlog-skill) | – | In test c65c569, 12f8868 |
 | 46 | [AT-058 Next up, and build with Claude](#at-058-next-up-and-build-with-claude) | – | **Ready** |
 | 47 | [AT-059 One backlog skill, where a project had a checker of its own](#at-059-one-backlog-skill-where-a-project-had-a-checker-of-its-own) | – | In test 208d935, 212bca2 |
-| 48 | [AT-055 What Claude is told](#at-055-what-claude-is-told) | – | In test 65ccd72 |
-| 49 | [AT-036 Team Skills renamed Status](#at-036-team-skills-renamed-status) | – | Done 1f099cd |
-| 50 | [AT-008 Launcher spike](#at-008-launcher-spike) | – | **Ready** |
-| 51 | [AT-012 Role presentation](#at-012-role-presentation) | – | **Ready** |
-| 52 | [AT-013 Secure distribution](#at-013-secure-distribution) | – | Needs AT-008, AT-012 |
-| 53 | [AT-014 Pilot readiness](#at-014-pilot-readiness) | – | Needs AT-013 |
-| 54 | [AT-015 Deterministic evidence links](#at-015-deterministic-evidence-links) | – | **Ready** |
-| 55 | [AT-016 Companion contract spike](#at-016-companion-contract-spike) | – | **Ready** |
-| 56 | [AT-017 System 1 impact evaluation](#at-017-system-1-impact-evaluation) | – | Needs AT-015, AT-016 |
-| 57 | [AT-018 Wiki proposal review](#at-018-wiki-proposal-review) | – | Needs AT-017 |
-| 58 | [AT-019 Graph exploration](#at-019-graph-exploration) | – | Needs AT-015, AT-017 |
-| 59 | [AT-020 Grounded project assistance](#at-020-grounded-project-assistance) | – | Needs AT-016, AT-017, AT-018, AT-019 |
+| 48 | [AT-060 Skills already switched on are kept up to date with less work](#at-060-skills-already-switched-on-are-kept-up-to-date-with-less-work) | – | Waits for its shape agreed with the owner |
+| 49 | [AT-055 What Claude is told](#at-055-what-claude-is-told) | – | In test 65ccd72 |
+| 50 | [AT-036 Team Skills renamed Status](#at-036-team-skills-renamed-status) | – | Done 1f099cd |
+| 51 | [AT-008 Launcher spike](#at-008-launcher-spike) | – | **Ready** |
+| 52 | [AT-012 Role presentation](#at-012-role-presentation) | – | **Ready** |
+| 53 | [AT-013 Secure distribution](#at-013-secure-distribution) | – | Needs AT-008, AT-012 |
+| 54 | [AT-014 Pilot readiness](#at-014-pilot-readiness) | – | Needs AT-013 |
+| 55 | [AT-015 Deterministic evidence links](#at-015-deterministic-evidence-links) | – | **Ready** |
+| 56 | [AT-016 Companion contract spike](#at-016-companion-contract-spike) | – | **Ready** |
+| 57 | [AT-017 System 1 impact evaluation](#at-017-system-1-impact-evaluation) | – | Needs AT-015, AT-016 |
+| 58 | [AT-018 Wiki proposal review](#at-018-wiki-proposal-review) | – | Needs AT-017 |
+| 59 | [AT-019 Graph exploration](#at-019-graph-exploration) | – | Needs AT-015, AT-017 |
+| 60 | [AT-020 Grounded project assistance](#at-020-grounded-project-assistance) | – | Needs AT-016, AT-017, AT-018, AT-019 |
 
 <!-- /order -->
 
@@ -375,6 +376,11 @@ What can be started now, across milestones; a request to Claude for one story, t
 
 * A project of 279 stories gets the same answer from the skill as from its own checker, for every milestone, the ready list, the waiting list and the build order, on 12 copies with stories built at random.
 * The skill and the extension place every story and milestone alike, on 1,500 made-up backlogs.
+
+### AT-060 Skills already switched on are kept up to date with less work
+*Needs: AT-041 · Waits for: its shape agreed with the owner*
+
+Asked for on 2026-12-25, after a skill changed twice in a day. Today a newer version in the library is found only by opening **Agent Skills**, and taken with **Update**, one skill and one project at a time. A project whose own rules or tools lean on the skill has to be changed by hand to match.
 
 ### AT-055 What Claude is told
 *Needs: – · Then: a person's own folder · Done: 65ccd72*
