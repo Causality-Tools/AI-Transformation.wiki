@@ -6,6 +6,7 @@
 
 **Product**
 - [Project Setup](Project-Setup)
+- [Wiki Backlog](Wiki-Backlog)
 - [Studio](Studio)
 - [Agent Skills](Agent-Skills)
 - [Design System](Design-System)

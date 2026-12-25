@@ -92,7 +92,7 @@ branch, the uncommitted files, and the commits to push and to pull. **Open Sourc
 
 ## Azure DevOps and GitHub on the Overview
 
-The pipelines card reads Azure DevOps; the backlog and pull requests cards read Azure DevOps or GitHub. Why they work this way:
+The pipelines card reads Azure DevOps; the backlog and pull requests cards read Azure DevOps or GitHub, and a backlog can be in a wiki. Why they work this way:
 [ADR 0003](Decisions#adr-0003-live-data-is-read-only-dated-and-fetched-as-the-person).
 
 ![The cards of a made-up project, connected](images/overview-azure-dark.png)
@@ -121,8 +121,8 @@ requests and pipelines are answered as the documentation says.
 
 ## The backlog
 
-The card shows the backlog the project file names: a team's current sprint on Azure DevOps, or one repository's issues on
-GitHub. It counts what is done out of the sprint's items and how many are in each kind of state. **See the items** lists
+The card shows the backlog the project file names: a team's current sprint on Azure DevOps, one repository's issues on
+GitHub, or the stories in a wiki. It counts what is done out of the sprint's items and how many are in each kind of state. **See the items** lists
 them by that kind, and a title opens one. Every number is counted from the list behind it, by the definition beside it.
 
 ![A work item, in a made-up project](images/backlog-item-dark.png)
@@ -133,7 +133,9 @@ them by that kind, and a title opens one. Every number is counted from the list 
   after it ends; here, a sprint whose last day has passed is over. With no `team` it uses the default team.
 - **On GitHub** the open milestone due next, today or later, is the sprint. An issue is open or closed, nothing more;
   closed as not planned or as a duplicate counts as removed. The words are GitHub's: issue, milestone, labels.
-- **Choose a backlog**, on the Backlog page, picks it from lists: one of the file's GitHub repositories, with nothing
+- **In a wiki** the first milestone with something left to build is the sprint, read from this computer with no sign-in:
+  [Wiki Backlog](Wiki-Backlog).
+- **Choose a backlog**, on the Backlog page, picks it from lists: one of the file's wikis or GitHub repositories, with nothing
   asked of GitHub, or an Azure DevOps organisation, project and team, read as the person. It says what it will write,
   and only after a yes edits the file in VS Code: `backlog` and, for a project the file lacks, one new provider.
   **Change the backlog** and **Remove it** sit beside **Refresh**. Removing never takes out a provider.
@@ -264,7 +266,7 @@ case. [New Project](Project-Setup#new-project) writes one. Why it is as it is:
 | `classification` | `internal`, `client-confidential` or `restricted`, which turns [Status](#status) and [Set Up Claude](Project-Setup#set-up-claude) off. Claude is told which it is |
 | `providers` | Where the parts live, each under a short name: Azure DevOps in the cloud (`organization`, `project`) or GitHub (`owner`) |
 | `wikis`, `repositories` | For each: `id`, `provider`, `remote` (its address), `path` (its folder), `branch` and, if wanted, `required` |
-| `backlog` | Optional: its `provider` and, on Azure DevOps, a `team` if wanted; on GitHub, the `repository` (an id in `repositories`) whose issues it is. [Chosen](#the-backlog) on the Backlog page |
+| `backlog` | Optional: its `provider` and, on Azure DevOps, a `team` if wanted; on GitHub, the `repository` (an id in `repositories`) whose issues it is; or the `wiki` (an id in `wikis`) [it is kept in](Wiki-Backlog). [Chosen](#the-backlog) on the Backlog page |
 | `pipelines` | Optional. For each: `provider`, `definitionId` (the number in its address) and `label`, the name shown. With none, they are [looked for](#pipelines) |
 
 `assumption` until a real project is read: an Azure DevOps project and team are given by name or
@@ -327,7 +329,7 @@ src/design/*.mts        tokens, contrast, CSS, colour themes, the mark and the i
 | Webview | `azure.` and `github.`: `connect`, `otherAccount`, `disconnect` | none |
 | Webview | `wiki.open` | `{ wikiId }` |
 | Webview | `screen.shown` | `{ screen }`, the page now shown, for the editor's title |
-| Webview | `backlog.item`, `backlog.browse` | `{ id }`, an item in the list |
+| Webview | `backlog.item`, `backlog.browse` | `{ id }`, an item or story in the list |
 | Webview | `told.open`, `told.delete` | `{ id }`, an opaque id of a file Claude is told |
 | Webview | `pulls.pull`, `pulls.browse`, `pipelines.run`, `pipelines.browse`, `pipelines.file` | `{ key }`, an opaque id of a row in the list |
 | Webview | `team.report`, `team.page`, `team.folder`, `team.again`, `team.check`, `team.uncheck` | `{ report }`, the minute it was asked for |
@@ -353,13 +355,14 @@ malformed id or a message over 64 KB (2 MB for the Overview's state). No panel a
   - the demo data: it loads, every file it offers exists, 21 kinds of broken file are refused, each number
     equals the length of its list, and an empty project shows zeros;
   - setup, undo and the light and dark switch on made-up settings: the person's own, high contrast, in any order;
-  - project files: the made-up one is good, 66 bad ones are each refused at the right field, and every problem is listed
+  - project files: the made-up one is good, 71 bad ones are each refused at the right field, and every problem is listed
     at once; choosing a backlog changes only `backlog` and a new provider, keeps the file's spacing and line ends, and
     refuses what it cannot write safely;
   - the webviews rendered to HTML: Home around setup, the demo marked on every card with its error and empty states,
     and each page of the Overview, a GitHub backlog's included;
   - repositories: one repository's different addresses are recognised as the same, and each thing that can be wrong;
   - the backlog: counts, freshness, and that nothing read is left after sign-out, refusal or a change of project;
+  - a wiki's backlog: where each story stands, 9 kinds of story to put right, build order, and only Backlog pages read;
   - the Azure DevOps and GitHub readers, issues included, on made-up answers: long lists, every refusal, only reading;
   - pull requests and pipelines: what each figure counts, one repository or project failing without hiding the rest, and a
     definition file opened only from inside its clone;

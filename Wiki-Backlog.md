@@ -1,0 +1,70 @@
+A backlog kept in the project's own wiki, beside the pages it is built from. People and Claude read and change it as text, Git
+keeps its history, and AI Transformation shows it on the Backlog page (ticket AT-056). This page is the format.
+
+## A story
+
+A heading with the story's number, one line of facts in italics, then the story and its checks.
+
+```markdown
+### T-0103 Book a visit
+*M1 · Must · S · Needs: T-0102 · REQ-008*
+
+As a visitor I need to pick a time, so that somebody expects me.
+
+* Given a free time, when I pick it, then it is mine and nobody else can.
+* Given no free time, then I am told when to look again.
+
+*Read:* [Visits](Visits).
+```
+
+- **The number** is capital letters, a dash and digits, such as `T-0103` or `AT-012`. It is never used twice.
+- **The line of facts** comes first under the heading, inside one pair of `*`, with ` · ` between the facts.
+- **Checks** are the list entries. A story ends at the next heading of its own depth or higher.
+
+| Fact | What it says |
+|---|---|
+| `M1` | Its milestone |
+| `Must`, `Should` or `Could` | Its priority |
+| `S`, `M` or `L` | Its size, beside other stories |
+| `Needs: T-0102, T-0104` | The stories that come first; `–` for none |
+| `Waits for: P-03` | There is nothing to build until this person or thing is ready |
+| `Then: P-12` | Build it now. A person, or the real thing, tries it afterwards |
+| `Doing: Claude` | Who is on it |
+| `Done: 1a2b3c4` | The commits that built it, with its tests passing |
+| `Checked: Developer A` | Who tried it, for a story with a `Then` |
+
+Any other fact, such as `REQ-008`, is shown as it is written.
+
+## Where a story stands
+
+Nobody types a status, so it cannot disagree with the facts. The first row that fits is the one shown.
+
+| Shown | When |
+|---|---|
+| To put right | The line cannot be read, a number is used twice, `Done` names no commit, `Checked` has no `Done`, or it is not done and needs a story that does not exist |
+| In test | `Done`, with a `Then` and no `Checked` |
+| Done | `Done` |
+| In progress | `Doing` |
+| Not started: waits for … | `Waits for` |
+| Not started: needs … | A story it needs is not built. One in test counts as built |
+| Not started: ready | Everything else |
+
+## The pages
+
+- **`Backlog.md`** comes first. Stories go there, on pages named `Backlog-…`, or in a `Backlog` folder.
+- **Milestones** get their names from a table whose rows start with the number: `| **M1** | A first visit |`.
+- **Build order** is the list or table between `<!-- order -->` and `<!-- /order -->`, by the first story number on each
+  line. With none, stories follow the order they are written in, `Backlog.md` first and then each page by name.
+- **Examples** in a code block, a quotation or a comment are not stories.
+
+## What the Backlog page shows
+
+The first milestone with something left to build. A milestone where every story left only waits for somebody is passed over, and
+what waits is still listed. So is anything in progress or to put right, in any milestone.
+
+- **To choose it:** **Choose a backlog**, then **A wiki**. In the [project file](Studio#the-project-file) it is
+  `"backlog": { "provider": "gh", "wiki": "wiki" }`, with the wiki's own provider and `id`.
+- **It is read from this computer**, with no sign-in, and again whenever one of its pages is saved. What a teammate has pushed
+  shows once it is pulled.
+- **It is only read.** **Open its page** goes to the story in the editor, where it can be changed.
+- **Limits:** 400 stories shown at once, 300 pages, and 2 MB a page. A link inside the wiki is not followed.

@@ -60,7 +60,8 @@ ships the Wiki Viewer, which has users; [Baseline](Baseline) records what it con
 ## ADR 0002: A project is described by one plain file
 
 **Status:** accepted, 15 December 2026 (ticket AT-006); amended 20 December 2026, tickets AT-052 and AT-053: a backlog can be
-a GitHub repository's issues, and the extension may change which backlog the file names (point 8).
+a GitHub repository's issues, and the extension may change which backlog the file names (point 8); and 25 December 2026, ticket
+AT-056: a backlog can be in one of the file's wikis.
 
 **Context.** Setting up a workspace and fetching live data both need to know what a project is made of. That
 description will be passed between people, so it has to be safe to open when someone else wrote it.
@@ -88,13 +89,13 @@ description will be passed between people, so it has to be safe to open when som
   read it.
 - A field added later must be optional, or come with a new version number.
 - An older extension refuses a file that uses a newer field. A newer version number also gets the advice to update.
-  `backlog.repository` came under version 1, so a 0.15 build refuses a whole file whose backlog is on GitHub.
+  `backlog.repository` came under version 1, so a 0.15 build refuses a whole file whose backlog is on GitHub. So did `backlog.wiki`: 0.17.0 as released refuses it.
 
 ## ADR 0003: Live data is read-only, dated and fetched as the person
 
 **Status:** accepted, 15 December 2026 (tickets AT-022, AT-009 and AT-010); points 1, 3,
 4 and 7 extended (AT-011, AT-025 and AT-026) and point 5 amended (AT-007), 16 December 2026; point 4 extended (AT-053),
-20 December 2026.
+20 December 2026; point 8 added (AT-056), 25 December 2026.
 
 **Context.** The Overview showed only wikis on disk. A project's repositories and backlog are live, belong to an
 organisation, and can be out of date, refused or unreachable. Showing them wrongly is worse than not showing them.
@@ -121,6 +122,10 @@ organisation, and can be out of date, refused or unreachable. Showing them wrong
    the list can be opened.
 7. **A part that fails is named, and the rest shown.** A repository or pipeline that cannot be read is listed with the reason.
    A figure never quietly leaves something out.
+8. **A wiki's backlog is read from disk, and nobody types a status.** It needs no sign-in, and only the pages named Backlog are read,
+   never through a link inside the wiki. Where a story stands is worked out from the facts on its line, in one written form
+   ([Wiki Backlog](Wiki-Backlog)). A backlog in another form is turned into this one, rather than the reader learning each. If a
+   client needs to see it on a board, it is published one way: with two copies to change, neither can be trusted.
 
 **Consequences.**
 
