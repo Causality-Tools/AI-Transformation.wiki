@@ -105,7 +105,7 @@ of its files when copied. It names no folder on anyone's computer, since it goes
 
 ## AI Transformation's own skills
 
-In the skills library's **AI Transformation** category (tickets AT-035, AT-050 and AT-051), shown first after Directly
+In the skills library's **AI Transformation** category (tickets AT-035, AT-050, AT-051 and AT-057), shown first after Directly
 installed. They read the code and the backlog, and build and keep the workspace's wiki. Each reads first and asks before it
 changes anything; the extension no longer ships skills of its own.
 
@@ -113,6 +113,7 @@ changes anything; the extension no longer ships skills of its own.
 |---|---|
 | `project-map` | Where everything in the project is, from the map Set Up Claude writes |
 | `backlog` | The sprint and work items, read through the Azure DevOps connection; drafting stories and criteria |
+| `wiki-backlog` | A backlog kept in the wiki ([Wiki Backlog](Wiki-Backlog)): started, turned into that form from another list with every number counted, kept true while building, and checked |
 | `pull-request-review` | Whether a change is ready to merge, with findings by file and line |
 | `pipeline-failure` | Why a run failed: the first failing step, the likely change, and the smallest fix |
 | `wiki-page` | One page in a GitHub or Azure DevOps wiki, in that wiki's own conventions |

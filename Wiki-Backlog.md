@@ -1,5 +1,6 @@
 A backlog kept in the project's own wiki, beside the pages it is built from. People and Claude read and change it as text, Git
-keeps its history, and AI Transformation shows it on the Backlog page (ticket AT-056). This page is the format.
+keeps its history, and AI Transformation shows it on the Backlog page (ticket AT-056). This page is the format. The
+`wiki-backlog` skill teaches it to Claude ([below](#the-skill)).
 
 ## A story
 
@@ -56,6 +57,19 @@ Nobody types a status, so it cannot disagree with the facts. The first row that 
 - **Build order** is the list or table between `<!-- order -->` and `<!-- /order -->`, by the first story number on each
   line. With none, stories follow the order they are written in, `Backlog.md` first and then each page by name.
 - **Examples** in a code block, a quotation or a comment are not stories.
+
+## The skill
+
+`wiki-backlog`, in the skills library (ticket AT-057), starts a backlog in this form, turns another list into it, and keeps it true
+while Claude builds. Switch it on in **Agent Skills** for each project that keeps its backlog this way. It brings a checker:
+
+- **Problems:** it finds what stops a story's place being worked out, a misspelt fact such as `Depends on:`, a story done before what
+  it needs, and stories that need each other in a ring.
+- **Questions:** `--next`, `--story` and `--gate` answer without reading every page.
+- **Conversion:** `--against` counts every number and commit of the old backlog in the new one.
+- **Build order:** `--write-order` writes the table between the marks. One with other columns is a project's own, and is left alone.
+
+The checker and the extension work out where a story stands by the same rules. A change to one is a change to both.
 
 ## What the Backlog page shows
 
