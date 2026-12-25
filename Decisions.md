@@ -222,7 +222,8 @@ experimental.
 **Status:** accepted, 19 December 2026 (tickets AT-032 to AT-042); amended 20 December 2026, tickets AT-045 and AT-046: the skills
 library is a GitHub repository, and the team folder is parked; amended 20 December 2026, ticket AT-047: the library is public,
 so it is read with no sign-in; amended 20 December 2026, tickets AT-049 and AT-050: a switch for a whole category, and AI
-Transformation's own skills move into the library.
+Transformation's own skills move into the library; amended 25 December 2026, ticket AT-060: a project is told of newer versions
+of the skills it has.
 
 **Context.** People want to see a project's Claude Code skills in one place, turn some off without deleting them, and have Claude
 improve them or write new ones. A project's folder is shared by everyone on it, but which skills one person wants is theirs. A
@@ -243,7 +244,10 @@ skills library offers dozens more, and every skill that is on costs Claude Code 
    by a category. **AI Transformation's own skills are in the library**, in a category of that name shown first; the extension
    ships none.
 6. **A copy keeps a note of where it came from**, with a fingerprint and no path. An unchanged copy can be brought up to date
-   after a yes; a changed one is never written over, and is compared through Claude Code instead.
+   after a yes; a changed one is never written over, and is compared through Claude Code instead. **A project that has copies
+   is looked at when it opens**, asking only about those, and the person is told once of each newer version. One yes updates them
+   all. The extension does not search the project for pages that name a changed command: Claude Code does, asked by the
+   person, as it follows the project's rules on what may be opened.
 7. **The skills library is a GitHub repository**: the `skills` folder of `Causality-Tools/Agentic-Skills-Library` on
    `main`. It is public, so it is read with no sign-in, from GitHub's API and where GitHub serves files; through the
    person's own GitHub sign-in, read only, only when GitHub will not answer without one. It is offered, never copied whole:
@@ -260,6 +264,7 @@ skills library offers dozens more, and every skill that is on costs Claude Code 
 - A skill switched off for everybody has to be switched off in `.claude/settings.json` by hand, and reviewed like any change.
 - A copied skill is in the shared folder, so a teammate has it on until they switch it off: adding is the team's, switching
   is the person's.
-- The library is read with no sign-in as soon as the Studio shows a project: GitHub answers 60 questions an hour from a
+- The library is read with no sign-in as soon as the Studio shows a project, or a project that has copies opens (a setting
+  stops the second): GitHub answers 60 questions an hour from a
   computer that way, and a read takes two. A new skill appears once it is on `main`. A file in a skill that is not text, such
   as a picture, is not copied.

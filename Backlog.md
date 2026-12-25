@@ -73,7 +73,7 @@ owner's yes.
 | 45 | [AT-057 A `wiki-backlog` skill](#at-057-a-wiki-backlog-skill) | – | In test c65c569, 12f8868 |
 | 46 | [AT-058 Next up, and build with Claude](#at-058-next-up-and-build-with-claude) | – | **Ready** |
 | 47 | [AT-059 One backlog skill, where a project had a checker of its own](#at-059-one-backlog-skill-where-a-project-had-a-checker-of-its-own) | – | In test 208d935, 212bca2 |
-| 48 | [AT-060 Skills already switched on are kept up to date with less work](#at-060-skills-already-switched-on-are-kept-up-to-date-with-less-work) | – | Waits for its shape agreed with the owner |
+| 48 | [AT-060 Skills already switched on are kept up to date with less work](#at-060-skills-already-switched-on-are-kept-up-to-date-with-less-work) | – | In test fa15806 |
 | 49 | [AT-055 What Claude is told](#at-055-what-claude-is-told) | – | In test 65ccd72 |
 | 50 | [AT-036 Team Skills renamed Status](#at-036-team-skills-renamed-status) | – | Done 1f099cd |
 | 51 | [AT-008 Launcher spike](#at-008-launcher-spike) | – | **Ready** |
@@ -378,9 +378,14 @@ What can be started now, across milestones; a request to Claude for one story, t
 * The skill and the extension place every story and milestone alike, on 1,500 made-up backlogs.
 
 ### AT-060 Skills already switched on are kept up to date with less work
-*Needs: AT-041 · Waits for: its shape agreed with the owner*
+*Needs: AT-041 · Then: a real project's skills updated from the notice · Done: fa15806*
 
-Asked for on 2026-12-25, after a skill changed twice in a day. Today a newer version in the library is found only by opening **Agent Skills**, and taken with **Update**, one skill and one project at a time. A project whose own rules or tools lean on the skill has to be changed by hand to match.
+Asked for on 2026-12-25, after a skill changed twice in a day. A newer version was found only by opening **Agent Skills**, and taken one skill at a time; a project whose pages lean on a skill had to be changed by hand to match ([Agent Skills](Agent-Skills#told-of-newer-versions-and-one-update-for-all), [ADR 0007](Decisions#adr-0007-skills-are-switched-per-person-and-claude-writes-them-on-request)).
+
+* Given a project with copied skills that are newer in the library, when it opens, then the person is told once which, from which version to which, and the page says what changed in each.
+* Given several are newer, when the person says yes once, then all are updated, but for any changed here, which is named and left as it is.
+* Given an update that changes a skill's commands, when it is done, then the person is offered a request for Claude Code to find the project's pages that name them.
+* Given Python has left its cache beside a skill's script, when the copies are compared, then the skill does not read as changed, and can be updated.
 
 ### AT-055 What Claude is told
 *Needs: – · Then: a person's own folder · Done: 65ccd72*

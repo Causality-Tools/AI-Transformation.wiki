@@ -58,7 +58,8 @@ The skills library is the GitHub repository `Causality-Tools/Agentic-Skills-Libr
 - **Through the person's own GitHub sign-in only as a way round**: when GitHub will not answer without one (too many
   questions from this computer, or the library no longer public) and they have connected to GitHub for pull requests.
   Connecting then reads again a library that could not be read.
-- **Read when it is needed**: when the Studio first shows a project, and on **Read it again**. The page says when it was read,
+- **Read when it is needed**: when the Studio first shows a project, and on **Read it again**. A project that has skills from the
+  library is also looked at when it opens ([below](#told-of-newer-versions-and-one-update-for-all)). The page says when it was read,
   or when and why it could not be; what was read before stays shown.
 - **Switching one on fetches it** at the commit that was read, so a push meanwhile cannot mix two versions, then copies it in
   as from any folder. Only text files are taken: a picture, a link or another repository inside it is left out and named.
@@ -102,6 +103,28 @@ of its files when copied. It names no folder on anyone's computer, since it goes
 - **A changed copy is never written over.** Update checks the copy again after the yes, and stops if it has changed.
 - Update writes plain files only; a link inside the copy stops it before anything is written.
 - Text counts the same whichever way its lines end, so a clone on another system does not read as changed.
+- What Python leaves beside a script it has run (`__pycache__`) is no part of a skill: not copied, not counted as a change, and
+  not taken away.
+
+## Told of newer versions, and one update for all
+
+When a project opens that has skills from the library, the person is told which have newer versions (ticket AT-060).
+
+![What is newer, in a made-up project](images/skills-newer.png)
+
+- **Little is asked.** Two questions of GitHub's API with no sign-in, then the `SKILL.md` of the skills the project has and the
+  files of those that are newer. Nothing at all for a project with no copies, or a `restricted` one.
+- **Once for each version.** A notice names them, with **Update All** and **See What Changed**. Closed or answered, it does not come
+  back until there is a newer version still. One nobody answered comes back the next time. With no connection nothing is said.
+- **What changed**, in the panel above the tables: from which version to which, the files that differ, and the commands that are new
+  or gone. **See what changed** opens VS Code's own comparison, the project's files beside the newer ones, which are read only.
+- **Update all** asks once, naming each skill and any it leaves alone because it was changed here. Each is looked at again before it is
+  written. One that cannot be updated is named with the reason, and the rest go on.
+- **When commands changed**, a skill's scripts or their `--options`, the project's own pages may still name the old ones, or do by hand
+  what a new one does. **Find Pages with Claude** opens Claude Code with a request to list each place and what it should say. The person
+  sends it, and Claude changes nothing until told. The extension itself does not search the project: some folders may not be
+  opened, and Claude Code follows the project's own rules on that.
+- **To stop the notice**, turn off `aiTransformation.skills.tellWhenNewer`. The page still shows what is newer.
 
 ## AI Transformation's own skills
 
