@@ -42,7 +42,7 @@ Nobody types a status, so it cannot disagree with the facts. The first row that 
 
 | Shown | When |
 |---|---|
-| To put right | The line cannot be read, a number is used twice, `Done` names no commit, `Checked` has no `Done`, or it is not done and needs a story that does not exist |
+| To put right | The line cannot be read, a number is used twice, `Done` names no commit, `Checked` has no `Done`, its epic is not in the table of epics, or it is not done and needs a story that does not exist |
 | In test | `Done`, with a `Then` and no `Checked` |
 | Done | `Done` |
 | In progress | `Doing` |
@@ -50,31 +50,39 @@ Nobody types a status, so it cannot disagree with the facts. The first row that 
 | Not started: needs … | A story it needs is not built. One in test counts as built |
 | Not started: ready | Everything else |
 
+**A milestone is built** when no story in it can still be built, even if some are in test, wait for somebody, or need one that
+does. A story in progress or to put right still has to be built. It is **tried** when none is in test or waiting either.
+
 ## The pages
 
 - **`Backlog.md`** comes first. Stories go there, on pages named `Backlog-…`, or in a `Backlog` folder.
 - **Milestones** get their names from a table whose rows start with the number: `| **M1** | A first visit |`.
+- **Epics**, if there are any, are named in a table on `Backlog.md`: `| **T-E01** | Visits |`. The first figures of a story's
+  number are its epic, so `T-0103` is in `T-E01`. Letters with no epics in the table, such as `GH-214`, need none.
 - **Build order** is the list or table between `<!-- order -->` and `<!-- /order -->`, by the first story number on each
   line. With none, stories follow the order they are written in, `Backlog.md` first and then each page by name.
 - **Examples** in a code block, a quotation or a comment are not stories.
 
 ## The skill
 
-`wiki-backlog`, in the skills library (ticket AT-057), starts a backlog in this form, turns another list into it, and keeps it true
+`wiki-backlog`, in the skills library (tickets AT-057 and AT-059), starts a backlog in this form, turns another list into it, and keeps it true
 while Claude builds. Switch it on in **Agent Skills** for each project that keeps its backlog this way. It brings a checker:
 
 - **Problems:** it finds what stops a story's place being worked out, a misspelt fact such as `Depends on:`, a story done before what
   it needs, and stories that need each other in a ring.
-- **Questions:** `--next`, `--story` and `--gate` answer without reading every page.
+- **Questions:** `--next` and `--story` answer without reading every page. `--gate M1` says whether a milestone is built, and with
+  `--tried`, whether it is tried too. `--free T-E01 BUG` gives the next free number in an epic or in any list the wiki keeps.
 - **Conversion:** `--against` counts every number and commit of the old backlog in the new one.
-- **Build order:** `--write-order` writes the table between the marks. One with other columns is a project's own, and is left alone.
+- **Build order:** `--write-order` writes a table for each milestone between the marks, each story linked to its heading. A table with
+  other columns is a project's own, and is left alone unless the owner wants it taken over: `--take-over` replaces it and keeps its order.
 
 The checker and the extension work out where a story stands by the same rules. A change to one is a change to both.
 
 ## What the Backlog page shows
 
 The first milestone with something left to build. A milestone where every story left only waits for somebody is passed over, and
-what waits is still listed. So is anything in progress or to put right, in any milestone.
+what waits is still listed. So is anything in progress or to put right, in any milestone. Each milestone that is built, with
+stories left to try or waiting for somebody, is named with how many of each.
 
 - **To choose it:** **Choose a backlog**, then **A wiki**. In the [project file](Studio#the-project-file) it is
   `"backlog": { "provider": "gh", "wiki": "wiki" }`, with the wiki's own provider and `id`.

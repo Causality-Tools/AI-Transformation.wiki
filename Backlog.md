@@ -26,64 +26,65 @@ owner's yes.
 
 | # | Story | Milestone | Where it stands |
 | --- | --- | --- | --- |
-| 1 | AT-001 Capture baseline | – | Done 747c4e9 |
-| 2 | AT-002 Architecture ADR | – | Done 945d325 |
-| 3 | AT-003 Design system | – | In test 953f49d, 9996a6c |
-| 4 | AT-004 Studio navigation | – | In test 28a6b1c, 3137ef2 |
-| 5 | AT-005 Overview vertical slice | – | In test 123fa86, b8722c4 |
-| 6 | AT-021 Brand shell and setup | – | In test de891f6, 7bcb138, 90fe08f, 9e02ca6 |
-| 7 | AT-006 Manifest contract | – | Done 08db935, 64f51ad |
-| 8 | AT-022 Project and repositories on the Overview | – | Done 78c6746, 5e35869 |
-| 9 | AT-009 Provider contract | – | Done a32394b |
-| 10 | AT-010 Azure DevOps sign-in and backlog | – | In test 1282b8c, 5e35869, bcc301a |
-| 11 | AT-023 Team report from Claude Code | – | Done d1d39bd |
-| 12 | AT-024 Team Skills section | – | In test d1d39bd |
-| 13 | AT-011 Azure DevOps pull requests | – | In test 1ba4bfd |
-| 14 | AT-025 Azure DevOps pipelines | – | In test e04043a |
-| 15 | AT-026 GitHub pull requests | – | In test 94014f4 |
-| 16 | AT-027 Set Up Claude | – | In test 4cf9f31, 7a7c5d1 |
-| 17 | AT-028 New Project | – | In test 99b7825 |
-| 18 | AT-007 Clone what is missing | – | In test 99b7825, 5ac3a8e |
-| 19 | AT-029 Marketplace release | – | In test fdc2494, 7a7c5d1 |
-| 20 | AT-030 Edit a wiki page | – | In test 1595b45, 5ed9e6a |
-| 21 | AT-031 Overview in columns | – | Done 3429d0d |
-| 22 | AT-032 Agent Skills section | – | In test 5dd6f78 |
-| 23 | AT-033 Switch skills off and on | – | In test bb5965c |
-| 24 | AT-034 Improve or write a skill with Claude | – | In test cd9aed5 |
-| 25 | AT-035 Skills AI Transformation offers | – | In test cf19b5e |
-| 26 | AT-037 Skills by category | – | Done 38c13a4 |
-| 27 | AT-038 One switch for every skill | – | In test cd389b4 |
-| 28 | AT-039 A switch for a category | – | Done 3171d40 |
-| 29 | AT-040 Skills library folder | – | Done 198cfef |
-| 30 | AT-041 A copy remembers where it came from | – | In test f9b9173, 289e4dd |
-| 31 | AT-042 The table at library size | – | Done f978585 |
-| 32 | AT-043 One page per Studio row | – | Done 2e3a9b5, 5914ab0, 93878e3 |
-| 33 | AT-044 Agent Skills as tables | – | Done 319bf5f, 5760910 |
-| 34 | AT-045 The skills library on GitHub | – | In test f3aea11, 6da1754 |
-| 35 | AT-046 Park the team level | – | Done 486f040 |
-| 36 | AT-047 The public library, with no sign-in | – | Done 122b7b5 |
-| 37 | AT-048 Categories as cards that fold | – | Done dc42860, b6cc4ec |
-| 38 | AT-049 A switch for a whole category | – | Done dc42860 |
-| 39 | AT-050 AI Transformation's own skills in the library | – | Done b231fa0, 65c0705 |
-| 40 | AT-051 A wiki skill for each kind of workspace | – | Done 322c99e, 3af6c94 |
-| 41 | AT-053 A backlog of GitHub issues | – | In test e5b8c32, 48ab3e0 |
-| 42 | AT-052 Choose the backlog on the Backlog page | – | Done 46dfc3c, 6d84879 |
-| 43 | AT-054 The library's backlog skill on GitHub issues | – | Waits for the owner's yes |
-| 44 | AT-056 A backlog kept in a wiki | – | In test 9e52b4e |
-| 45 | AT-057 A `wiki-backlog` skill | – | In test c65c569, 12f8868 |
-| 46 | AT-058 Next up, and build with Claude | – | **Ready** |
-| 47 | AT-055 What Claude is told | – | In test 65ccd72 |
-| 48 | AT-036 Team Skills renamed Status | – | Done 1f099cd |
-| 49 | AT-008 Launcher spike | – | **Ready** |
-| 50 | AT-012 Role presentation | – | **Ready** |
-| 51 | AT-013 Secure distribution | – | Needs AT-008, AT-012 |
-| 52 | AT-014 Pilot readiness | – | Needs AT-013 |
-| 53 | AT-015 Deterministic evidence links | – | **Ready** |
-| 54 | AT-016 Companion contract spike | – | **Ready** |
-| 55 | AT-017 System 1 impact evaluation | – | Needs AT-015, AT-016 |
-| 56 | AT-018 Wiki proposal review | – | Needs AT-017 |
-| 57 | AT-019 Graph exploration | – | Needs AT-015, AT-017 |
-| 58 | AT-020 Grounded project assistance | – | Needs AT-016, AT-017, AT-018, AT-019 |
+| 1 | [AT-001 Capture baseline](#at-001-capture-baseline) | – | Done 747c4e9 |
+| 2 | [AT-002 Architecture ADR](#at-002-architecture-adr) | – | Done 945d325 |
+| 3 | [AT-003 Design system](#at-003-design-system) | – | In test 953f49d, 9996a6c |
+| 4 | [AT-004 Studio navigation](#at-004-studio-navigation) | – | In test 28a6b1c, 3137ef2 |
+| 5 | [AT-005 Overview vertical slice](#at-005-overview-vertical-slice) | – | In test 123fa86, b8722c4 |
+| 6 | [AT-021 Brand shell and setup](#at-021-brand-shell-and-setup) | – | In test de891f6, 7bcb138, 90fe08f, 9e02ca6 |
+| 7 | [AT-006 Manifest contract](#at-006-manifest-contract) | – | Done 08db935, 64f51ad |
+| 8 | [AT-022 Project and repositories on the Overview](#at-022-project-and-repositories-on-the-overview) | – | Done 78c6746, 5e35869 |
+| 9 | [AT-009 Provider contract](#at-009-provider-contract) | – | Done a32394b |
+| 10 | [AT-010 Azure DevOps sign-in and backlog](#at-010-azure-devops-sign-in-and-backlog) | – | In test 1282b8c, 5e35869, bcc301a |
+| 11 | [AT-023 Team report from Claude Code](#at-023-team-report-from-claude-code) | – | Done d1d39bd |
+| 12 | [AT-024 Team Skills section](#at-024-team-skills-section) | – | In test d1d39bd |
+| 13 | [AT-011 Azure DevOps pull requests](#at-011-azure-devops-pull-requests) | – | In test 1ba4bfd |
+| 14 | [AT-025 Azure DevOps pipelines](#at-025-azure-devops-pipelines) | – | In test e04043a |
+| 15 | [AT-026 GitHub pull requests](#at-026-github-pull-requests) | – | In test 94014f4 |
+| 16 | [AT-027 Set Up Claude](#at-027-set-up-claude) | – | In test 4cf9f31, 7a7c5d1 |
+| 17 | [AT-028 New Project](#at-028-new-project) | – | In test 99b7825 |
+| 18 | [AT-007 Clone what is missing](#at-007-clone-what-is-missing) | – | In test 99b7825, 5ac3a8e |
+| 19 | [AT-029 Marketplace release](#at-029-marketplace-release) | – | In test fdc2494, 7a7c5d1 |
+| 20 | [AT-030 Edit a wiki page](#at-030-edit-a-wiki-page) | – | In test 1595b45, 5ed9e6a |
+| 21 | [AT-031 Overview in columns](#at-031-overview-in-columns) | – | Done 3429d0d |
+| 22 | [AT-032 Agent Skills section](#at-032-agent-skills-section) | – | In test 5dd6f78 |
+| 23 | [AT-033 Switch skills off and on](#at-033-switch-skills-off-and-on) | – | In test bb5965c |
+| 24 | [AT-034 Improve or write a skill with Claude](#at-034-improve-or-write-a-skill-with-claude) | – | In test cd9aed5 |
+| 25 | [AT-035 Skills AI Transformation offers](#at-035-skills-ai-transformation-offers) | – | In test cf19b5e |
+| 26 | [AT-037 Skills by category](#at-037-skills-by-category) | – | Done 38c13a4 |
+| 27 | [AT-038 One switch for every skill](#at-038-one-switch-for-every-skill) | – | In test cd389b4 |
+| 28 | [AT-039 A switch for a category](#at-039-a-switch-for-a-category) | – | Done 3171d40 |
+| 29 | [AT-040 Skills library folder](#at-040-skills-library-folder) | – | Done 198cfef |
+| 30 | [AT-041 A copy remembers where it came from](#at-041-a-copy-remembers-where-it-came-from) | – | In test f9b9173, 289e4dd |
+| 31 | [AT-042 The table at library size](#at-042-the-table-at-library-size) | – | Done f978585 |
+| 32 | [AT-043 One page per Studio row](#at-043-one-page-per-studio-row) | – | Done 2e3a9b5, 5914ab0, 93878e3 |
+| 33 | [AT-044 Agent Skills as tables](#at-044-agent-skills-as-tables) | – | Done 319bf5f, 5760910 |
+| 34 | [AT-045 The skills library on GitHub](#at-045-the-skills-library-on-github) | – | In test f3aea11, 6da1754 |
+| 35 | [AT-046 Park the team level](#at-046-park-the-team-level) | – | Done 486f040 |
+| 36 | [AT-047 The public library, with no sign-in](#at-047-the-public-library-with-no-sign-in) | – | Done 122b7b5 |
+| 37 | [AT-048 Categories as cards that fold](#at-048-categories-as-cards-that-fold) | – | Done dc42860, b6cc4ec |
+| 38 | [AT-049 A switch for a whole category](#at-049-a-switch-for-a-whole-category) | – | Done dc42860 |
+| 39 | [AT-050 AI Transformation's own skills in the library](#at-050-ai-transformations-own-skills-in-the-library) | – | Done b231fa0, 65c0705 |
+| 40 | [AT-051 A wiki skill for each kind of workspace](#at-051-a-wiki-skill-for-each-kind-of-workspace) | – | Done 322c99e, 3af6c94 |
+| 41 | [AT-053 A backlog of GitHub issues](#at-053-a-backlog-of-github-issues) | – | In test e5b8c32, 48ab3e0 |
+| 42 | [AT-052 Choose the backlog on the Backlog page](#at-052-choose-the-backlog-on-the-backlog-page) | – | Done 46dfc3c, 6d84879 |
+| 43 | [AT-054 The library's backlog skill on GitHub issues](#at-054-the-librarys-backlog-skill-on-github-issues) | – | Waits for the owner's yes |
+| 44 | [AT-056 A backlog kept in a wiki](#at-056-a-backlog-kept-in-a-wiki) | – | In test 9e52b4e |
+| 45 | [AT-057 A `wiki-backlog` skill](#at-057-a-wiki-backlog-skill) | – | In test c65c569, 12f8868 |
+| 46 | [AT-058 Next up, and build with Claude](#at-058-next-up-and-build-with-claude) | – | **Ready** |
+| 47 | [AT-059 One backlog skill, where a project had a checker of its own](#at-059-one-backlog-skill-where-a-project-had-a-checker-of-its-own) | – | In test 208d935, 212bca2 |
+| 48 | [AT-055 What Claude is told](#at-055-what-claude-is-told) | – | In test 65ccd72 |
+| 49 | [AT-036 Team Skills renamed Status](#at-036-team-skills-renamed-status) | – | Done 1f099cd |
+| 50 | [AT-008 Launcher spike](#at-008-launcher-spike) | – | **Ready** |
+| 51 | [AT-012 Role presentation](#at-012-role-presentation) | – | **Ready** |
+| 52 | [AT-013 Secure distribution](#at-013-secure-distribution) | – | Needs AT-008, AT-012 |
+| 53 | [AT-014 Pilot readiness](#at-014-pilot-readiness) | – | Needs AT-013 |
+| 54 | [AT-015 Deterministic evidence links](#at-015-deterministic-evidence-links) | – | **Ready** |
+| 55 | [AT-016 Companion contract spike](#at-016-companion-contract-spike) | – | **Ready** |
+| 56 | [AT-017 System 1 impact evaluation](#at-017-system-1-impact-evaluation) | – | Needs AT-015, AT-016 |
+| 57 | [AT-018 Wiki proposal review](#at-018-wiki-proposal-review) | – | Needs AT-017 |
+| 58 | [AT-019 Graph exploration](#at-019-graph-exploration) | – | Needs AT-015, AT-017 |
+| 59 | [AT-020 Grounded project assistance](#at-020-grounded-project-assistance) | – | Needs AT-016, AT-017, AT-018, AT-019 |
 
 <!-- /order -->
 
@@ -366,6 +367,14 @@ Owed: the skill used on a real project
 *Needs: AT-056, AT-057*
 
 What can be started now, across milestones; a request to Claude for one story, that the person sends; a warning when a `Done` commit is in none of the project's repositories
+
+### AT-059 One backlog skill, where a project had a checker of its own
+*Needs: AT-057 · Then: the project's own checker switched off · Done: 208d935, 212bca2*
+
+`wiki-backlog` 0.2 and the Backlog page agree that a milestone is built when nothing in it can still be built, and say how many of its stories are still to be tried or wait for somebody ([Wiki Backlog](Wiki-Backlog#where-a-story-stands)). Epics, the next free number in any list the wiki keeps, a build order with links, and `--take-over` for a build order that another tool wrote.
+
+* A project of 279 stories gets the same answer from the skill as from its own checker, for every milestone, the ready list, the waiting list and the build order, on 12 copies with stories built at random.
+* The skill and the extension place every story and milestone alike, on 1,500 made-up backlogs.
 
 ### AT-055 What Claude is told
 *Needs: – · Then: a person's own folder · Done: 65ccd72*
